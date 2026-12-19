@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T21:30:25.880865+00:00",
+  "generated_at": "2026-12-19T21:38:16.961604+00:00",
   "counts": {
     "source_documents": 21536,
     "notices": 21532,
@@ -64,9 +64,9 @@
     {
       "source": "cf",
       "status": "succeeded",
-      "n": 55,
+      "n": 56,
       "new_docs": 4529,
-      "last": "2026-12-19 21:28:05.571201+00:00"
+      "last": "2026-12-19 21:35:39.241950+00:00"
     },
     {
       "source": "fts",
@@ -78,9 +78,9 @@
     {
       "source": "fts",
       "status": "succeeded",
-      "n": 55,
+      "n": 56,
       "new_docs": 16707,
-      "last": "2026-12-19 21:28:03.390585+00:00"
+      "last": "2026-12-19 21:35:36.811101+00:00"
     }
   ],
   "ingestion_failures": [],
@@ -99,7 +99,7 @@
       "method": "name_prefix_family",
       "status": "candidate",
       "evidence_kind": "inference",
-      "n": 193
+      "n": 206
     },
     {
       "method": "name_exact",
@@ -112,12 +112,6 @@
       "status": "rejected",
       "evidence_kind": "inference",
       "n": 25
-    },
-    {
-      "method": "name_prefix_family",
-      "status": "probable",
-      "evidence_kind": "inference",
-      "n": 13
     },
     {
       "method": "name_fuzzy",
@@ -146,20 +140,6 @@
       "non_framework_gbp": "767405664.0",
       "buyers": 1,
       "latest_award": "2026-10-16"
-    },
-    {
-      "issuer": "BABCOCK INTERNATIONAL GROUP PLC",
-      "ticker": "BAB",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Industrials",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name, name_exact, name_prefix_family",
-      "suppliers": "Babcock Aerospace Ltd; Babcock International Group; Babcock International Group (Devonport Royal Dockyard Limited); BABCOCK LAND DEFENCE LIMITED",
-      "awards": 9,
-      "framework_awards": 4,
-      "non_framework_gbp": "684573642.05",
-      "buyers": 5,
-      "latest_award": "2026-11-25"
     },
     {
       "issuer": "MEARS GROUP PLC",
@@ -415,7 +395,7 @@
     },
     {
       "issuer": "NATWEST GROUP PLC",
-      "ticker": "NWG",
+      "ticker": "91ID",
       "market_segment": "MAIN MARKET",
       "icb_industry": "Financials",
       "best_status": "confirmed",
@@ -429,7 +409,7 @@
     },
     {
       "issuer": "NATWEST GROUP PLC",
-      "ticker": "91ID",
+      "ticker": "NWG",
       "market_segment": "MAIN MARKET",
       "icb_industry": "Financials",
       "best_status": "confirmed",
@@ -569,7 +549,7 @@
     },
     {
       "issuer": "LLOYDS BANKING GROUP PLC",
-      "ticker": "LLPH",
+      "ticker": "LLPD",
       "market_segment": "MAIN MARKET",
       "icb_industry": "Financials",
       "best_status": "confirmed",
@@ -597,7 +577,7 @@
     },
     {
       "issuer": "LLOYDS BANKING GROUP PLC",
-      "ticker": "LLPD",
+      "ticker": "LLPH",
       "market_segment": "MAIN MARKET",
       "icb_industry": "Financials",
       "best_status": "confirmed",
@@ -664,6 +644,20 @@
       "non_framework_gbp": "3600000.0",
       "buyers": 3,
       "latest_award": "2026-12-15"
+    },
+    {
+      "issuer": "BABCOCK INTERNATIONAL GROUP PLC",
+      "ticker": "BAB",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name, name_exact",
+      "suppliers": "Babcock International Group; Babcock International Group (Devonport Royal Dockyard Limited)",
+      "awards": 3,
+      "framework_awards": 1,
+      "non_framework_gbp": "3584278.0",
+      "buyers": 2,
+      "latest_award": "2026-11-25"
     },
     {
       "issuer": "BREEDON GROUP PLC",
@@ -1338,6 +1332,76 @@
       "latest_award": "2026-11-30"
     },
     {
+      "issuer": "ADVANCED MEDICAL SOLUTIONS GROUP PLC",
+      "ticker": "AMS",
+      "market_segment": "AIM",
+      "icb_industry": "Health Care",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "ADVANCED MEDICAL SOLUTIONS LIMITED",
+      "awards": 1,
+      "framework_awards": 1,
+      "non_framework_gbp": null,
+      "buyers": 1,
+      "latest_award": "2026-08-06"
+    },
+    {
+      "issuer": "DUKE CAPITAL LIMITED",
+      "ticker": "DUKE",
+      "market_segment": "AIM",
+      "icb_industry": "Financials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "SOUTH WEST INTERVENTION SERVICES LIMITED",
+      "awards": 2,
+      "framework_awards": 2,
+      "non_framework_gbp": null,
+      "buyers": 1,
+      "latest_award": "2026-11-03"
+    },
+    {
+      "issuer": "EENERGY GROUP PLC",
+      "ticker": "EAAS",
+      "market_segment": "AIM",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "EENERGY SERVICES UK LIMITED",
+      "awards": 1,
+      "framework_awards": 1,
+      "non_framework_gbp": null,
+      "buyers": 1,
+      "latest_award": "2026-11-04"
+    },
+    {
+      "issuer": "FRANCHISE BRANDS PLC",
+      "ticker": "FRAN",
+      "market_segment": "AIM",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "Metro Rod Limited",
+      "awards": 10,
+      "framework_awards": 9,
+      "non_framework_gbp": null,
+      "buyers": 3,
+      "latest_award": "2026-11-26"
+    },
+    {
+      "issuer": "GALLIFORD TRY HOLDINGS PLC",
+      "ticker": "GFRD",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "Galliford Try Construction Limited (1)",
+      "awards": 4,
+      "framework_awards": 3,
+      "non_framework_gbp": null,
+      "buyers": 2,
+      "latest_award": null
+    },
+    {
       "issuer": "HILL & SMITH PLC",
       "ticker": "HILS",
       "market_segment": "MAIN MARKET",
@@ -1378,62 +1442,6 @@
       "non_framework_gbp": null,
       "buyers": 2,
       "latest_award": "2026-11-19"
-    },
-    {
-      "issuer": "GALLIFORD TRY HOLDINGS PLC",
-      "ticker": "GFRD",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Industrials",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name",
-      "suppliers": "Galliford Try Construction Limited (1)",
-      "awards": 4,
-      "framework_awards": 3,
-      "non_framework_gbp": null,
-      "buyers": 2,
-      "latest_award": null
-    },
-    {
-      "issuer": "FRANCHISE BRANDS PLC",
-      "ticker": "FRAN",
-      "market_segment": "AIM",
-      "icb_industry": "Industrials",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name",
-      "suppliers": "Metro Rod Limited",
-      "awards": 10,
-      "framework_awards": 9,
-      "non_framework_gbp": null,
-      "buyers": 3,
-      "latest_award": "2026-11-26"
-    },
-    {
-      "issuer": "EENERGY GROUP PLC",
-      "ticker": "EAAS",
-      "market_segment": "AIM",
-      "icb_industry": "Industrials",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name",
-      "suppliers": "EENERGY SERVICES UK LIMITED",
-      "awards": 1,
-      "framework_awards": 1,
-      "non_framework_gbp": null,
-      "buyers": 1,
-      "latest_award": "2026-11-04"
-    },
-    {
-      "issuer": "DUKE CAPITAL LIMITED",
-      "ticker": "DUKE",
-      "market_segment": "AIM",
-      "icb_industry": "Financials",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name",
-      "suppliers": "SOUTH WEST INTERVENTION SERVICES LIMITED",
-      "awards": 2,
-      "framework_awards": 2,
-      "non_framework_gbp": null,
-      "buyers": 1,
-      "latest_award": "2026-11-03"
     },
     {
       "issuer": "ORIGIN ENTERPRISES PLC",
@@ -1520,20 +1528,6 @@
       "latest_award": "2026-11-30"
     },
     {
-      "issuer": "ADVANCED MEDICAL SOLUTIONS GROUP PLC",
-      "ticker": "AMS",
-      "market_segment": "AIM",
-      "icb_industry": "Health Care",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name",
-      "suppliers": "ADVANCED MEDICAL SOLUTIONS LIMITED",
-      "awards": 1,
-      "framework_awards": 1,
-      "non_framework_gbp": null,
-      "buyers": 1,
-      "latest_award": "2026-08-06"
-    },
-    {
       "issuer": "WPP PLC",
       "ticker": "WPP",
       "market_segment": "MAIN MARKET",
@@ -1590,20 +1584,6 @@
       "latest_award": null
     },
     {
-      "issuer": "SAVILLS PLC",
-      "ticker": "SVS",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Real Estate",
-      "best_status": "probable",
-      "methods": "name_exact, name_prefix_family",
-      "suppliers": "Savills; Savills (UK) Limited",
-      "awards": 12,
-      "framework_awards": 3,
-      "non_framework_gbp": "4054360.0",
-      "buyers": 7,
-      "latest_award": "2026-12-07"
-    },
-    {
       "issuer": "SPRINGFIELD PROPERTIES PLC",
       "ticker": "SPR",
       "market_segment": "AIM",
@@ -1616,20 +1596,6 @@
       "non_framework_gbp": "3181650.0",
       "buyers": 1,
       "latest_award": "2026-11-18"
-    },
-    {
-      "issuer": "GETECH GROUP PLC",
-      "ticker": "GTC",
-      "market_segment": "AIM",
-      "icb_industry": "Energy",
-      "best_status": "probable",
-      "methods": "name_prefix_family",
-      "suppliers": "Getech Limited",
-      "awards": 1,
-      "framework_awards": 0,
-      "non_framework_gbp": "2791180.0",
-      "buyers": 1,
-      "latest_award": "2026-11-03"
     },
     {
       "issuer": "EXPERIAN PLC",
@@ -1674,34 +1640,6 @@
       "latest_award": "2026-12-14"
     },
     {
-      "issuer": "CAVENDISH PLC",
-      "ticker": "CAV",
-      "market_segment": "AIM",
-      "icb_industry": "Financials",
-      "best_status": "probable",
-      "methods": "name_prefix_family",
-      "suppliers": "CAVENDISH CONSTRUCTION LTD; CAVENDISH CONSULTING LIMITED",
-      "awards": 13,
-      "framework_awards": 10,
-      "non_framework_gbp": "405485.0",
-      "buyers": 5,
-      "latest_award": "2026-12-11"
-    },
-    {
-      "issuer": "AVIVA PLC",
-      "ticker": "AV.",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Financials",
-      "best_status": "probable",
-      "methods": "name_prefix_family",
-      "suppliers": "AVIVA HEALTH UK LIMITED",
-      "awards": 1,
-      "framework_awards": 0,
-      "non_framework_gbp": "250000.0",
-      "buyers": 1,
-      "latest_award": "2026-12-01"
-    },
-    {
       "issuer": "ECCLESIASTICAL INSURANCE OFFICE PLC",
       "ticker": "ELLA",
       "market_segment": "MAIN MARKET",
@@ -1744,46 +1682,18 @@
       "latest_award": "2023-10-26"
     },
     {
-      "issuer": "HALFORDS GROUP PLC",
-      "ticker": "HFD",
+      "issuer": "SAVILLS PLC",
+      "ticker": "SVS",
       "market_segment": "MAIN MARKET",
-      "icb_industry": "Consumer Discretionary",
-      "best_status": "probable",
-      "methods": "name_prefix_family",
-      "suppliers": "HALFORDS LIMITED",
-      "awards": 1,
-      "framework_awards": 0,
-      "non_framework_gbp": "60500.0",
-      "buyers": 1,
-      "latest_award": "2026-05-19"
-    },
-    {
-      "issuer": "STHREE PLC",
-      "ticker": "STEM",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Industrials",
-      "best_status": "probable",
-      "methods": "name_prefix_family",
-      "suppliers": "STHREE PARTNERSHIP LLP",
-      "awards": 1,
-      "framework_awards": 0,
-      "non_framework_gbp": "50000.0",
-      "buyers": 1,
-      "latest_award": "2026-12-07"
-    },
-    {
-      "issuer": "VP PLC",
-      "ticker": "VP.",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Industrials",
+      "icb_industry": "Real Estate",
       "best_status": "probable",
       "methods": "name_exact",
-      "suppliers": "VP PLC",
-      "awards": 2,
-      "framework_awards": 2,
-      "non_framework_gbp": null,
+      "suppliers": "Savills",
+      "awards": 1,
+      "framework_awards": 0,
+      "non_framework_gbp": "27450.0",
       "buyers": 1,
-      "latest_award": "2026-12-01"
+      "latest_award": "2026-11-20"
     },
     {
       "issuer": "WISE GROUP PLC",
@@ -1812,22 +1722,78 @@
       "non_framework_gbp": null,
       "buyers": 1,
       "latest_award": "2026-12-17"
+    },
+    {
+      "issuer": "VP PLC",
+      "ticker": "VP.",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Industrials",
+      "best_status": "probable",
+      "methods": "name_exact",
+      "suppliers": "VP PLC",
+      "awards": 2,
+      "framework_awards": 2,
+      "non_framework_gbp": null,
+      "buyers": 1,
+      "latest_award": "2026-12-01"
+    },
+    {
+      "issuer": "HERCULES PLC",
+      "ticker": "HERC",
+      "market_segment": "AIM",
+      "icb_industry": "Industrials",
+      "best_status": "probable",
+      "methods": "name_exact",
+      "suppliers": "HERCULES PLC",
+      "awards": 1,
+      "framework_awards": 0,
+      "non_framework_gbp": null,
+      "buyers": 1,
+      "latest_award": null
+    },
+    {
+      "issuer": "RC FORNAX PLC",
+      "ticker": "RCFX",
+      "market_segment": "AIM",
+      "icb_industry": "Industrials",
+      "best_status": "probable",
+      "methods": "name_exact",
+      "suppliers": "RC FORNAX PLC",
+      "awards": 47,
+      "framework_awards": 1,
+      "non_framework_gbp": null,
+      "buyers": 2,
+      "latest_award": null
+    },
+    {
+      "issuer": "HOWDEN JOINERY GROUP PLC",
+      "ticker": "HWDN",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Consumer Discretionary",
+      "best_status": "probable",
+      "methods": "name_exact",
+      "suppliers": "HOWDEN JOINERY GROUP PLC",
+      "awards": 2,
+      "framework_awards": 2,
+      "non_framework_gbp": null,
+      "buyers": 1,
+      "latest_award": "2026-12-14"
     }
   ],
   "candidate_leads": [
-    {
-      "issuer": "SMITH & NEPHEW PLC",
-      "ticker": "SN.",
-      "market_segment": "MAIN MARKET",
-      "suppliers": "Smith & Nephew (Ireland) Trading Limited; T.J.SMITH AND NEPHEW,LIMITED",
-      "awards": 2,
-      "score": "0.659"
-    },
     {
       "issuer": "RS GROUP PLC",
       "ticker": "RS1",
       "market_segment": "MAIN MARKET",
       "suppliers": "RSK GROUP LIMITED",
+      "awards": 2,
+      "score": "0.659"
+    },
+    {
+      "issuer": "SMITH & NEPHEW PLC",
+      "ticker": "SN.",
+      "market_segment": "MAIN MARKET",
+      "suppliers": "Smith & Nephew (Ireland) Trading Limited; T.J.SMITH AND NEPHEW,LIMITED",
       "awards": 2,
       "score": "0.659"
     },
@@ -1872,6 +1838,14 @@
       "score": "0.6"
     },
     {
+      "issuer": "SAVILLS PLC",
+      "ticker": "SVS",
+      "market_segment": "MAIN MARKET",
+      "suppliers": "Savills (UK) Limited; Savills (UK) Ltd; Savills UK Limited 1  2  3  4  5  6  7  8; Savills UK Limited 1 7 8",
+      "awards": 22,
+      "score": "0.6"
+    },
+    {
       "issuer": "GALLIFORD TRY HOLDINGS PLC",
       "ticker": "GFRD",
       "market_segment": "MAIN MARKET",
@@ -1888,11 +1862,11 @@
       "score": "0.6"
     },
     {
-      "issuer": "SAVILLS PLC",
-      "ticker": "SVS",
-      "market_segment": "MAIN MARKET",
-      "suppliers": "Savills (UK) Limited; Savills (UK) Ltd; Savills UK Limited 1  2  3  4  5  6  7  8; Savills UK Limited 1 7 8",
-      "awards": 11,
+      "issuer": "CAVENDISH PLC",
+      "ticker": "CAV",
+      "market_segment": "AIM",
+      "suppliers": "CAVENDISH CONSTRUCTION LTD; CAVENDISH CONSULTING LIMITED; Cavendish Nuclear; Cavendish Place (Eastbourne) T/A SIGNTEK",
+      "awards": 17,
       "score": "0.6"
     },
     {
@@ -1920,14 +1894,6 @@
       "score": "0.6"
     },
     {
-      "issuer": "MICHAEL PAGE PLC",
-      "ticker": "PAGE",
-      "market_segment": "MAIN MARKET",
-      "suppliers": "Michael Page International Recruitment Limited; Michael Page International Recruitment Ltd",
-      "awards": 8,
-      "score": "0.6"
-    },
-    {
       "issuer": "GATELEY (HOLDINGS) PLC",
       "ticker": "GTLY",
       "market_segment": "AIM",
@@ -1944,6 +1910,14 @@
       "score": "0.6"
     },
     {
+      "issuer": "MICHAEL PAGE PLC",
+      "ticker": "PAGE",
+      "market_segment": "MAIN MARKET",
+      "suppliers": "Michael Page International Recruitment Limited; Michael Page International Recruitment Ltd",
+      "awards": 8,
+      "score": "0.6"
+    },
+    {
       "issuer": "RICOH CO LTD",
       "ticker": "RICO",
       "market_segment": "ADMISSION TO TRADING ONLY",
@@ -1956,6 +1930,14 @@
       "ticker": "DRX",
       "market_segment": "MAIN MARKET",
       "suppliers": "Drax Energy Solutions Limited",
+      "awards": 7,
+      "score": "0.6"
+    },
+    {
+      "issuer": "BABCOCK INTERNATIONAL GROUP PLC",
+      "ticker": "BAB",
+      "market_segment": "MAIN MARKET",
+      "suppliers": "Babcock Aerospace Ltd; Babcock Land Defence Limited; BABCOCK LAND DEFENCE LIMITED",
       "awards": 7,
       "score": "0.6"
     },
@@ -1992,14 +1974,6 @@
       "score": "0.6"
     },
     {
-      "issuer": "COSTAIN GROUP PLC",
-      "ticker": "COST",
-      "market_segment": "MAIN MARKET",
-      "suppliers": "Costain Limited",
-      "awards": 5,
-      "score": "0.6"
-    },
-    {
       "issuer": "JOURNEO PLC",
       "ticker": "JNEO",
       "market_segment": "AIM",
@@ -2008,10 +1982,18 @@
       "score": "0.6"
     },
     {
-      "issuer": "CAVENDISH PLC",
-      "ticker": "CAV",
-      "market_segment": "AIM",
-      "suppliers": "Cavendish Nuclear; Cavendish Place (Eastbourne) T/A SIGNTEK",
+      "issuer": "COSTAIN GROUP PLC",
+      "ticker": "COST",
+      "market_segment": "MAIN MARKET",
+      "suppliers": "Costain Limited",
+      "awards": 5,
+      "score": "0.6"
+    },
+    {
+      "issuer": "FAIRVIEW INTERNATIONAL PLC",
+      "ticker": "FIL",
+      "market_segment": "MAIN MARKET",
+      "suppliers": "FAIRVIEW HEALTH LIMITED; Fairview Health Ltd",
       "awards": 4,
       "score": "0.6"
     },
@@ -2036,22 +2018,6 @@
       "ticker": "TW.",
       "market_segment": "MAIN MARKET",
       "suppliers": "Taylor Wimpey East Scotland; Taylor Wimpey UK Ltd",
-      "awards": 3,
-      "score": "0.6"
-    },
-    {
-      "issuer": "BALFOUR BEATTY PLC",
-      "ticker": "BBY",
-      "market_segment": "MAIN MARKET",
-      "suppliers": "Balfour Beatty Civil Engineering Limited; Balfour Beatty Construction Ltd",
-      "awards": 3,
-      "score": "0.6"
-    },
-    {
-      "issuer": "NETCALL PLC",
-      "ticker": "NET",
-      "market_segment": "AIM",
-      "suppliers": "Netcall Technology Limited; NETCALL TECHNOLOGY LIMITED",
       "awards": 3,
       "score": "0.6"
     }
@@ -2080,18 +2046,6 @@
       "award_date": "2026-10-19",
       "contract_end": "2036-09-13",
       "human_url": "https://www.find-tender.service.gov.uk/Notice/105875-2026"
-    },
-    {
-      "issuer": "BABCOCK INTERNATIONAL GROUP PLC",
-      "ticker": "BAB",
-      "status": "probable",
-      "supplier": "Babcock Aerospace Ltd",
-      "buyer": "Ministry of Defence",
-      "title": "Project TELUM - Provision of aerobatic capable, light powered training aircraft, Qualified Flying Instructors, and associated support services to enable ground and flying training capability, Air Experience Flying, Flying Grading and Streaming.",
-      "gbp": "340000000.0",
-      "award_date": null,
-      "contract_end": "2040-03-31",
-      "human_url": "https://www.find-tender.service.gov.uk/Notice/115059-2026"
     },
     {
       "issuer": "MORGAN SINDALL GROUP PLC",
@@ -2356,28 +2310,30 @@
       "award_date": "2026-11-10",
       "contract_end": "2036-11-15",
       "human_url": "https://www.find-tender.service.gov.uk/Notice/118811-2026"
+    },
+    {
+      "issuer": "MITIE GROUP PLC",
+      "ticker": "MTO",
+      "status": "confirmed",
+      "supplier": "Mitie Technical Facilities Management Ltd",
+      "buyer": "National Audit Office",
+      "title": "Facilities - Total Facilities Management - Facilities Services 2022-29",
+      "gbp": "21100000.0",
+      "award_date": "2022-03-17",
+      "contract_end": "2029-03-31",
+      "human_url": "https://www.contractsfinder.service.gov.uk/Notice/6464e481-9fad-425a-8337-801f90af13e8"
     }
   ],
   "rejected_examples": [
     {
-      "supplier": "Boston Scientific Limited",
-      "issuer": "BOSTON INTERNATIONAL HOLDINGS PLC",
-      "explanation": "'Boston Scientific Limited' starts with the name 'boston' of BOSTON INTERNATIONAL HOLDINGS PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'boston' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02729626 leads to Boston Scientific Corporation, not BOSTON INTERNATIONAL HOLDINGS PLC."
-    },
-    {
-      "supplier": "MALVERN PANALYTICAL LIMITED",
-      "issuer": "MALVERN INTERNATIONAL PLC",
-      "explanation": "'MALVERN PANALYTICAL LIMITED' starts with the name 'malvern' of MALVERN INTERNATIONAL PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 01020602 leads to Project Aurora Midco 2 Limited, not MALVERN INTERNATIONAL PLC."
-    },
-    {
-      "supplier": "OPTIMA HEALTH UK LIMITED",
-      "issuer": "OPTIMA HEALTH PLC",
-      "explanation": "'OPTIMA HEALTH UK LIMITED' starts with the name 'optima health' of OPTIMA HEALTH PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 08544676 leads to Oh Assist Limited, not OPTIMA HEALTH PLC."
-    },
-    {
       "supplier": "SUPREME EXECUTIVE CARS LIMITED",
       "issuer": "SUPREME PLC",
       "explanation": "'SUPREME EXECUTIVE CARS LIMITED' starts with the name 'supreme' of SUPREME PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'supreme' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03211164 leads to Knowsley Development Trust Limited, not SUPREME PLC."
+    },
+    {
+      "supplier": "Boston Scientific Limited",
+      "issuer": "BOSTON INTERNATIONAL HOLDINGS PLC",
+      "explanation": "'Boston Scientific Limited' starts with the name 'boston' of BOSTON INTERNATIONAL HOLDINGS PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'boston' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02729626 leads to Boston Scientific Corporation, not BOSTON INTERNATIONAL HOLDINGS PLC."
     },
     {
       "supplier": "TEAM PROJECTS LTD",
@@ -2433,6 +2389,16 @@
       "supplier": "COMPASS COMMUNITY SCHOOLS LIMITED",
       "issuer": "COMPASS GROUP PLC",
       "explanation": "'COMPASS COMMUNITY SCHOOLS LIMITED' starts with the name 'compass' of COMPASS GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'compass' is a common word or name. REJECTED by registry: the Companies House ownership chain of 15250171 leads to Liberi Topco Limited, not COMPASS GROUP PLC."
+    },
+    {
+      "supplier": "TEAM Safety Services Ltd",
+      "issuer": "TEAM PLC",
+      "explanation": "'TEAM Safety Services Ltd' starts with the name 'team' of TEAM PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'team' is a common word or name. REJECTED by registry: the Companies House ownership chain of 07069072 leads to Vadella Topco Limited, not TEAM PLC."
+    },
+    {
+      "supplier": "SAGA Truck and Van Ltd",
+      "issuer": "SAGA PLC",
+      "explanation": "'SAGA Truck and Van Ltd' starts with the name 'saga' of SAGA PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'saga' is a common word or name. REJECTED by registry: the Companies House ownership chain of 01196089 leads to Rcm Gb Ltd, not SAGA PLC."
     }
   ],
   "framework_share": {
