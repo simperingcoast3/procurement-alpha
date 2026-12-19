@@ -32,7 +32,8 @@ def main(argv=None):
     li.add_argument("--exchange", default="LSE")
     li.add_argument("--source-url")
     sub.add_parser("refresh-issuers", help="download the latest LSE instrument list and load it")
-    sub.add_parser("ownership", help="walk Companies House PSC chains for suppliers")
+    ow = sub.add_parser("ownership", help="walk Companies House PSC chains for suppliers")
+    ow.add_argument("--max-minutes", type=float)
     sub.add_parser("match")
     sub.add_parser("renormalise", help="rebuild normalised tables from stored raw documents")
     sub.add_parser("stats")
@@ -63,7 +64,7 @@ def main(argv=None):
         out["file"] = path.name
     elif a.cmd == "ownership":
         from .companies_house import CompaniesHouse, resolve_ownership
-        out = resolve_ownership(conn, CompaniesHouse())
+        out = resolve_ownership(conn, CompaniesHouse(), max_minutes=a.max_minutes)
     elif a.cmd == "renormalise":
         from .store import refresh_org_names_and_merge, renormalise_all
         out = {"organisations": refresh_org_names_and_merge(conn), "releases": renormalise_all(conn)}

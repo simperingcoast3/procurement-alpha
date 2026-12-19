@@ -58,7 +58,7 @@ jobs:
       - run: python -m pa.cli update fts cf
       - name: Ownership chains
         if: env.COMPANIES_HOUSE_API_KEY != ''
-        run: python -m pa.cli ownership
+        run: python -m pa.cli ownership --max-minutes 90
       - run: python -m pa.cli match
       - run: python -m pa.cli stats
       - name: Save summary report to the "reports" branch

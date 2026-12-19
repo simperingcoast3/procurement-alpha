@@ -106,3 +106,28 @@ def test_foreign_parent_named_in_psc_confirms(conn):
     run_matching(conn)
     r = conn.execute("select * from entity_matches where issuer_id=%s", (iid,)).fetchone()
     assert r["status"] == "confirmed" and r["method"] == "ch_parent_name" and r["evidence_kind"] == "fact"
+
+
+class FakeCH:
+    def __init__(self, tree):
+        self.tree, self.calls = tree, 0
+
+    def corporate_parents(self, number):
+        self.calls += 1
+        return [{"child_companies_house_number": number, "parent_companies_house_number": p, "parent_name": name,
+                 "parent_country": "England", "relationship": "psc_corporate_control", "evidence_kind": "fact",
+                 "source": "test", "source_url": None, "ceased_on": None} for p, name in self.tree.get(number, [])]
+
+
+def test_resolve_ownership_walks_chain_then_matching_confirms(conn):
+    from pa.companies_house import resolve_ownership
+    ingest_release(conn, fr(award_release()), None)
+    pid = _issuer(conn, "Holdco Plc", "holdco", "09999999", "X9")
+    conn.commit()
+    ch = FakeCH({"01234567": [("05555555", "Midco Ltd")], "05555555": [("09999999", "Holdco Plc")]})
+    out = resolve_ownership(conn, ch)
+    assert out["suppliers_resolved_now"] == 1 and ch.calls == 3   # child, midco, holdco (top of chain)
+    assert resolve_ownership(conn, ch)["suppliers_resolved_now"] == 0  # nothing left to do
+    run_matching(conn)
+    r = conn.execute("select * from entity_matches where issuer_id=%s", (pid,)).fetchone()
+    assert r["method"] == "ch_parent_chain" and r["status"] == "confirmed"

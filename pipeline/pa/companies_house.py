@@ -66,14 +66,26 @@ def store_links(conn, links: list[dict]):
                    ceased_on=excluded.ceased_on, retrieved_at=now()""", l)
 
 
-def resolve_ownership(conn, ch: CompaniesHouse, max_depth: int = 6, limit: int | None = None) -> dict:
-    """Walk PSC chains for every supplier with a Companies House number not yet resolved."""
-    q = """select distinct o.companies_house_number as n from organisations o
-           where o.is_supplier and o.companies_house_number is not null
-             and o.ownership_resolved_at is null"""
+def resolve_ownership(conn, ch: CompaniesHouse, max_depth: int = 6, limit: int | None = None,
+                      max_minutes: float | None = None) -> dict:
+    """Walk PSC chains for suppliers with a Companies House number not yet resolved.
+    Priority: suppliers that already have a name-based match to a listed company (so the registry
+    can confirm or reject it), then by total award value. Stops after max_minutes; resumes next run."""
+    import time
+    q = """select o.companies_house_number as n,
+                  bool_or(em.id is not null) has_match, coalesce(sum(a.value_amount), 0) v
+           from organisations o
+           left join entity_matches em on em.organisation_id = o.id
+           left join award_suppliers s on s.organisation_id = o.id
+           left join awards a on a.id = s.award_id
+           where o.is_supplier and o.companies_house_number is not null and o.ownership_resolved_at is null
+           group by 1 order by 2 desc, 3 desc"""
     numbers = [r["n"] for r in conn.execute(q + (f" limit {int(limit)}" if limit else ""))]
-    fetched = 0
+    fetched, done, t0 = 0, 0, time.monotonic()
     for n in numbers:
+        if max_minutes and time.monotonic() - t0 > max_minutes * 60:
+            break
+        done += 1
         frontier, seen = [n], {n}
         for _ in range(max_depth):
             nxt = []
@@ -97,4 +109,4 @@ def resolve_ownership(conn, ch: CompaniesHouse, max_depth: int = 6, limit: int |
                 break
         conn.execute("update organisations set ownership_resolved_at=now() where companies_house_number=%s", (n,))
         conn.commit()
-    return {"suppliers": len(numbers), "psc_requests": fetched}
+    return {"suppliers_pending": len(numbers), "suppliers_resolved_now": done, "psc_requests": fetched}
