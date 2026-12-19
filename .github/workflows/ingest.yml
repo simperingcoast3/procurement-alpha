@@ -15,6 +15,10 @@ on:
         description: "Rebuild normalised tables from stored raw documents (after parser changes)"
         type: boolean
         default: false
+      skip_ownership:
+        description: "Skip the slow Companies House step (quick re-match and report)"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -59,7 +63,7 @@ jobs:
       - name: Name matching (tells the ownership step which suppliers to check first)
         run: python -m pa.cli match
       - name: Ownership chains
-        if: env.COMPANIES_HOUSE_API_KEY != ''
+        if: env.COMPANIES_HOUSE_API_KEY != '' && !inputs.skip_ownership
         run: python -m pa.cli ownership --max-minutes 90
       - run: python -m pa.cli match
       - run: python -m pa.cli stats

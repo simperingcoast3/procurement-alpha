@@ -114,8 +114,23 @@ class Matcher:
                                      f"({hit[0].get('parent_country') or 'country not stated'}) as a controlling parent of {name}.")
                     m.path = [{"child": l["child_companies_house_number"], "parent_name": l["parent_name"],
                                "source_url": l.get("source_url")} for l in chain]
+                elif not chain:
+                    # Top of its own chain. Consistent with the supplier BEING the listed company (same name),
+                    # weak for a "group member" guess, but not proof against either.
+                    if m.method == "name_exact":
+                        m.explanation += (" Companies House shows no corporate parent, consistent with the supplier "
+                                          "being the listed company itself.")
+                    else:
+                        m.score = min(m.score, 0.3)
+                        m.explanation += (f" Companies House shows no corporate parent for {ch}, so it is probably "
+                                          "an independent company with a similar name.")
+                elif any(normalise(l["parent_name"]).startswith(issuer.core) for l in chain if is_distinctive(issuer.core)):
+                    fam = next(l["parent_name"] for l in chain if normalise(l["parent_name"]).startswith(issuer.core))
+                    m.status, m.score = "probable", max(m.score, 0.75)
+                    m.explanation += (f" Companies House ownership chain includes {fam}, which carries the "
+                                      f"{issuer.name} name; the final link to the listed company is not yet verified.")
                 else:
-                    top = chain[-1]["parent_name"] if chain else "no corporate parent"
+                    top = chain[-1]["parent_name"]
                     m.status, m.score = "rejected", 0.0
                     m.explanation += (f" REJECTED by registry: the Companies House ownership chain of {ch} leads to "
                                       f"{top}, not {issuer.name}.")

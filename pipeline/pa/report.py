@@ -52,7 +52,9 @@ def build(conn, top_n: int = 40) -> dict:
     for r in out["top_issuers"]:
         r["best_status"] = {3: "confirmed", 2: "probable", 1: "candidate"}[r["best_status"]]
     out["largest_non_framework_awards"] = _rows(conn, """
-        select li.name issuer, li.ticker, em.status, o.name supplier, b.name buyer, n.title, a.value_amount gbp,
+        select * from (
+        select distinct on (n.ocid, o.id, a.value_amount)
+               li.name issuer, li.ticker, em.status, o.name supplier, b.name buyer, n.title, a.value_amount gbp,
                a.award_date, a.contract_end, n.human_url
         from entity_matches em
         join listed_issuers li on li.id=em.issuer_id
@@ -62,7 +64,8 @@ def build(conn, top_n: int = 40) -> dict:
         join notices n on n.id=a.notice_id
         left join organisations b on b.id=n.buyer_id
         where em.status in ('confirmed','probable') and not n.is_framework and a.value_currency='GBP'
-        order by a.value_amount desc nulls last limit 25""")
+        order by n.ocid, o.id, a.value_amount, n.published_at desc) x
+        order by gbp desc nulls last limit 25""")
     out["rejected_examples"] = _rows(conn, """select o.name supplier, li.name issuer, em.explanation
         from entity_matches em join organisations o on o.id=em.organisation_id join listed_issuers li on li.id=em.issuer_id
         where em.status='rejected' limit 15""")

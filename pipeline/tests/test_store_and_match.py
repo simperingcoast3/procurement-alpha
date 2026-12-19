@@ -131,3 +131,16 @@ def test_resolve_ownership_walks_chain_then_matching_confirms(conn):
     run_matching(conn)
     r = conn.execute("select * from entity_matches where issuer_id=%s", (pid,)).fetchone()
     assert r["method"] == "ch_parent_chain" and r["status"] == "confirmed"
+
+
+def test_no_corporate_parent_does_not_reject_same_name(conn):
+    # real case: 'Smith & Nephew Plc' supplier is the listed company itself, so it has no corporate parent
+    ingest_release(conn, fr(award_release()), None)
+    iid = _issuer(conn, "Zorblax Defence Systems PLC", "zorblax defence systems", None, "X5")
+    conn.execute("""insert into corporate_links (child_companies_house_number, parent_companies_house_number, parent_name,
+                    relationship, evidence_kind, source) values ('01234567', null, '(no corporate PSC)', 'psc_none', 'fact', 'test')""")
+    conn.execute("update organisations set ownership_resolved_at=now() where companies_house_number='01234567'")
+    conn.commit()
+    run_matching(conn)
+    r = conn.execute("select * from entity_matches where issuer_id=%s", (iid,)).fetchone()
+    assert r["status"] == "probable" and "no corporate parent" in r["explanation"]
