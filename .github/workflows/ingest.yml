@@ -11,6 +11,10 @@ on:
         description: "Load history from this date (YYYY-MM-DD). Leave empty for a normal update."
         required: false
         default: ""
+      renormalise:
+        description: "Rebuild normalised tables from stored raw documents (after parser changes)"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -48,6 +52,9 @@ jobs:
           TO=$(date -u +%Y-%m-%dT00:00:00)
           python -m pa.cli backfill fts --from "${BACKFILL_FROM}T00:00:00" --to "$TO" | tail -n 20
           python -m pa.cli backfill cf  --from "${BACKFILL_FROM}T00:00:00" --to "$TO" | tail -n 20
+      - name: Rebuild normalised tables
+        if: inputs.renormalise
+        run: python -m pa.cli renormalise
       - run: python -m pa.cli update fts cf
       - name: Ownership chains
         if: env.COMPANIES_HOUSE_API_KEY != ''
