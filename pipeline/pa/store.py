@@ -151,10 +151,7 @@ def store_normalised(conn, source: str, n: NormalisedRelease, doc_id: int, human
 
 
 def ingest_release(conn, fr: FetchedRelease, run_id: int | None) -> bool:
-    doc_id, is_new = store_raw(conn, fr, run_id)
-    if is_new:
-        store_normalised(conn, fr.source, normalise_release(fr.release), doc_id, fr.human_url)
-    return is_new
+    return ingest_page(conn, [fr], run_id) == 1
 
 
 def renormalise_all(conn, source: str | None = None) -> int:
@@ -163,10 +160,11 @@ def renormalise_all(conn, source: str | None = None) -> int:
     q = """select distinct on (source, external_id) id, source, raw, human_url from source_documents
            {where} order by source, external_id, version desc"""
     rows = conn.execute(q.format(where="where source=%s" if source else ""), (source,) if source else ()).fetchall()
-    with conn.transaction():
-        for r in rows:
-            store_normalised(conn, r["source"], normalise_release(r["raw"]), r["id"], r["human_url"])
-    conn.commit()
+    for i in range(0, len(rows), 200):
+        batch = [page_payload(FetchedRelease(r["source"], r["raw"], "", r["human_url"]), None, force_doc_id=r["id"])
+                 for r in rows[i:i + 200]]
+        conn.execute("select pa_ingest_page(%s)", (Jsonb(batch),))
+        conn.commit()
     return len(rows)
 
 
@@ -214,3 +212,55 @@ def refresh_org_names_and_merge(conn) -> dict:
                 merged += 1
     conn.commit()
     return {"renamed": changed, "merged": merged}
+
+
+# ---------------------------------------------------------------- batched, server-side path
+def _d(v):
+    return v.isoformat() if v is not None and hasattr(v, "isoformat") else v
+
+
+def page_payload(fr: FetchedRelease, run_id: int | None, force_doc_id: int | None = None) -> dict:
+    r, sanitised = _sanitise(fr.release)
+    n = normalise_release(r)
+    supplier_ids = {sid for a in n.awards for sid in a.supplier_party_ids}
+    parties = []
+    for p in n.parties:
+        roles = [x.lower() for x in p.roles]
+        parties.append({
+            "key": p.party_id, "name": p.name, "norm": p.normalised_name, "country": p.country,
+            "postcode": p.postcode, "ch": p.companies_house_number,
+            "is_buyer": "buyer" in roles or p.party_id == n.buyer_party_id,
+            "is_supplier": "supplier" in roles or p.party_id in supplier_ids,
+            "identifiers": [list(i) for i in p.identifiers],
+        })
+    out = {
+        "source": fr.source, "release_id": n.release_id, "ocid": n.ocid, "hash": content_hash(r),
+        "source_url": fr.source_url, "human_url": fr.human_url, "published_at": r.get("date"),
+        "raw": r, "raw_sanitised": sanitised, "run_id": run_id, "buyer_key": n.buyer_party_id,
+        "notice": {
+            "stage": n.stage, "tags": n.tags, "notice_type": n.notice_type, "title": n.title,
+            "description": n.description, "value_amount": n.value_amount, "value_currency": n.value_currency,
+            "value_kind": n.value_kind, "cpv_codes": n.cpv_codes, "procurement_method": n.procurement_method,
+            "tender_deadline": _d(n.tender_deadline), "contract_start": _d(n.contract_start),
+            "contract_end": _d(n.contract_end), "is_framework": n.is_framework,
+        },
+        "parties": parties,
+        "awards": [{
+            "award_id": a.award_id, "status": a.status, "award_date": _d(a.award_date),
+            "value_amount": a.value_amount, "value_currency": a.value_currency,
+            "contract_start": _d(a.contract_start), "contract_end": _d(a.contract_end),
+            "date_signed": _d(a.date_signed), "value_source": a.value_source,
+            "supplier_keys": a.supplier_party_ids,
+        } for a in n.awards],
+    }
+    if force_doc_id:
+        out["force_doc_id"] = force_doc_id
+    return out
+
+
+def ingest_page(conn, releases: list[FetchedRelease], run_id: int | None) -> int:
+    """Store a page of releases in ONE database round trip. Returns how many were new."""
+    if not releases:
+        return 0
+    payload = [page_payload(fr, run_id) for fr in releases]
+    return conn.execute("select pa_ingest_page(%s) as n", (Jsonb(payload),)).fetchone()["n"]

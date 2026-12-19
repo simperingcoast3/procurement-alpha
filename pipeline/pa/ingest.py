@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 
 from .sources.contracts_finder import ContractsFinder
 from .sources.fts import FindATender
-from .store import ingest_release
+from .store import ingest_page
 
 log = logging.getLogger(__name__)
 
@@ -21,10 +21,8 @@ def run_window(conn, source, date_from: datetime, date_to: datetime, max_pages: 
     try:
         for page in source.pages(date_from, date_to):
             with conn.transaction():
-                for fr in page.releases:
-                    stats["seen"] += 1
-                    if ingest_release(conn, fr, run_id):
-                        stats["new"] += 1
+                stats["seen"] += len(page.releases)
+                stats["new"] += ingest_page(conn, page.releases, run_id)
                 stats["pages"] += 1
                 cursor = page.next_url
                 conn.execute(
