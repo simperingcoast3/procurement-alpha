@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T20:47:43.577962+00:00",
+  "generated_at": "2026-12-19T21:02:07.169679+00:00",
   "counts": {
     "source_documents": 21536,
     "notices": 21532,
@@ -64,9 +64,9 @@
     {
       "source": "cf",
       "status": "succeeded",
-      "n": 50,
+      "n": 51,
       "new_docs": 4529,
-      "last": "2026-12-19 19:16:28.244907+00:00"
+      "last": "2026-12-19 21:00:19.757231+00:00"
     },
     {
       "source": "fts",
@@ -78,9 +78,9 @@
     {
       "source": "fts",
       "status": "succeeded",
-      "n": 50,
+      "n": 51,
       "new_docs": 16707,
-      "last": "2026-12-19 19:16:26.657072+00:00"
+      "last": "2026-12-19 21:00:17.576522+00:00"
     }
   ],
   "ingestion_failures": [],
@@ -93,13 +93,7 @@
       "method": "name_prefix_family",
       "status": "candidate",
       "evidence_kind": "inference",
-      "n": 154
-    },
-    {
-      "method": "name_prefix_family",
-      "status": "rejected",
-      "evidence_kind": "inference",
-      "n": 77
+      "n": 193
     },
     {
       "method": "ch_parent_name",
@@ -109,19 +103,31 @@
     },
     {
       "method": "name_exact",
-      "status": "rejected",
+      "status": "probable",
+      "evidence_kind": "inference",
+      "n": 34
+    },
+    {
+      "method": "name_prefix_family",
+      "status": "probable",
       "evidence_kind": "inference",
       "n": 21
     },
     {
-      "method": "name_exact",
-      "status": "probable",
+      "method": "name_prefix_family",
+      "status": "rejected",
       "evidence_kind": "inference",
-      "n": 16
+      "n": 17
     },
     {
       "method": "name_fuzzy",
       "status": "candidate",
+      "evidence_kind": "inference",
+      "n": 4
+    },
+    {
+      "method": "name_exact",
+      "status": "rejected",
       "evidence_kind": "inference",
       "n": 3
     },
@@ -129,10 +135,24 @@
       "method": "name_fuzzy",
       "status": "rejected",
       "evidence_kind": "inference",
-      "n": 2
+      "n": 1
     }
   ],
   "top_issuers": [
+    {
+      "issuer": "MEARS GROUP PLC",
+      "ticker": "MER",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Real Estate",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name, name_exact, name_prefix_family",
+      "suppliers": "Mears Group Plc; Mears Limited; MEARS LIMITED",
+      "awards": 3,
+      "framework_awards": 0,
+      "non_framework_gbp": "860029131.0",
+      "buyers": 3,
+      "latest_award": "2026-10-19"
+    },
     {
       "issuer": "COMPUTACENTER PLC",
       "ticker": "CCC",
@@ -148,18 +168,18 @@
       "latest_award": "2026-12-18"
     },
     {
-      "issuer": "MEARS GROUP PLC",
-      "ticker": "MER",
+      "issuer": "BABCOCK INTERNATIONAL GROUP PLC",
+      "ticker": "BAB",
       "market_segment": "MAIN MARKET",
-      "icb_industry": "Real Estate",
+      "icb_industry": "Industrials",
       "best_status": "confirmed",
-      "methods": "ch_parent_name, name_prefix_family",
-      "suppliers": "Mears Limited; MEARS LIMITED",
-      "awards": 2,
-      "framework_awards": 0,
-      "non_framework_gbp": "440029131.0",
-      "buyers": 2,
-      "latest_award": "2026-07-02"
+      "methods": "ch_parent_name, name_exact, name_prefix_family",
+      "suppliers": "Babcock Aerospace Ltd; Babcock International Group; Babcock International Group (Devonport Royal Dockyard Limited); Babcock Land Defence Limited; BABCOCK LAND DEFENCE LIMITED",
+      "awards": 10,
+      "framework_awards": 4,
+      "non_framework_gbp": "685662258.03",
+      "buyers": 6,
+      "latest_award": "2026-11-25"
     },
     {
       "issuer": "SERCO GROUP PLC",
@@ -182,11 +202,11 @@
       "icb_industry": "Consumer Discretionary",
       "best_status": "confirmed",
       "methods": "ch_parent_name, name_prefix_family",
-      "suppliers": "Compass - Services to Improve Health and Wellbeing; COMPASS CHC LTD; Compass Contract Services (U.K.) Limited; COMPASS CONTRACT SERVICES (U.K.) LIMITED; Compass Minerals UK Limited",
-      "awards": 37,
-      "framework_awards": 27,
-      "non_framework_gbp": "215294446.09",
-      "buyers": 9,
+      "suppliers": "Compass - Services to Improve Health and Wellbeing; COMPASS CHC LTD; Compass Childrens Homes Ltd; COMPASS COMMUNITY SCHOOLS LIMITED; Compass Contract Services (U.K.) Limited; COMPASS CONTRACT SERVICES (U.K.) LIMITED; COMPASS INFRASTRUCTURE UK (CI UK) LIMITED; Compass IoT Limited; Compass Minerals UK Limited; COMPASS MINERALS UK LIMITED; COMPASS SUPPORT LTD",
+      "awards": 44,
+      "framework_awards": 30,
+      "non_framework_gbp": "216617446.09",
+      "buyers": 16,
       "latest_award": "2026-12-17"
     },
     {
@@ -195,12 +215,12 @@
       "market_segment": "MAIN MARKET",
       "icb_industry": "Industrials",
       "best_status": "confirmed",
-      "methods": "ch_parent_name, name_prefix_family",
-      "suppliers": "Mitie (Defence) Limited; Mitie Care & Custody Ltd; MITIE CLEANING & ENVIRONMENTAL SERVICES LIMITED; MITIE FM LIMITED; Mitie Landscapes Ltd; Mitie Limited; MITIE LIMITED; MITIE PROPERTY SERVICES (UK) LIMITED; Mitie Security Limited; MITIE SECURITY LIMITED; Mitie Security Ltd; Mitie Technical Facilities Management Ltd",
-      "awards": 26,
+      "methods": "ch_parent_name, name_exact, name_prefix_family",
+      "suppliers": "Mitie (Defence) Limited; Mitie Care & Custody Ltd; MITIE CLEANING & ENVIRONMENTAL SERVICES LIMITED; MITIE FM LIMITED; MITIE GROUP PLC; Mitie Landscapes Ltd; Mitie Limited; MITIE LIMITED; MITIE PROPERTY SERVICES (UK) LIMITED; Mitie Security Limited; MITIE SECURITY LIMITED; Mitie Security Ltd; Mitie Technical Facilities Management Ltd",
+      "awards": 27,
       "framework_awards": 6,
       "non_framework_gbp": "205257618.49",
-      "buyers": 21,
+      "buyers": 22,
       "latest_award": "2026-12-15"
     },
     {
@@ -224,11 +244,11 @@
       "icb_industry": "Financials",
       "best_status": "confirmed",
       "methods": "ch_parent_name, name_prefix_family",
-      "suppliers": "Barclays Bank; BARCLAYS BANK UK PLC",
-      "awards": 5,
-      "framework_awards": 0,
+      "suppliers": "Barclays Bank; BARCLAYS BANK PLC; BARCLAYS BANK UK PLC",
+      "awards": 7,
+      "framework_awards": 2,
       "non_framework_gbp": "118825154.25",
-      "buyers": 3,
+      "buyers": 4,
       "latest_award": "2026-11-30"
     },
     {
@@ -351,9 +371,9 @@
       "best_status": "confirmed",
       "methods": "ch_parent_name, name_prefix_family",
       "suppliers": "Kier Construction; Kier Construction Limited; Kier Construction Limited (1, 2, 3, 4, 7, 8, 9); Kier Facilities Services Limited; Kier Integrated Services; Kier Integrated Services Limited; KIER PROPERTY DEVELOPMENTS LIMITED; Kier Property Developments Limited a 1 b 1 c 1 7 h 1; Kier Property Developments Limited c 1 5 d 1 2 3 4 5 6 7 e 1 2 3 4 5 6 7 h 1; KIER SERVICES LIMITED",
-      "awards": 44,
+      "awards": 45,
       "framework_awards": 32,
-      "non_framework_gbp": "29758994.21",
+      "non_framework_gbp": "30531023.25",
       "buyers": 14,
       "latest_award": "2026-12-16"
     },
@@ -386,6 +406,20 @@
       "latest_award": "2026-12-08"
     },
     {
+      "issuer": "RESTORE PLC",
+      "ticker": "RST",
+      "market_segment": "AIM",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name, name_exact, name_prefix_family",
+      "suppliers": "Restore Clinical Ltd; Restore Datashred Limited; Restore Plc; RESTORE PLC",
+      "awards": 19,
+      "framework_awards": 5,
+      "non_framework_gbp": "5907128.0",
+      "buyers": 16,
+      "latest_award": "2026-12-16"
+    },
+    {
       "issuer": "HAYS PLC",
       "ticker": "HAS",
       "market_segment": "MAIN MARKET",
@@ -414,18 +448,18 @@
       "latest_award": "2026-10-14"
     },
     {
-      "issuer": "BABCOCK INTERNATIONAL GROUP PLC",
-      "ticker": "BAB",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Industrials",
+      "issuer": "TEAM PLC",
+      "ticker": "TEAM",
+      "market_segment": "AIM",
+      "icb_industry": "Financials",
       "best_status": "confirmed",
-      "methods": "ch_parent_name, name_exact, name_prefix_family",
-      "suppliers": "Babcock International Group; Babcock International Group (Devonport Royal Dockyard Limited); Babcock Land Defence Limited",
-      "awards": 4,
+      "methods": "ch_parent_name, name_prefix_family",
+      "suppliers": "TEAM EDUCATE LTD; TEAM HUB C.I.C.; TEAM INDUSTRIAL SERVICES (UK) LIMITED; TEAM Industrial Services (UK) Ltd; TEAM PROJECTS LTD; Team Safety Services",
+      "awards": 6,
       "framework_awards": 1,
-      "non_framework_gbp": "4672893.98",
-      "buyers": 3,
-      "latest_award": "2026-11-25"
+      "non_framework_gbp": "3669800.0",
+      "buyers": 6,
+      "latest_award": "2026-12-16"
     },
     {
       "issuer": "GATELEY (HOLDINGS) PLC",
@@ -461,27 +495,13 @@
       "market_segment": "AIM",
       "icb_industry": "Industrials",
       "best_status": "confirmed",
-      "methods": "ch_parent_name, name_prefix_family",
-      "suppliers": "JOURNEO PASSENGER SYSTEMS LIMITED; journeo passenger systems ltd",
-      "awards": 12,
-      "framework_awards": 0,
-      "non_framework_gbp": "3116599.12",
-      "buyers": 5,
-      "latest_award": "2026-12-04"
-    },
-    {
-      "issuer": "RESTORE PLC",
-      "ticker": "RST",
-      "market_segment": "AIM",
-      "icb_industry": "Industrials",
-      "best_status": "confirmed",
       "methods": "ch_parent_name, name_exact, name_prefix_family",
-      "suppliers": "Restore Clinical Ltd; Restore Datashred Limited; Restore Plc",
-      "awards": 12,
-      "framework_awards": 5,
-      "non_framework_gbp": "2868148.0",
-      "buyers": 10,
-      "latest_award": "2026-12-10"
+      "suppliers": "JOURNEO PASSENGER SYSTEMS LIMITED; journeo passenger systems ltd; JOURNEO PLC",
+      "awards": 13,
+      "framework_awards": 1,
+      "non_framework_gbp": "3116599.12",
+      "buyers": 6,
+      "latest_award": "2026-12-04"
     },
     {
       "issuer": "MADE TECH GROUP PLC",
@@ -503,13 +523,13 @@
       "market_segment": "MAIN MARKET",
       "icb_industry": "Industrials",
       "best_status": "confirmed",
-      "methods": "ch_parent_name",
-      "suppliers": "Breedon Trading Ltd",
-      "awards": 1,
-      "framework_awards": 0,
+      "methods": "ch_parent_name, name_exact",
+      "suppliers": "BREEDON GROUP PLC; Breedon Trading Ltd",
+      "awards": 2,
+      "framework_awards": 1,
       "non_framework_gbp": "1800000.0",
-      "buyers": 1,
-      "latest_award": "2026-11-13"
+      "buyers": 2,
+      "latest_award": "2026-12-17"
     },
     {
       "issuer": "QINETIQ GROUP PLC",
@@ -566,20 +586,6 @@
       "non_framework_gbp": "932000.0",
       "buyers": 7,
       "latest_award": "2026-12-01"
-    },
-    {
-      "issuer": "TEAM PLC",
-      "ticker": "TEAM",
-      "market_segment": "AIM",
-      "icb_industry": "Financials",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name, name_prefix_family",
-      "suppliers": "TEAM INDUSTRIAL SERVICES (UK) LIMITED; TEAM Industrial Services (UK) Ltd; Team Safety Services",
-      "awards": 3,
-      "framework_awards": 0,
-      "non_framework_gbp": "865000.0",
-      "buyers": 3,
-      "latest_award": "2026-12-16"
     },
     {
       "issuer": "RENTOKIL INITIAL PLC",
@@ -644,12 +650,26 @@
       "icb_industry": "Consumer Discretionary",
       "best_status": "confirmed",
       "methods": "ch_parent_name, name_prefix_family",
-      "suppliers": "REACH PUBLISHING SERVICES LIMITED; REACH SHARED SERVICES LIMITED",
-      "awards": 2,
-      "framework_awards": 1,
+      "suppliers": "REACH HIGH LEARNING HUB LTD; REACH PUBLISHING SERVICES LIMITED; REACH SHARED SERVICES LIMITED",
+      "awards": 4,
+      "framework_awards": 3,
       "non_framework_gbp": "450000.0",
-      "buyers": 2,
-      "latest_award": "2026-11-04"
+      "buyers": 3,
+      "latest_award": "2026-12-02"
+    },
+    {
+      "issuer": "SMITH & NEPHEW PLC",
+      "ticker": "SN.",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Health Care",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name, name_exact, name_fuzzy, name_prefix_family",
+      "suppliers": "Smith & Nephew (Ireland) Trading Limited; Smith & Nephew Plc; T.J.SMITH AND NEPHEW,LIMITED",
+      "awards": 5,
+      "framework_awards": 2,
+      "non_framework_gbp": "273080.6",
+      "buyers": 4,
+      "latest_award": "2026-11-26"
     },
     {
       "issuer": "MAINTEL HOLDINGS PLC",
@@ -678,23 +698,33 @@
       "non_framework_gbp": "134341.66",
       "buyers": 2,
       "latest_award": "2026-11-06"
-    },
-    {
-      "issuer": "M&C SAATCHI PLC",
-      "ticker": "SAA",
-      "market_segment": "AIM",
-      "icb_industry": "Consumer Discretionary",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name",
-      "suppliers": "M&C SAATCHI (UK) LIMITED",
-      "awards": 1,
-      "framework_awards": 0,
-      "non_framework_gbp": "125000.0",
-      "buyers": 1,
-      "latest_award": "2026-08-14"
     }
   ],
   "largest_non_framework_awards": [
+    {
+      "issuer": "MEARS GROUP PLC",
+      "ticker": "MER",
+      "status": "probable",
+      "supplier": "Mears Group Plc",
+      "buyer": "Moat Homes Limited",
+      "title": "Property Repairs and Maintenance",
+      "gbp": "420000000.0",
+      "award_date": "2026-10-19",
+      "contract_end": "2036-09-13",
+      "human_url": "https://www.find-tender.service.gov.uk/Notice/105875-2026"
+    },
+    {
+      "issuer": "BABCOCK INTERNATIONAL GROUP PLC",
+      "ticker": "BAB",
+      "status": "probable",
+      "supplier": "Babcock Aerospace Ltd",
+      "buyer": "Ministry of Defence",
+      "title": "Project TELUM - Provision of aerobatic capable, light powered training aircraft, Qualified Flying Instructors, and associated support services to enable ground and flying training capability, Air Experience Flying, Flying Grading and Streaming.",
+      "gbp": "340000000.0",
+      "award_date": null,
+      "contract_end": "2040-03-31",
+      "human_url": "https://www.find-tender.service.gov.uk/Notice/115059-2026"
+    },
     {
       "issuer": "MEARS GROUP PLC",
       "ticker": "MER",
@@ -718,18 +748,6 @@
       "award_date": "2026-11-05",
       "contract_end": "2031-03-28",
       "human_url": "https://www.find-tender.service.gov.uk/Notice/108764-2026"
-    },
-    {
-      "issuer": "SERCO GROUP PLC",
-      "ticker": "SRP",
-      "status": "confirmed",
-      "supplier": "Serco Limited",
-      "buyer": "Ministry of Defence",
-      "title": "Lyneham Technical Training Partnership",
-      "gbp": "144459613.78",
-      "award_date": "2026-11-05",
-      "contract_end": "2031-03-28",
-      "human_url": "https://www.find-tender.service.gov.uk/Notice/104997-2026"
     },
     {
       "issuer": "COSTAIN GROUP PLC",
@@ -790,6 +808,18 @@
       "award_date": "2026-12-04",
       "contract_end": "2033-12-03",
       "human_url": "https://www.contractsfinder.service.gov.uk/Notice/4df09e70-3e5c-4f99-af00-959ef7b69aa0"
+    },
+    {
+      "issuer": "SOFTCAT PLC",
+      "ticker": "SCT",
+      "status": "probable",
+      "supplier": "SOFTCAT PLC",
+      "buyer": "Places for People Group Ltd",
+      "title": "Places for People ERP System",
+      "gbp": "53400000.0",
+      "award_date": "2026-11-20",
+      "contract_end": "2037-01-15",
+      "human_url": "https://www.find-tender.service.gov.uk/Notice/110287-2026"
     },
     {
       "issuer": "NATIONAL GRID PLC",
@@ -900,18 +930,6 @@
       "human_url": "https://www.find-tender.service.gov.uk/Notice/111110-2026"
     },
     {
-      "issuer": "VISTRY GROUP PLC",
-      "ticker": "VTY",
-      "status": "confirmed",
-      "supplier": "VISTRY HOMES LIMITED",
-      "buyer": "Thirteen Housing Group Limited",
-      "title": "Bishops Park, Bishop Auckland - New Build Development",
-      "gbp": "20010000.0",
-      "award_date": null,
-      "contract_end": "2028-10-31",
-      "human_url": "https://www.find-tender.service.gov.uk/Notice/111100-2026"
-    },
-    {
       "issuer": "COSTAIN GROUP PLC",
       "ticker": "COST",
       "status": "confirmed",
@@ -982,70 +1000,68 @@
       "award_date": "2025-05-30",
       "contract_end": "2028-05-31",
       "human_url": "https://www.contractsfinder.service.gov.uk/Notice/9e103d6a-6ca0-4504-b61c-d82713478855"
-    },
-    {
-      "issuer": "MORGAN SINDALL GROUP PLC",
-      "ticker": "MGNS",
-      "status": "confirmed",
-      "supplier": "MORGAN SINDALL CONSTRUCTION & INFRASTRUCTURE LTD",
-      "buyer": "King's Lynn and West Norfolk Borough Council",
-      "title": "Design and Construction of Active Travel Hub at King's Lynn Enterprise Park",
-      "gbp": "7105553.0",
-      "award_date": "2026-10-15",
-      "contract_end": null,
-      "human_url": "https://www.find-tender.service.gov.uk/Notice/117452-2026"
     }
   ],
   "rejected_examples": [
     {
-      "supplier": "EVEREST RECRUITMENT AND SERVICES LTD",
-      "issuer": "EVEREST GLOBAL PLC",
-      "explanation": "'EVEREST RECRUITMENT AND SERVICES LTD' starts with the name 'everest' of EVEREST GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'everest' is a common word or name. REJECTED by registry: the Companies House ownership chain of 12983360 leads to no corporate parent, not EVEREST GLOBAL PLC."
+      "supplier": "ECCLESIASTICAL INSURANCE OFFICE PUBLIC LIMITED COMPANY",
+      "issuer": "ECCLESIASTICAL INSURANCE OFFICE PLC",
+      "explanation": "Normalised name 'ecclesiastical insurance office' is identical to listed issuer ECCLESIASTICAL INSURANCE OFFICE PLC, but no registry number links them yet. REJECTED by registry: the Companies House ownership chain of 00024869 leads to Benefact Trust Limited, not ECCLESIASTICAL INSURANCE OFFICE PLC."
     },
     {
-      "supplier": "Redcentric Solutions Ltd",
-      "issuer": "REDCENTRIC PLC",
-      "explanation": "'Redcentric Solutions Ltd' starts with the name 'redcentric' of REDCENTRIC PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 08397584 leads to no corporate parent, not REDCENTRIC PLC."
+      "supplier": "SUPREME EXECUTIVE CARS LIMITED",
+      "issuer": "SUPREME PLC",
+      "explanation": "'SUPREME EXECUTIVE CARS LIMITED' starts with the name 'supreme' of SUPREME PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'supreme' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03211164 leads to Knowsley Development Trust Limited, not SUPREME PLC."
     },
     {
-      "supplier": "COMPASS SUPPORT LTD",
-      "issuer": "COMPASS GROUP PLC",
-      "explanation": "'COMPASS SUPPORT LTD' starts with the name 'compass' of COMPASS GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'compass' is a common word or name. REJECTED by registry: the Companies House ownership chain of 16933200 leads to no corporate parent, not COMPASS GROUP PLC."
+      "supplier": "KINGFISHER UPVC WINDOWS & DOORS LIMITED",
+      "issuer": "KINGFISHER PLC",
+      "explanation": "'KINGFISHER UPVC WINDOWS & DOORS LIMITED' starts with the name 'kingfisher' of KINGFISHER PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 02538690 leads to Kfw Enterprises Ltd, not KINGFISHER PLC."
     },
     {
-      "supplier": "THE WISE GROUP",
-      "issuer": "WISE GROUP PLC",
-      "explanation": "Normalised name 'wise group' is identical to listed issuer WISE GROUP PLC, but no registry number links them yet. REJECTED by registry: the Companies House ownership chain of SC091095 leads to no corporate parent, not WISE GROUP PLC."
+      "supplier": "COHORT SOFTWARE LTD",
+      "issuer": "COHORT PLC",
+      "explanation": "'COHORT SOFTWARE LTD' starts with the name 'cohort' of COHORT PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'cohort' is a common word or name. REJECTED by registry: the Companies House ownership chain of 07946943 leads to Cority Software Inc., not COHORT PLC."
     },
     {
-      "supplier": "RC FORNAX PLC",
-      "issuer": "RC FORNAX PLC",
-      "explanation": "Normalised name 'rc fornax' is identical to listed issuer RC FORNAX PLC, but no registry number links them yet. REJECTED by registry: the Companies House ownership chain of 12795371 leads to no corporate parent, not RC FORNAX PLC."
+      "supplier": "DIALES CONSULT LIMITED",
+      "issuer": "DIALES GROUP PLC",
+      "explanation": "'DIALES CONSULT LIMITED' starts with the name 'diales' of DIALES GROUP PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 03881875 leads to Ab Traction, not DIALES GROUP PLC."
     },
     {
-      "supplier": "Smith & Nephew Plc",
-      "issuer": "SMITH & NEPHEW PLC",
-      "explanation": "Normalised name 'smith and nephew' is identical to listed issuer SMITH & NEPHEW PLC, but no registry number links them yet. REJECTED by registry: the Companies House ownership chain of 00324357 leads to no corporate parent, not SMITH & NEPHEW PLC."
+      "supplier": "SAGE CARE LIMITED",
+      "issuer": "THE SAGE GROUP PLC",
+      "explanation": "'SAGE CARE LIMITED' starts with the name 'sage' of THE SAGE GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'sage' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03288501 leads to Cch Sp Jco Limited, not THE SAGE GROUP PLC."
     },
     {
-      "supplier": "Unite Procurement UK Limited",
-      "issuer": "UNITE GROUP PLC",
-      "explanation": "'Unite Procurement UK Limited' starts with the name 'unite' of UNITE GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'unite' is a common word or name. REJECTED by registry: the Companies House ownership chain of 08627563 leads to no corporate parent, not UNITE GROUP PLC."
-    },
-    {
-      "supplier": "Mission Express LTD",
+      "supplier": "Mission Decisions Ltd",
       "issuer": "THE MISSION GROUP PLC",
-      "explanation": "'Mission Express LTD' starts with the name 'mission' of THE MISSION GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'mission' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03672615 leads to no corporate parent, not THE MISSION GROUP PLC."
+      "explanation": "'Mission Decisions Ltd' starts with the name 'mission' of THE MISSION GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'mission' is a common word or name. REJECTED by registry: the Companies House ownership chain of 14805595 leads to Cambridge Future Tech Ltd., not THE MISSION GROUP PLC."
     },
     {
-      "supplier": "Smiths (Gloucester) Ltd",
-      "issuer": "SMITHS GROUP PLC",
-      "explanation": "'Smiths (Gloucester) Ltd' starts with the name 'smiths' of SMITHS GROUP PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 04004654 leads to no corporate parent, not SMITHS GROUP PLC."
+      "supplier": "CHARIOT TRANSPORT SOLUTIONS LIMITED",
+      "issuer": "CHARIOT LIMITED",
+      "explanation": "'CHARIOT TRANSPORT SOLUTIONS LIMITED' starts with the name 'chariot' of CHARIOT LIMITED. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 14165063 leads to Conveya Group Limited, not CHARIOT LIMITED."
     },
     {
-      "supplier": "BARCLAYS BANK PLC",
-      "issuer": "BARCLAYS PLC",
-      "explanation": "'BARCLAYS BANK PLC' starts with the name 'barclays' of BARCLAYS PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 00048839 leads to no corporate parent, not BARCLAYS PLC."
+      "supplier": "Boston Limited",
+      "issuer": "BOSTON INTERNATIONAL HOLDINGS PLC",
+      "explanation": "'Boston Limited' starts with the name 'boston' of BOSTON INTERNATIONAL HOLDINGS PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'boston' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02771869 leads to Berry Bidco Limited, not BOSTON INTERNATIONAL HOLDINGS PLC."
+    },
+    {
+      "supplier": "TEAM TEACH LTD.",
+      "issuer": "TEAM PLC",
+      "explanation": "'TEAM TEACH LTD.' starts with the name 'team' of TEAM PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'team' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03770582 leads to Duster Tt Bidco Limited, not TEAM PLC."
+    },
+    {
+      "supplier": "ROBINSON & BIRDSELL LIMITED",
+      "issuer": "ROBINSON PLC",
+      "explanation": "'ROBINSON & BIRDSELL LIMITED' starts with the name 'robinson' of ROBINSON PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'robinson' is a common word or name. REJECTED by registry: the Companies House ownership chain of 00576778 leads to Brandon321 Ltd, not ROBINSON PLC."
+    },
+    {
+      "supplier": "RES GROUP LTD",
+      "issuer": "RS GROUP PLC",
+      "explanation": "Name similarity 94% between 'RES GROUP LTD' and RS GROUP PLC. Spelling variant or a different company. REJECTED by registry: the Companies House ownership chain of 03427453 leads to Res Group Holdings Ltd, not RS GROUP PLC."
     },
     {
       "supplier": "NATIONAL WESTMINSTER BANK PUBLIC LIMITED COMPANY",
@@ -1053,24 +1069,14 @@
       "explanation": "Normalised name 'national westminster bank' is identical to listed issuer NATIONAL WESTMINSTER BANK PLC, but no registry number links them yet. REJECTED by registry: the Companies House ownership chain of 00929027 leads to Natwest Group Plc, not NATIONAL WESTMINSTER BANK PLC."
     },
     {
-      "supplier": "Kier Construction Limited",
-      "issuer": "KIER GROUP PLC",
-      "explanation": "'Kier Construction Limited' starts with the name 'kier' of KIER GROUP PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 02708030 leads to no corporate parent, not KIER GROUP PLC."
+      "supplier": "Michael Page International Recruitment Ltd",
+      "issuer": "MICHAEL PAGE PLC",
+      "explanation": "'Michael Page International Recruitment Ltd' starts with the name 'michael page' of MICHAEL PAGE PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 04130921 leads to Pagegroup Plc, not MICHAEL PAGE PLC."
     },
     {
-      "supplier": "MITIE GROUP PLC",
-      "issuer": "MITIE GROUP PLC",
-      "explanation": "Normalised name 'mitie group' is identical to listed issuer MITIE GROUP PLC, but no registry number links them yet. REJECTED by registry: the Companies House ownership chain of SC019230 leads to no corporate parent, not MITIE GROUP PLC."
-    },
-    {
-      "supplier": "Triad Group Plc",
-      "issuer": "TRIAD GROUP PLC",
-      "explanation": "Normalised name 'triad group' is identical to listed issuer TRIAD GROUP PLC, but no registry number links them yet. REJECTED by registry: the Companies House ownership chain of 02285049 leads to no corporate parent, not TRIAD GROUP PLC."
-    },
-    {
-      "supplier": "Supreme Linguistic Services T/A Premium Linguistic Services Limited",
-      "issuer": "SUPREME PLC",
-      "explanation": "'Supreme Linguistic Services T/A Premium Linguistic Services Limited' starts with the name 'supreme' of SUPREME PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'supreme' is a common word or name. REJECTED by registry: the Companies House ownership chain of 09340464 leads to no corporate parent, not SUPREME PLC."
+      "supplier": "The Team",
+      "issuer": "TEAM PLC",
+      "explanation": "Normalised name 'team' is identical to listed issuer TEAM PLC, but no registry number links them yet. REJECTED by registry: the Companies House ownership chain of 01381015 leads to Writtle Holdings Limited, not TEAM PLC."
     }
   ],
   "framework_share": {
