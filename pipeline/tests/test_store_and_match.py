@@ -144,3 +144,16 @@ def test_no_corporate_parent_does_not_reject_same_name(conn):
     run_matching(conn)
     r = conn.execute("select * from entity_matches where issuer_id=%s", (iid,)).fetchone()
     assert r["status"] == "probable" and "no corporate parent" in r["explanation"]
+
+
+def test_listed_parent_found_from_chain_even_with_unrelated_name(conn):
+    ingest_release(conn, fr(award_release()), None)   # supplier 01234567 'Zorblax Defence Systems Limited'
+    iid = _issuer(conn, "Quasar Holdings PLC", "quasar holdings", None, "X6")
+    conn.execute("""insert into corporate_links (child_companies_house_number, parent_companies_house_number, parent_name,
+                    parent_country, relationship, evidence_kind, source) values
+                    ('01234567', '07777777', 'QUASAR HOLDINGS PLC', 'England', 'psc_corporate_control', 'fact', 'test')""")
+    conn.execute("update organisations set ownership_resolved_at=now() where companies_house_number='01234567'")
+    conn.commit()
+    run_matching(conn)
+    r = conn.execute("select * from entity_matches where issuer_id=%s", (iid,)).fetchone()
+    assert r["status"] == "confirmed" and r["method"] == "ch_parent_name"

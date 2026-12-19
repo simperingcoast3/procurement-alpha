@@ -99,8 +99,30 @@ class Matcher:
             frontier = nxt
         return out
 
+    def _registry_parent_matches(self, name: str, ch: str) -> list[Match]:
+        """Any listed issuer named in the supplier's Companies House ownership chain, whatever the supplier is called."""
+        chain = self._chain_names(ch)
+        out, seen = [], set()
+        for l in chain:
+            for i in self.by_norm.get(normalise(l["parent_name"]), []):
+                if i.id in seen:
+                    continue
+                seen.add(i.id)
+                out.append(Match(i.id, "ch_parent_name", "subsidiary", 0.9, "confirmed", "fact",
+                                 f"Companies House PSC register names {l['parent_name']} "
+                                 f"({l.get('parent_country') or 'country not stated'}) in the ownership chain of {name}.",
+                                 [{"child": x["child_companies_house_number"], "parent_name": x["parent_name"],
+                                   "source_url": x.get("source_url")} for x in chain]))
+        return out
+
     def match(self, name: str, norm: str, ch: str | None) -> list[Match]:
         out = self._match(name, norm, ch)
+        if any(m.evidence_kind == "fact" for m in out):
+            return out                      # registry number match: strongest evidence
+        if ch and ch in self.resolved:
+            reg = self._registry_parent_matches(name, ch)
+            if reg:
+                return reg
         if ch and ch in self.resolved and out and all(m.evidence_kind == "inference" for m in out):
             chain = self._chain_names(ch)
             # a foreign or unnumbered parent named exactly like the issuer: corroborated by the PSC register
@@ -124,6 +146,11 @@ class Matcher:
                         m.score = min(m.score, 0.3)
                         m.explanation += (f" Companies House shows no corporate parent for {ch}, so it is probably "
                                           "an independent company with a similar name.")
+                elif m.method == "name_exact":
+                    # Same legal name as a listed entity that itself has a parent (e.g. a subsidiary with listed
+                    # preference shares or bonds). The parent does not contradict the identity.
+                    m.explanation += (f" Companies House shows it is controlled by {chain[0]['parent_name']}; the listed "
+                                      "line may be this subsidiary's own securities.")
                 elif any(normalise(l["parent_name"]).startswith(issuer.core) for l in chain if is_distinctive(issuer.core)):
                     fam = next(l["parent_name"] for l in chain if normalise(l["parent_name"]).startswith(issuer.core))
                     m.status, m.score = "probable", max(m.score, 0.75)
