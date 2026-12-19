@@ -4,3 +4,4 @@ rapidfuzz>=3.9
 openpyxl>=3.1
 pytest>=8
 wordfreq>=3.1
+reportlab>=4.0
