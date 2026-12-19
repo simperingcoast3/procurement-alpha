@@ -1,0 +1,100 @@
+"""Companies House public data API (free; needs an API key - see docs/SETUP.md).
+
+Used to (1) find the registered number of each listed issuer and (2) walk the
+persons-with-significant-control register upwards from a supplier to its ultimate
+corporate parent. Every link stored is a documented FACT with its source URL.
+"""
+from . import config
+from .http import HttpClient
+from .matching.normalize import normalise, normalise_ch_number
+
+BASE = "https://api.company-information.service.gov.uk"
+
+
+class CompaniesHouse:
+    def __init__(self, api_key: str | None = None, http: HttpClient | None = None):
+        self.key = api_key or config.COMPANIES_HOUSE_API_KEY
+        if not self.key:
+            raise RuntimeError("COMPANIES_HOUSE_API_KEY is not set (see docs/SETUP.md)")
+        self.http = http or HttpClient(min_interval=0.6)  # limit is 600 requests / 5 minutes
+
+    def get(self, path: str, params=None):
+        return self.http.get_json(BASE + path, params=params, auth=(self.key, ""))
+
+    def corporate_parents(self, number: str) -> list[dict]:
+        data, url = self.get(f"/company/{number}/persons-with-significant-control", {"items_per_page": 100})
+        out = []
+        for it in data.get("items", []):
+            if "corporate-entity" not in it.get("kind", "") and "legal-person" not in it.get("kind", ""):
+                continue
+            ident = it.get("identification") or {}
+            reg = ident.get("registration_number")
+            uk = str(ident.get("country_registered", "")).lower() in ("england", "wales", "england and wales", "scotland",
+                                                                     "northern ireland", "united kingdom", "uk", "england & wales")
+            out.append({
+                "child_companies_house_number": number,
+                "parent_companies_house_number": normalise_ch_number(reg) if uk else None,
+                "parent_name": it.get("name"),
+                "parent_country": ident.get("country_registered"),
+                "relationship": "psc_corporate_control",
+                "evidence_kind": "fact",
+                "source": "companies_house_psc",
+                "source_url": f"https://find-and-update.company-information.service.gov.uk/company/{number}/persons-with-significant-control",
+                "ceased_on": it.get("ceased_on"),
+            })
+        return out
+
+    def find_number(self, issuer_name: str) -> tuple[str, str] | None:
+        """Exact normalised-name hit among active companies; returns (number, title) or None."""
+        data, _ = self.get("/search/companies", {"q": issuer_name, "items_per_page": 20})
+        target = normalise(issuer_name)
+        hits = [i for i in data.get("items", []) if normalise(i.get("title")) == target and i.get("company_status") == "active"]
+        if len(hits) == 1:
+            return hits[0]["company_number"], hits[0]["title"]
+        return None
+
+
+def store_links(conn, links: list[dict]):
+    for l in links:
+        conn.execute(
+            """insert into corporate_links (child_companies_house_number, parent_companies_house_number, parent_name,
+                   parent_country, relationship, evidence_kind, source, source_url, ceased_on)
+               values (%(child_companies_house_number)s, %(parent_companies_house_number)s, %(parent_name)s,
+                       %(parent_country)s, %(relationship)s, %(evidence_kind)s, %(source)s, %(source_url)s, %(ceased_on)s)
+               on conflict (child_companies_house_number, parent_name, relationship) do update set
+                   parent_companies_house_number=excluded.parent_companies_house_number,
+                   ceased_on=excluded.ceased_on, retrieved_at=now()""", l)
+
+
+def resolve_ownership(conn, ch: CompaniesHouse, max_depth: int = 6, limit: int | None = None) -> dict:
+    """Walk PSC chains for every supplier with a Companies House number not yet resolved."""
+    q = """select distinct o.companies_house_number as n from organisations o
+           where o.is_supplier and o.companies_house_number is not null
+             and o.ownership_resolved_at is null"""
+    numbers = [r["n"] for r in conn.execute(q + (f" limit {int(limit)}" if limit else ""))]
+    fetched = 0
+    for n in numbers:
+        frontier, seen = [n], {n}
+        for _ in range(max_depth):
+            nxt = []
+            for c in frontier:
+                if conn.execute("select 1 from corporate_links where child_companies_house_number=%s", (c,)).fetchone():
+                    continue
+                links = ch.corporate_parents(c)
+                fetched += 1
+                if not links:  # record that we looked: top of chain
+                    links = [{"child_companies_house_number": c, "parent_companies_house_number": None,
+                              "parent_name": "(no corporate PSC)", "parent_country": None,
+                              "relationship": "psc_none", "evidence_kind": "fact", "source": "companies_house_psc",
+                              "source_url": None, "ceased_on": None}]
+                store_links(conn, links)
+                conn.commit()
+                nxt += [l["parent_companies_house_number"] for l in links
+                        if l["parent_companies_house_number"] and l["parent_companies_house_number"] not in seen and not l["ceased_on"]]
+                seen.update(nxt)
+            frontier = nxt
+            if not frontier:
+                break
+        conn.execute("update organisations set ownership_resolved_at=now() where companies_house_number=%s", (n,))
+        conn.commit()
+    return {"suppliers": len(numbers), "psc_requests": fetched}

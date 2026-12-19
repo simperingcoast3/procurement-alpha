@@ -1,0 +1,199 @@
+"""Match procurement organisations (suppliers) to listed issuers.
+
+Every match records its method, whether it is a documented FACT or an INFERENCE, and a
+plain-English explanation. Methods, strongest first:
+
+  ch_number_exact     Supplier's Companies House number (published on the notice) equals the
+                      issuer's registered number.                       -> confirmed, fact
+  ch_parent_chain     Companies House PSC register shows the supplier is controlled, directly or
+                      through intermediate companies, by the listed issuer. -> confirmed, fact
+  name_exact          Normalised legal names are identical but no registry number links them.
+                                                                        -> probable, inference
+  name_prefix_family  Supplier name begins with the issuer's distinctive name
+                      (e.g. "Babcock Marine Ltd" vs "Babcock International Group PLC").
+                      Often a subsidiary, but must be verified.        -> candidate, inference
+  name_fuzzy          High string similarity (spelling variants).       -> candidate, inference
+
+When the supplier's full Companies House ownership chain is known and does NOT lead to the
+issuer, any name-based match is marked 'rejected' with the registry evidence. A one-word
+shared prefix that is an ordinary English word ('Future', 'Berkeley') scores lower.
+
+Rows a human has reviewed (reviewed_at set) are never overwritten.
+"""
+from dataclasses import dataclass
+
+from psycopg.types.json import Jsonb
+from rapidfuzz import fuzz, process
+
+from .normalize import distinctive_core, is_common_word, is_distinctive, normalise
+
+
+@dataclass
+class Issuer:
+    id: int
+    name: str
+    norm: str
+    core: str
+    ch: str | None
+
+
+@dataclass
+class Match:
+    issuer_id: int
+    method: str
+    relationship: str
+    score: float
+    status: str
+    evidence_kind: str
+    explanation: str
+    path: list | None = None
+
+
+FUZZY_THRESHOLD = 93
+
+
+class Matcher:
+    def __init__(self, issuers: list[Issuer], parent_links: dict[str, list[dict]] | None = None,
+                 resolved: set[str] | None = None):
+        self.resolved = resolved or set()   # CH numbers whose ownership chain has been fully looked up
+        self.issuers = issuers
+        self.by_ch = {i.ch: i for i in issuers if i.ch}
+        self.by_norm: dict[str, list[Issuer]] = {}
+        for i in issuers:
+            self.by_norm.setdefault(i.norm, []).append(i)
+        self.cores = [(i.core, i) for i in issuers if is_distinctive(i.core)]
+        self.norm_choices = {idx: i.norm for idx, i in enumerate(issuers)}
+        self.parent_links = parent_links or {}
+
+    # -- registry-based ----------------------------------------------------
+    def _parent_chain(self, ch: str, max_depth: int = 6) -> tuple[Issuer, list] | None:
+        path, seen, frontier = [], {ch}, [(ch, [])]
+        for _ in range(max_depth):
+            nxt = []
+            for child, p in frontier:
+                for link in self.parent_links.get(child, []):
+                    parent = link.get("parent_companies_house_number")
+                    step = p + [{"child": child, "parent": parent, "parent_name": link["parent_name"],
+                                 "source_url": link.get("source_url")}]
+                    if parent and parent in self.by_ch:
+                        return self.by_ch[parent], step
+                    if parent and parent not in seen:
+                        seen.add(parent)
+                        nxt.append((parent, step))
+            frontier = nxt
+        return None
+
+    def _chain_names(self, ch: str, max_depth: int = 6) -> list[dict]:
+        out, frontier, seen = [], [ch], {ch}
+        for _ in range(max_depth):
+            nxt = []
+            for c in frontier:
+                for l in self.parent_links.get(c, []):
+                    if l.get("relationship") == "psc_none":
+                        continue
+                    out.append(l)
+                    p = l.get("parent_companies_house_number")
+                    if p and p not in seen:
+                        seen.add(p)
+                        nxt.append(p)
+            frontier = nxt
+        return out
+
+    def match(self, name: str, norm: str, ch: str | None) -> list[Match]:
+        out = self._match(name, norm, ch)
+        if ch and ch in self.resolved and out and all(m.evidence_kind == "inference" for m in out):
+            chain = self._chain_names(ch)
+            # a foreign or unnumbered parent named exactly like the issuer: corroborated by the PSC register
+            for m in out:
+                issuer = next(i for i in self.issuers if i.id == m.issuer_id)
+                hit = [l for l in chain if normalise(l["parent_name"]) == issuer.norm]
+                if hit:
+                    m.method, m.relationship, m.score, m.status = "ch_parent_name", "subsidiary", 0.9, "confirmed"
+                    m.evidence_kind = "fact"
+                    m.explanation = (f"Companies House PSC register names {hit[0]['parent_name']} "
+                                     f"({hit[0].get('parent_country') or 'country not stated'}) as a controlling parent of {name}.")
+                    m.path = [{"child": l["child_companies_house_number"], "parent_name": l["parent_name"],
+                               "source_url": l.get("source_url")} for l in chain]
+                else:
+                    top = chain[-1]["parent_name"] if chain else "no corporate parent"
+                    m.status, m.score = "rejected", 0.0
+                    m.explanation += (f" REJECTED by registry: the Companies House ownership chain of {ch} leads to "
+                                      f"{top}, not {issuer.name}.")
+        return out
+
+    def _match(self, name: str, norm: str, ch: str | None) -> list[Match]:
+        out: list[Match] = []
+        if ch and ch in self.by_ch:
+            i = self.by_ch[ch]
+            out.append(Match(i.id, "ch_number_exact", "same_entity", 1.0, "confirmed", "fact",
+                             f"Companies House number {ch} on the procurement notice is the registered number of {i.name}."))
+            return out
+        if ch:
+            found = self._parent_chain(ch)
+            if found:
+                i, path = found
+                chain = " -> ".join([ch] + [s["parent_name"] for s in path])
+                out.append(Match(i.id, "ch_parent_chain", "subsidiary", 0.95, "confirmed", "fact",
+                                 f"Companies House PSC register: {chain}. {name} is controlled by {i.name}.", path))
+                return out
+        if not norm:
+            return out
+        for i in self.by_norm.get(norm, []):
+            out.append(Match(i.id, "name_exact", "same_entity", 0.85, "probable", "inference",
+                             f"Normalised name '{norm}' is identical to listed issuer {i.name}, but no registry number links them yet."))
+        if out:
+            return out
+        for core, i in self.cores:
+            if norm == core or norm.startswith(core + " "):
+                weak = is_common_word(core)
+                out.append(Match(i.id, "name_prefix_family", "subsidiary", 0.35 if weak else 0.6, "candidate", "inference",
+                                 f"'{name}' starts with the name '{core}' of {i.name}. Possibly a group company; "
+                                 "not verified against Companies House ownership records."
+                                 + (" Weak: '" + core + "' is a common word or name." if weak else "")))
+        if out:
+            return out
+        best = process.extractOne(norm, self.norm_choices, scorer=fuzz.ratio, score_cutoff=FUZZY_THRESHOLD)
+        if best:
+            i = self.issuers[best[2]]
+            out.append(Match(i.id, "name_fuzzy", "same_entity", round(best[1] / 100 * 0.7, 3), "candidate", "inference",
+                             f"Name similarity {best[1]:.0f}% between '{name}' and {i.name}. Spelling variant or a different company."))
+        return out
+
+
+def load_matcher(conn) -> Matcher:
+    from .normalize import distinctive_core as dc
+    issuers = [Issuer(r["id"], r["name"], r["normalised_name"], dc(r["normalised_name"]), r["companies_house_number"])
+               for r in conn.execute("select id, name, normalised_name, companies_house_number from listed_issuers where is_active")]
+    links: dict[str, list[dict]] = {}
+    for r in conn.execute("select * from corporate_links where evidence_kind='fact' and ceased_on is null"):
+        links.setdefault(r["child_companies_house_number"], []).append(r)
+    resolved = {r["n"] for r in conn.execute(
+        "select companies_house_number n from organisations where ownership_resolved_at is not null")}
+    return Matcher(issuers, links, resolved)
+
+
+def run_matching(conn, only_suppliers: bool = True) -> dict:
+    m = load_matcher(conn)
+    q = "select id, name, normalised_name, companies_house_number from organisations"
+    if only_suppliers:
+        q += " where is_supplier"
+    counts: dict[str, int] = {}
+    orgs = conn.execute(q).fetchall()
+    with conn.transaction():
+        conn.execute("delete from entity_matches where reviewed_at is null")
+        for o in orgs:
+            for x in m.match(o["name"], o["normalised_name"], o["companies_house_number"]):
+                conn.execute(
+                    """insert into entity_matches (organisation_id, issuer_id, method, relationship, score, status,
+                                                   evidence_kind, explanation, path)
+                       values (%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                       on conflict (organisation_id, issuer_id, method) do update set
+                         score=excluded.score, status=excluded.status, explanation=excluded.explanation,
+                         path=excluded.path, relationship=excluded.relationship
+                       where entity_matches.reviewed_at is null""",
+                    (o["id"], x.issuer_id, x.method, x.relationship, x.score, x.status, x.evidence_kind,
+                     x.explanation, Jsonb(x.path) if x.path else None))
+                counts[x.method] = counts.get(x.method, 0) + 1
+    conn.commit()
+    counts["organisations_checked"] = len(orgs)
+    return counts
