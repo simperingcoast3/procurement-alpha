@@ -56,6 +56,8 @@ jobs:
         if: inputs.renormalise
         run: python -m pa.cli renormalise
       - run: python -m pa.cli update fts cf
+      - name: Name matching (tells the ownership step which suppliers to check first)
+        run: python -m pa.cli match
       - name: Ownership chains
         if: env.COMPANIES_HOUSE_API_KEY != ''
         run: python -m pa.cli ownership --max-minutes 90
