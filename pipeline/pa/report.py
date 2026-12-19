@@ -6,7 +6,7 @@ def _rows(conn, q, params=()):
     return [dict(r) for r in conn.execute(q, params).fetchall()]
 
 
-def build(conn, top_n: int = 40) -> dict:
+def build(conn, top_n: int = 120) -> dict:
     out: dict = {"generated_at": datetime.now(timezone.utc).isoformat()}
     out["counts"] = {t: conn.execute(f"select count(*) n from {t}").fetchone()["n"] for t in
                      ["source_documents", "notices", "awards", "organisations", "listed_issuers",
