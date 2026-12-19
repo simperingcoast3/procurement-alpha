@@ -116,6 +116,10 @@ def build_pdf(d: dict, path: str):
         '<font color="#9b3a2a"><b>Candidate</b></font> is name similarity only (for example "Kier Construction Ltd" and '
         "Kier Group plc). Often right, sometimes wrong. Treat as a lead to verify, not a fact.",
         "<b>Rejected</b> means a name looked similar but the ownership register shows a different parent.",
+        "Companies House lists any company holding <b>over 25%</b> of shares or votes, so a confirmed link can be a joint "
+        "venture or minority stake (for example an infrastructure fund's share of a rolling-stock company), not a wholly "
+        "owned subsidiary. The listed company's share of the contract may therefore be partial.",
+        "A listed company can appear twice when it has more than one listed security (for example ordinary and preference shares).",
         "All values are as published by the buyer. A contract value is the buyer's estimate of total spend over the whole "
         "contract term. It is not annual revenue and is not guaranteed.",
     ]:
