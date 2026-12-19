@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T21:02:07.169679+00:00",
+  "generated_at": "2026-12-19T21:10:11.201996+00:00",
   "counts": {
     "source_documents": 21536,
     "notices": 21532,
@@ -7,7 +7,7 @@
     "organisations": 18860,
     "listed_issuers": 1601,
     "corporate_links": 10646,
-    "entity_matches": 345
+    "entity_matches": 477
   },
   "coverage": [
     {
@@ -64,9 +64,9 @@
     {
       "source": "cf",
       "status": "succeeded",
-      "n": 51,
+      "n": 52,
       "new_docs": 4529,
-      "last": "2026-12-19 21:00:19.757231+00:00"
+      "last": "2026-12-19 21:07:49.992590+00:00"
     },
     {
       "source": "fts",
@@ -78,9 +78,9 @@
     {
       "source": "fts",
       "status": "succeeded",
-      "n": 51,
+      "n": 52,
       "new_docs": 16707,
-      "last": "2026-12-19 21:00:17.576522+00:00"
+      "last": "2026-12-19 21:07:47.479939+00:00"
     }
   ],
   "ingestion_failures": [],
@@ -90,22 +90,22 @@
   },
   "matches": [
     {
+      "method": "ch_parent_name",
+      "status": "confirmed",
+      "evidence_kind": "fact",
+      "n": 205
+    },
+    {
       "method": "name_prefix_family",
       "status": "candidate",
       "evidence_kind": "inference",
       "n": 193
     },
     {
-      "method": "ch_parent_name",
-      "status": "confirmed",
-      "evidence_kind": "fact",
-      "n": 72
-    },
-    {
       "method": "name_exact",
       "status": "probable",
       "evidence_kind": "inference",
-      "n": 34
+      "n": 36
     },
     {
       "method": "name_prefix_family",
@@ -124,12 +124,6 @@
       "status": "candidate",
       "evidence_kind": "inference",
       "n": 4
-    },
-    {
-      "method": "name_exact",
-      "status": "rejected",
-      "evidence_kind": "inference",
-      "n": 3
     },
     {
       "method": "name_fuzzy",
@@ -152,6 +146,20 @@
       "non_framework_gbp": "860029131.0",
       "buyers": 3,
       "latest_award": "2026-10-19"
+    },
+    {
+      "issuer": "ABERDEEN GROUP PLC",
+      "ticker": "ABDN",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Financials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "Rock Rail East Anglia PLC",
+      "awards": 1,
+      "framework_awards": 0,
+      "non_framework_gbp": "767405664.0",
+      "buyers": 1,
+      "latest_award": "2026-10-16"
     },
     {
       "issuer": "COMPUTACENTER PLC",
@@ -182,6 +190,20 @@
       "latest_award": "2026-11-25"
     },
     {
+      "issuer": "MORGAN SINDALL GROUP PLC",
+      "ticker": "MGNS",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name, name_prefix_family",
+      "suppliers": "ECF (GENERAL PARTNER) LIMITED; LOVELL PARTNERSHIPS LIMITED; Morgan Sindall Consortium LLP a 1 2 3 4 5 6 7 8 b 1 2 3 4 5 6 7 8 c 1 2 3 4 5 6 7 8 d 1 2 3 4 5 6 7 8 e 1 2 3 4 5 6 7 8 f 1 2 3 4 5 6 7 8 h 1 2 3 4 5 6 7 8; MORGAN SINDALL CONSTRUCTION & INFRASTRUCTURE LTD; Morgan Sindall Construction & Infrastructure Ltd (1); Morgan Sindall Construction and Infrastructure Ltd; Muse Places Limited; OVERBURY PLC",
+      "awards": 48,
+      "framework_awards": 37,
+      "non_framework_gbp": "379135321.19",
+      "buyers": 13,
+      "latest_award": "2026-12-26"
+    },
+    {
       "issuer": "SERCO GROUP PLC",
       "ticker": "SRP",
       "market_segment": "MAIN MARKET",
@@ -194,6 +216,20 @@
       "non_framework_gbp": "289288872.56",
       "buyers": 4,
       "latest_award": "2026-12-10"
+    },
+    {
+      "issuer": "FIRSTGROUP PLC",
+      "ticker": "FGP",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "Coastal Red Ltd T/A Lynx; First Customer Contact Limited; FIRST RAIL HOLDINGS LIMITED; FIRST SOUTH YORKSHIRE LIMITED; FIRST WEST YORKSHIRE LIMITED",
+      "awards": 8,
+      "framework_awards": 0,
+      "non_framework_gbp": "264008865.34",
+      "buyers": 4,
+      "latest_award": "2026-12-18"
     },
     {
       "issuer": "COMPASS GROUP PLC",
@@ -216,11 +252,11 @@
       "icb_industry": "Industrials",
       "best_status": "confirmed",
       "methods": "ch_parent_name, name_exact, name_prefix_family",
-      "suppliers": "Mitie (Defence) Limited; Mitie Care & Custody Ltd; MITIE CLEANING & ENVIRONMENTAL SERVICES LIMITED; MITIE FM LIMITED; MITIE GROUP PLC; Mitie Landscapes Ltd; Mitie Limited; MITIE LIMITED; MITIE PROPERTY SERVICES (UK) LIMITED; Mitie Security Limited; MITIE SECURITY LIMITED; Mitie Security Ltd; Mitie Technical Facilities Management Ltd",
-      "awards": 27,
-      "framework_awards": 6,
+      "suppliers": "Mitie (Defence) Limited; Mitie Care & Custody Ltd; MITIE CLEANING & ENVIRONMENTAL SERVICES LIMITED; MITIE FM LIMITED; MITIE GROUP PLC; Mitie Landscapes Ltd; Mitie Limited; MITIE LIMITED; MITIE PROPERTY SERVICES (UK) LIMITED; Mitie Security Limited; MITIE SECURITY LIMITED; Mitie Security Ltd; Mitie Technical Facilities Management Ltd; Tersus Consultancy Ltd",
+      "awards": 28,
+      "framework_awards": 7,
       "non_framework_gbp": "205257618.49",
-      "buyers": 22,
+      "buyers": 23,
       "latest_award": "2026-12-15"
     },
     {
@@ -322,6 +358,48 @@
       "latest_award": "2026-12-07"
     },
     {
+      "issuer": "BYTES TECHNOLOGY GROUP PLC",
+      "ticker": "BYIT",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Technology",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "BYTES SOFTWARE SERVICES LIMITED; PHOENIX SOFTWARE LIMITED",
+      "awards": 53,
+      "framework_awards": 4,
+      "non_framework_gbp": "75280374.03",
+      "buyers": 44,
+      "latest_award": "2026-12-18"
+    },
+    {
+      "issuer": "EARNZ PLC",
+      "ticker": "EARN",
+      "market_segment": "AIM",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "A&D CARBON SOLUTIONS LTD; COSGROVE & DREW LTD",
+      "awards": 4,
+      "framework_awards": 3,
+      "non_framework_gbp": "60000000.0",
+      "buyers": 3,
+      "latest_award": "2026-11-26"
+    },
+    {
+      "issuer": "BT GROUP PLC",
+      "ticker": "BT.A",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Telecommunications",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name, name_exact",
+      "suppliers": "British Telecommunications Limited; BT Group plc",
+      "awards": 11,
+      "framework_awards": 0,
+      "non_framework_gbp": "56809226.80",
+      "buyers": 10,
+      "latest_award": "2026-12-11"
+    },
+    {
       "issuer": "GALLIFORD TRY HOLDINGS PLC",
       "ticker": "GFRD",
       "market_segment": "MAIN MARKET",
@@ -336,15 +414,29 @@
       "latest_award": "2026-12-03"
     },
     {
+      "issuer": "BAE SYSTEMS PLC",
+      "ticker": "BA.",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name, name_exact, name_prefix_family",
+      "suppliers": "BAE Surface Ships; BAE Systems; BAE SYSTEMS APPLIED INTELLIGENCE LIMITED",
+      "awards": 4,
+      "framework_awards": 2,
+      "non_framework_gbp": "47715397.0",
+      "buyers": 4,
+      "latest_award": "2026-12-18"
+    },
+    {
       "issuer": "TRAVIS PERKINS PLC",
       "ticker": "TPK",
       "market_segment": "MAIN MARKET",
       "icb_industry": "Industrials",
       "best_status": "confirmed",
       "methods": "ch_parent_name, name_prefix_family",
-      "suppliers": "Travis Perkins Trading Company Limited; TRAVIS PERKINS TRADING COMPANY LIMITED",
-      "awards": 8,
-      "framework_awards": 6,
+      "suppliers": "Keyline Civils Specialist Limited; Travis Perkins Trading Company Limited; TRAVIS PERKINS TRADING COMPANY LIMITED",
+      "awards": 9,
+      "framework_awards": 7,
       "non_framework_gbp": "43000000.0",
       "buyers": 4,
       "latest_award": "2026-12-14"
@@ -364,6 +456,34 @@
       "latest_award": "2026-11-24"
     },
     {
+      "issuer": "HALMA PLC",
+      "ticker": "HLMA",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "NAVTECH RADAR LIMITED",
+      "awards": 1,
+      "framework_awards": 0,
+      "non_framework_gbp": "37800000.0",
+      "buyers": 1,
+      "latest_award": null
+    },
+    {
+      "issuer": "LEGAL & GENERAL GROUP PLC",
+      "ticker": "LGEN",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Financials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "ECF (GENERAL PARTNER) LIMITED",
+      "awards": 1,
+      "framework_awards": 0,
+      "non_framework_gbp": "34345803.0",
+      "buyers": 1,
+      "latest_award": null
+    },
+    {
       "issuer": "KIER GROUP PLC",
       "ticker": "KIE",
       "market_segment": "MAIN MARKET",
@@ -378,18 +498,46 @@
       "latest_award": "2026-12-16"
     },
     {
-      "issuer": "MORGAN SINDALL GROUP PLC",
-      "ticker": "MGNS",
+      "issuer": "NATWEST GROUP PLC",
+      "ticker": "91ID",
       "market_segment": "MAIN MARKET",
-      "icb_industry": "Industrials",
+      "icb_industry": "Financials",
       "best_status": "confirmed",
-      "methods": "ch_parent_name, name_prefix_family",
-      "suppliers": "Morgan Sindall Consortium LLP a 1 2 3 4 5 6 7 8 b 1 2 3 4 5 6 7 8 c 1 2 3 4 5 6 7 8 d 1 2 3 4 5 6 7 8 e 1 2 3 4 5 6 7 8 f 1 2 3 4 5 6 7 8 h 1 2 3 4 5 6 7 8; MORGAN SINDALL CONSTRUCTION & INFRASTRUCTURE LTD; Morgan Sindall Construction & Infrastructure Ltd (1); Morgan Sindall Construction and Infrastructure Ltd",
-      "awards": 43,
-      "framework_awards": 36,
-      "non_framework_gbp": "19441555.64",
-      "buyers": 9,
-      "latest_award": "2026-12-26"
+      "methods": "ch_parent_name, name_exact",
+      "suppliers": "NATIONAL WESTMINSTER BANK PUBLIC LIMITED COMPANY; NATWEST GROUP PLC; Royal Bank of Scotland plc",
+      "awards": 7,
+      "framework_awards": 4,
+      "non_framework_gbp": "14100000.0",
+      "buyers": 4,
+      "latest_award": "2026-11-26"
+    },
+    {
+      "issuer": "NATWEST GROUP PLC",
+      "ticker": "NWG",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Financials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name, name_exact",
+      "suppliers": "NATIONAL WESTMINSTER BANK PUBLIC LIMITED COMPANY; NATWEST GROUP PLC; Royal Bank of Scotland plc",
+      "awards": 7,
+      "framework_awards": 4,
+      "non_framework_gbp": "14100000.0",
+      "buyers": 4,
+      "latest_award": "2026-11-26"
+    },
+    {
+      "issuer": "NATWEST GROUP PLC",
+      "ticker": "90ID",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Financials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name, name_exact",
+      "suppliers": "NATIONAL WESTMINSTER BANK PUBLIC LIMITED COMPANY; NATWEST GROUP PLC; Royal Bank of Scotland plc",
+      "awards": 7,
+      "framework_awards": 4,
+      "non_framework_gbp": "14100000.0",
+      "buyers": 4,
+      "latest_award": "2026-11-26"
     },
     {
       "issuer": "PERSIMMON PLC",
@@ -412,12 +560,40 @@
       "icb_industry": "Industrials",
       "best_status": "confirmed",
       "methods": "ch_parent_name, name_exact, name_prefix_family",
-      "suppliers": "Restore Clinical Ltd; Restore Datashred Limited; Restore Plc; RESTORE PLC",
-      "awards": 19,
+      "suppliers": "Restore Clinical Ltd; Restore Datashred Limited; Restore Plc; RESTORE PLC; Synertec Limited",
+      "awards": 21,
       "framework_awards": 5,
-      "non_framework_gbp": "5907128.0",
-      "buyers": 16,
+      "non_framework_gbp": "7571946.78",
+      "buyers": 18,
       "latest_award": "2026-12-16"
+    },
+    {
+      "issuer": "COHORT PLC",
+      "ticker": "CHRT",
+      "market_segment": "AIM",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "MARLBOROUGH COMMUNICATIONS LIMITED",
+      "awards": 7,
+      "framework_awards": 1,
+      "non_framework_gbp": "7018744.0",
+      "buyers": 3,
+      "latest_award": "2026-11-24"
+    },
+    {
+      "issuer": "PULSAR GROUP PLC",
+      "ticker": "PULS",
+      "market_segment": "AIM",
+      "icb_industry": "Technology",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name, name_prefix_family",
+      "suppliers": "Access Intelligence Media and Communications Ltd; Pulsar; Pulsar Laboratories d.o.o.",
+      "awards": 5,
+      "framework_awards": 0,
+      "non_framework_gbp": "6067515.0",
+      "buyers": 5,
+      "latest_award": "2026-12-10"
     },
     {
       "issuer": "HAYS PLC",
@@ -448,259 +624,89 @@
       "latest_award": "2026-10-14"
     },
     {
-      "issuer": "TEAM PLC",
-      "ticker": "TEAM",
-      "market_segment": "AIM",
+      "issuer": "LLOYDS BANKING GROUP PLC",
+      "ticker": "LLPD",
+      "market_segment": "MAIN MARKET",
       "icb_industry": "Financials",
       "best_status": "confirmed",
-      "methods": "ch_parent_name, name_prefix_family",
-      "suppliers": "TEAM EDUCATE LTD; TEAM HUB C.I.C.; TEAM INDUSTRIAL SERVICES (UK) LIMITED; TEAM Industrial Services (UK) Ltd; TEAM PROJECTS LTD; Team Safety Services",
-      "awards": 6,
-      "framework_awards": 1,
-      "non_framework_gbp": "3669800.0",
-      "buyers": 6,
-      "latest_award": "2026-12-16"
-    },
-    {
-      "issuer": "GATELEY (HOLDINGS) PLC",
-      "ticker": "GTLY",
-      "market_segment": "AIM",
-      "icb_industry": "Industrials",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name, name_prefix_family",
-      "suppliers": "GATELEY GLOBAL LIMITED; GATELEY HAMER LIMITED; GATELEY PLC; GATELEY RJA LIMITED; Gateley Smithers Purslow Limited; GATELEY VINDEN LIMITED",
-      "awards": 11,
-      "framework_awards": 9,
-      "non_framework_gbp": "3600000.0",
-      "buyers": 4,
-      "latest_award": "2026-12-15"
-    },
-    {
-      "issuer": "VODAFONE GROUP PLC",
-      "ticker": "VOD",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Telecommunications",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name, name_prefix_family",
-      "suppliers": "VODAFONE 5 LTD; Vodafone Limited; VODAFONE LIMITED",
-      "awards": 13,
-      "framework_awards": 1,
-      "non_framework_gbp": "3366873.83",
-      "buyers": 12,
-      "latest_award": "2026-12-28"
-    },
-    {
-      "issuer": "JOURNEO PLC",
-      "ticker": "JNEO",
-      "market_segment": "AIM",
-      "icb_industry": "Industrials",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name, name_exact, name_prefix_family",
-      "suppliers": "JOURNEO PASSENGER SYSTEMS LIMITED; journeo passenger systems ltd; JOURNEO PLC",
-      "awards": 13,
-      "framework_awards": 1,
-      "non_framework_gbp": "3116599.12",
-      "buyers": 6,
-      "latest_award": "2026-12-04"
-    },
-    {
-      "issuer": "MADE TECH GROUP PLC",
-      "ticker": "MTEC",
-      "market_segment": "AIM",
-      "icb_industry": "Technology",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name, name_prefix_family",
-      "suppliers": "Made Tech Limited; MADE TECH LIMITED",
-      "awards": 2,
-      "framework_awards": 0,
-      "non_framework_gbp": "2320834.0",
-      "buyers": 2,
-      "latest_award": "2026-12-17"
-    },
-    {
-      "issuer": "BREEDON GROUP PLC",
-      "ticker": "BREE",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Industrials",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name, name_exact",
-      "suppliers": "BREEDON GROUP PLC; Breedon Trading Ltd",
-      "awards": 2,
-      "framework_awards": 1,
-      "non_framework_gbp": "1800000.0",
-      "buyers": 2,
-      "latest_award": "2026-12-17"
-    },
-    {
-      "issuer": "QINETIQ GROUP PLC",
-      "ticker": "QQ.",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Industrials",
-      "best_status": "confirmed",
       "methods": "ch_parent_name",
-      "suppliers": "Qinetiq Limited",
-      "awards": 2,
-      "framework_awards": 1,
-      "non_framework_gbp": "1500000.0",
-      "buyers": 2,
-      "latest_award": null
+      "suppliers": "Agile Applications Limited; AMBERJACK GLOBAL LIMITED; ASHTONS HOSPITAL PHARMACY SERVICES LIMITED; EUROPEAN ADMINISTRATION LIMITED; IEG4 LIMITED; Kick ICT Group Ltd; LEX AUTOLEASE LIMITED; LLOYDS BANK PLC; Talos 360 Ltd; TMC Pharma Services Ltd; TUSKERDIRECT LIMITED",
+      "awards": 25,
+      "framework_awards": 13,
+      "non_framework_gbp": "4025551.43",
+      "buyers": 16,
+      "latest_award": "2026-12-14"
     },
     {
-      "issuer": "NETCALL PLC",
-      "ticker": "NET",
-      "market_segment": "AIM",
-      "icb_industry": "Technology",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name, name_prefix_family",
-      "suppliers": "Netcall Technology Limited; NETCALL TECHNOLOGY LIMITED",
-      "awards": 6,
-      "framework_awards": 1,
-      "non_framework_gbp": "1418673.0",
-      "buyers": 4,
-      "latest_award": "2026-11-05"
-    },
-    {
-      "issuer": "RICOH CO LTD",
-      "ticker": "RICO",
-      "market_segment": "ADMISSION TO TRADING ONLY",
-      "icb_industry": "Technology",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name, name_prefix_family",
-      "suppliers": "Ricoh UK Limited; RICOH UK LIMITED; Ricoh UK Ltd",
-      "awards": 17,
-      "framework_awards": 6,
-      "non_framework_gbp": "1259049.86",
-      "buyers": 11,
-      "latest_award": "2026-11-25"
-    },
-    {
-      "issuer": "TOTALENERGIES SE",
-      "ticker": "TTE",
+      "issuer": "LLOYDS BANKING GROUP PLC",
+      "ticker": "LLPH",
       "market_segment": "MAIN MARKET",
-      "icb_industry": "Energy",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name, name_prefix_family",
-      "suppliers": "TotalEnergies Gas & Power Ltd; TotalEnergies Gas and Power Limited; TOTALENERGIES MARKETING GHANA PLC",
-      "awards": 10,
-      "framework_awards": 8,
-      "non_framework_gbp": "932000.0",
-      "buyers": 7,
-      "latest_award": "2026-12-01"
-    },
-    {
-      "issuer": "RENTOKIL INITIAL PLC",
-      "ticker": "RTO",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Industrials",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name, name_prefix_family",
-      "suppliers": "Rentokil Initial UK Ltd; Rentokil Initial UK Ltd t/a Initial Washroom Hygiene",
-      "awards": 3,
-      "framework_awards": 1,
-      "non_framework_gbp": "600246.45",
-      "buyers": 3,
-      "latest_award": "2026-11-10"
-    },
-    {
-      "issuer": "SUNBELT RENTALS HOLDINGS, INC.",
-      "ticker": "SUNB",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Industrials",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name, name_prefix_family",
-      "suppliers": "Sunbelt rentals limited; SUNBELT RENTALS LIMITED",
-      "awards": 12,
-      "framework_awards": 8,
-      "non_framework_gbp": "591712.0",
-      "buyers": 7,
-      "latest_award": "2026-12-09"
-    },
-    {
-      "issuer": "TRIBAL GROUP PLC",
-      "ticker": "TRB",
-      "market_segment": "AIM",
       "icb_industry": "Financials",
       "best_status": "confirmed",
-      "methods": "ch_parent_name, name_prefix_family",
-      "suppliers": "Tribal 3D Ltd; Tribal Education Limited",
-      "awards": 4,
-      "framework_awards": 0,
-      "non_framework_gbp": "534098.0",
-      "buyers": 2,
-      "latest_award": "2026-09-14"
+      "methods": "ch_parent_name",
+      "suppliers": "Agile Applications Limited; AMBERJACK GLOBAL LIMITED; ASHTONS HOSPITAL PHARMACY SERVICES LIMITED; EUROPEAN ADMINISTRATION LIMITED; IEG4 LIMITED; Kick ICT Group Ltd; LEX AUTOLEASE LIMITED; LLOYDS BANK PLC; Talos 360 Ltd; TMC Pharma Services Ltd; TUSKERDIRECT LIMITED",
+      "awards": 25,
+      "framework_awards": 13,
+      "non_framework_gbp": "4025551.43",
+      "buyers": 16,
+      "latest_award": "2026-12-14"
     },
     {
-      "issuer": "DOTDIGITAL GROUP PLC",
-      "ticker": "DOTD",
-      "market_segment": "AIM",
-      "icb_industry": "Technology",
+      "issuer": "LLOYDS BANKING GROUP PLC",
+      "ticker": "LLPJ",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Financials",
       "best_status": "confirmed",
       "methods": "ch_parent_name",
-      "suppliers": "DOTDIGITAL EMEA LIMITED",
-      "awards": 1,
-      "framework_awards": 0,
-      "non_framework_gbp": "510000.0",
-      "buyers": 1,
-      "latest_award": "2026-11-30"
+      "suppliers": "Agile Applications Limited; AMBERJACK GLOBAL LIMITED; ASHTONS HOSPITAL PHARMACY SERVICES LIMITED; EUROPEAN ADMINISTRATION LIMITED; IEG4 LIMITED; Kick ICT Group Ltd; LEX AUTOLEASE LIMITED; LLOYDS BANK PLC; Talos 360 Ltd; TMC Pharma Services Ltd; TUSKERDIRECT LIMITED",
+      "awards": 25,
+      "framework_awards": 13,
+      "non_framework_gbp": "4025551.43",
+      "buyers": 16,
+      "latest_award": "2026-12-14"
     },
     {
-      "issuer": "REACH PLC",
-      "ticker": "RCH",
+      "issuer": "LLOYDS BANKING GROUP PLC",
+      "ticker": "LLOY",
       "market_segment": "MAIN MARKET",
-      "icb_industry": "Consumer Discretionary",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name, name_prefix_family",
-      "suppliers": "REACH HIGH LEARNING HUB LTD; REACH PUBLISHING SERVICES LIMITED; REACH SHARED SERVICES LIMITED",
-      "awards": 4,
-      "framework_awards": 3,
-      "non_framework_gbp": "450000.0",
-      "buyers": 3,
-      "latest_award": "2026-12-02"
-    },
-    {
-      "issuer": "SMITH & NEPHEW PLC",
-      "ticker": "SN.",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Health Care",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name, name_exact, name_fuzzy, name_prefix_family",
-      "suppliers": "Smith & Nephew (Ireland) Trading Limited; Smith & Nephew Plc; T.J.SMITH AND NEPHEW,LIMITED",
-      "awards": 5,
-      "framework_awards": 2,
-      "non_framework_gbp": "273080.6",
-      "buyers": 4,
-      "latest_award": "2026-11-26"
-    },
-    {
-      "issuer": "MAINTEL HOLDINGS PLC",
-      "ticker": "MAI",
-      "market_segment": "AIM",
-      "icb_industry": "Telecommunications",
+      "icb_industry": "Financials",
       "best_status": "confirmed",
       "methods": "ch_parent_name",
-      "suppliers": "MAINTEL EUROPE LIMITED",
-      "awards": 3,
-      "framework_awards": 0,
-      "non_framework_gbp": "240631.54",
-      "buyers": 2,
-      "latest_award": "2026-07-30"
+      "suppliers": "Agile Applications Limited; AMBERJACK GLOBAL LIMITED; ASHTONS HOSPITAL PHARMACY SERVICES LIMITED; EUROPEAN ADMINISTRATION LIMITED; IEG4 LIMITED; Kick ICT Group Ltd; LEX AUTOLEASE LIMITED; LLOYDS BANK PLC; Talos 360 Ltd; TMC Pharma Services Ltd; TUSKERDIRECT LIMITED",
+      "awards": 25,
+      "framework_awards": 13,
+      "non_framework_gbp": "4025551.43",
+      "buyers": 16,
+      "latest_award": "2026-12-14"
     },
     {
-      "issuer": "RIGHTMOVE PLC",
-      "ticker": "RMV",
+      "issuer": "LLOYDS BANKING GROUP PLC",
+      "ticker": "LLPC",
       "market_segment": "MAIN MARKET",
-      "icb_industry": "Real Estate",
+      "icb_industry": "Financials",
       "best_status": "confirmed",
-      "methods": "ch_parent_name, name_prefix_family",
-      "suppliers": "Rightmove Group Limited; RIGHTMOVE GROUP LIMITED",
-      "awards": 2,
-      "framework_awards": 0,
-      "non_framework_gbp": "134341.66",
-      "buyers": 2,
-      "latest_award": "2026-11-06"
+      "methods": "ch_parent_name",
+      "suppliers": "Agile Applications Limited; AMBERJACK GLOBAL LIMITED; ASHTONS HOSPITAL PHARMACY SERVICES LIMITED; EUROPEAN ADMINISTRATION LIMITED; IEG4 LIMITED; Kick ICT Group Ltd; LEX AUTOLEASE LIMITED; LLOYDS BANK PLC; Talos 360 Ltd; TMC Pharma Services Ltd; TUSKERDIRECT LIMITED",
+      "awards": 25,
+      "framework_awards": 13,
+      "non_framework_gbp": "4025551.43",
+      "buyers": 16,
+      "latest_award": "2026-12-14"
     }
   ],
   "largest_non_framework_awards": [
+    {
+      "issuer": "ABERDEEN GROUP PLC",
+      "ticker": "ABDN",
+      "status": "confirmed",
+      "supplier": "Rock Rail East Anglia PLC",
+      "buyer": "GA TRAINS LIMITED",
+      "title": "Operating Lease for Class 745 and Class 755 Rolling Stock Units",
+      "gbp": "767405664.0",
+      "award_date": "2026-10-16",
+      "contract_end": "2036-10-17",
+      "human_url": "https://www.find-tender.service.gov.uk/Notice/108654-2026"
+    },
     {
       "issuer": "MEARS GROUP PLC",
       "ticker": "MER",
@@ -726,6 +732,18 @@
       "human_url": "https://www.find-tender.service.gov.uk/Notice/115059-2026"
     },
     {
+      "issuer": "MORGAN SINDALL GROUP PLC",
+      "ticker": "MGNS",
+      "status": "confirmed",
+      "supplier": "Muse Places Limited",
+      "buyer": "Westmorland and Furness Council",
+      "title": "Pre-Development Services in Relation to The Marina village Development",
+      "gbp": "300547962.55",
+      "award_date": "2026-10-16",
+      "contract_end": null,
+      "human_url": "https://www.find-tender.service.gov.uk/Notice/110518-2026"
+    },
+    {
       "issuer": "MEARS GROUP PLC",
       "ticker": "MER",
       "status": "confirmed",
@@ -738,6 +756,18 @@
       "human_url": "https://www.find-tender.service.gov.uk/Notice/116682-2026"
     },
     {
+      "issuer": "FIRSTGROUP PLC",
+      "ticker": "FGP",
+      "status": "confirmed",
+      "supplier": "FIRST WEST YORKSHIRE LIMITED",
+      "buyer": "West Yorkshire Combined Authority",
+      "title": "Bus Franchising Round 1 - Tier A",
+      "gbp": "150000000.0",
+      "award_date": "2026-08-29",
+      "contract_end": "2032-05-30",
+      "human_url": "https://www.find-tender.service.gov.uk/Notice/115226-2026"
+    },
+    {
       "issuer": "SERCO GROUP PLC",
       "ticker": "SRP",
       "status": "confirmed",
@@ -748,6 +778,18 @@
       "award_date": "2026-11-05",
       "contract_end": "2031-03-28",
       "human_url": "https://www.find-tender.service.gov.uk/Notice/108764-2026"
+    },
+    {
+      "issuer": "FIRSTGROUP PLC",
+      "ticker": "FGP",
+      "status": "confirmed",
+      "supplier": "FIRST WEST YORKSHIRE LIMITED",
+      "buyer": "West Yorkshire Combined Authority",
+      "title": "Bus Franchising Round 1 - Tier A",
+      "gbp": "103000000.0",
+      "award_date": "2026-08-29",
+      "contract_end": "2032-05-30",
+      "human_url": "https://www.find-tender.service.gov.uk/Notice/115226-2026"
     },
     {
       "issuer": "COSTAIN GROUP PLC",
@@ -796,6 +838,18 @@
       "award_date": "2026-08-17",
       "contract_end": "2030-03-31",
       "human_url": "https://www.find-tender.service.gov.uk/Notice/116573-2026"
+    },
+    {
+      "issuer": "EARNZ PLC",
+      "ticker": "EARN",
+      "status": "confirmed",
+      "supplier": "COSGROVE & DREW LTD",
+      "buyer": "Devon County Council",
+      "title": "Devon and Somerset Standing List of Approved Contractors (SLoAC) Reopening 2026",
+      "gbp": "60000000.0",
+      "award_date": "2026-10-16",
+      "contract_end": "2029-03-31",
+      "human_url": "https://www.find-tender.service.gov.uk/Notice/104131-2026"
     },
     {
       "issuer": "BT GROUP PLC",
@@ -858,6 +912,18 @@
       "human_url": "https://www.find-tender.service.gov.uk/Notice/110626-2026"
     },
     {
+      "issuer": "BAE SYSTEMS PLC",
+      "ticker": "BA.",
+      "status": "confirmed",
+      "supplier": "BAE Surface Ships",
+      "buyer": "Defence Equipment and Support",
+      "title": "UK5 - Transparency Notice - Spearfish Development Contract (SFDC)",
+      "gbp": "38400000.0",
+      "award_date": null,
+      "contract_end": "2032-05-31",
+      "human_url": "https://www.find-tender.service.gov.uk/Notice/112659-2026"
+    },
+    {
       "issuer": "MITIE GROUP PLC",
       "ticker": "MTO",
       "status": "confirmed",
@@ -868,6 +934,30 @@
       "award_date": "2026-12-11",
       "contract_end": "2034-04-30",
       "human_url": "https://www.find-tender.service.gov.uk/Notice/118985-2026"
+    },
+    {
+      "issuer": "HALMA PLC",
+      "ticker": "HLMA",
+      "status": "confirmed",
+      "supplier": "NAVTECH RADAR LIMITED",
+      "buyer": "National Highways Limited",
+      "title": "ORT 0210 - Long-Term Contract for the Through-Life End-To-End Support of the Stopped Vehicle Detection Service.",
+      "gbp": "37800000.0",
+      "award_date": null,
+      "contract_end": "2036-09-01",
+      "human_url": "https://www.find-tender.service.gov.uk/Notice/109236-2026"
+    },
+    {
+      "issuer": "MORGAN SINDALL GROUP PLC",
+      "ticker": "MGNS",
+      "status": "confirmed",
+      "supplier": "ECF (GENERAL PARTNER) LIMITED",
+      "buyer": "Salix Homes Limited",
+      "title": "Willohaus 2: Forward Funding and Development Agreement",
+      "gbp": "34345803.0",
+      "award_date": null,
+      "contract_end": "2029-10-31",
+      "human_url": "https://www.find-tender.service.gov.uk/Notice/120415-2026"
     },
     {
       "issuer": "TRAVIS PERKINS PLC",
@@ -904,110 +994,9 @@
       "award_date": "2026-11-10",
       "contract_end": "2036-11-15",
       "human_url": "https://www.find-tender.service.gov.uk/Notice/118811-2026"
-    },
-    {
-      "issuer": "MITIE GROUP PLC",
-      "ticker": "MTO",
-      "status": "confirmed",
-      "supplier": "Mitie Technical Facilities Management Ltd",
-      "buyer": "National Audit Office",
-      "title": "Facilities - Total Facilities Management - Facilities Services 2022-29",
-      "gbp": "21100000.0",
-      "award_date": "2022-03-17",
-      "contract_end": "2029-03-31",
-      "human_url": "https://www.contractsfinder.service.gov.uk/Notice/6464e481-9fad-425a-8337-801f90af13e8"
-    },
-    {
-      "issuer": "VISTRY GROUP PLC",
-      "ticker": "VTY",
-      "status": "confirmed",
-      "supplier": "VISTRY HOMES LIMITED",
-      "buyer": "Thirteen Housing Group Limited",
-      "title": "Bishops Park, Bishop Auckland - New Build Development",
-      "gbp": "20010000.0",
-      "award_date": "2026-11-24",
-      "contract_end": "2028-10-31",
-      "human_url": "https://www.find-tender.service.gov.uk/Notice/111110-2026"
-    },
-    {
-      "issuer": "COSTAIN GROUP PLC",
-      "ticker": "COST",
-      "status": "confirmed",
-      "supplier": "COSTAIN LIMITED",
-      "buyer": "NATIONAL GRID ELECTRICITY TRANSMISSION PLC",
-      "title": "Spennymoor 400kV",
-      "gbp": "16441189.03",
-      "award_date": "2026-11-03",
-      "contract_end": "2028-12-27",
-      "human_url": "https://www.find-tender.service.gov.uk/Notice/110317-2026"
-    },
-    {
-      "issuer": "SOFTCAT PLC",
-      "ticker": "SCT",
-      "status": "probable",
-      "supplier": "SOFTCAT PLC",
-      "buyer": "NHS Blood and Transplant",
-      "title": "DonorPath, TissuePath and TransplantPath Development, Support & Maintenance",
-      "gbp": "15166666.67",
-      "award_date": "2026-12-14",
-      "contract_end": null,
-      "human_url": "https://www.find-tender.service.gov.uk/Notice/118551-2026"
-    },
-    {
-      "issuer": "TAYLOR WIMPEY PLC",
-      "ticker": "TW.",
-      "status": "probable",
-      "supplier": "Taylor Wimpey",
-      "buyer": "Thirteen Housing Group Limited",
-      "title": "Hartburn Grange - New Build Development",
-      "gbp": "13160000.0",
-      "award_date": null,
-      "contract_end": "2028-10-31",
-      "human_url": "https://www.find-tender.service.gov.uk/Notice/109465-2026"
-    },
-    {
-      "issuer": "MITIE GROUP PLC",
-      "ticker": "MTO",
-      "status": "confirmed",
-      "supplier": "Mitie Care & Custody Ltd",
-      "buyer": "The Police and Crime Commissioner for Leicestershire",
-      "title": "Custody Dentention Officer",
-      "gbp": "12106212.05",
-      "award_date": "2026-11-12",
-      "contract_end": "2030-05-16",
-      "human_url": "https://www.find-tender.service.gov.uk/Notice/107783-2026"
-    },
-    {
-      "issuer": "COMPUTACENTER PLC",
-      "ticker": "CCC",
-      "status": "confirmed",
-      "supplier": "COMPUTACENTER (UK) LIMITED",
-      "buyer": "Foreign, Commonwealth and Development Office",
-      "title": "Provision of Core Switches - FCDO&apos;s Global LAN Refresh",
-      "gbp": "9871125.6",
-      "award_date": "2026-03-16",
-      "contract_end": "2029-03-15",
-      "human_url": "https://www.contractsfinder.service.gov.uk/Notice/ad4a98bf-a3f0-48e8-af31-6937455b9f32"
-    },
-    {
-      "issuer": "BAE SYSTEMS PLC",
-      "ticker": "BA.",
-      "status": "probable",
-      "supplier": "BAE Systems",
-      "buyer": "Ministry of Defence",
-      "title": "701579453 - Support of ALE 47 AND M147 Counter Measure Dispensing Systems (CMDS) Contract Award Notice",
-      "gbp": "9315397.0",
-      "award_date": "2025-05-30",
-      "contract_end": "2028-05-31",
-      "human_url": "https://www.contractsfinder.service.gov.uk/Notice/9e103d6a-6ca0-4504-b61c-d82713478855"
     }
   ],
   "rejected_examples": [
-    {
-      "supplier": "ECCLESIASTICAL INSURANCE OFFICE PUBLIC LIMITED COMPANY",
-      "issuer": "ECCLESIASTICAL INSURANCE OFFICE PLC",
-      "explanation": "Normalised name 'ecclesiastical insurance office' is identical to listed issuer ECCLESIASTICAL INSURANCE OFFICE PLC, but no registry number links them yet. REJECTED by registry: the Companies House ownership chain of 00024869 leads to Benefact Trust Limited, not ECCLESIASTICAL INSURANCE OFFICE PLC."
-    },
     {
       "supplier": "SUPREME EXECUTIVE CARS LIMITED",
       "issuer": "SUPREME PLC",
@@ -1064,19 +1053,24 @@
       "explanation": "Name similarity 94% between 'RES GROUP LTD' and RS GROUP PLC. Spelling variant or a different company. REJECTED by registry: the Companies House ownership chain of 03427453 leads to Res Group Holdings Ltd, not RS GROUP PLC."
     },
     {
-      "supplier": "NATIONAL WESTMINSTER BANK PUBLIC LIMITED COMPANY",
-      "issuer": "NATIONAL WESTMINSTER BANK PLC",
-      "explanation": "Normalised name 'national westminster bank' is identical to listed issuer NATIONAL WESTMINSTER BANK PLC, but no registry number links them yet. REJECTED by registry: the Companies House ownership chain of 00929027 leads to Natwest Group Plc, not NATIONAL WESTMINSTER BANK PLC."
-    },
-    {
       "supplier": "Michael Page International Recruitment Ltd",
       "issuer": "MICHAEL PAGE PLC",
       "explanation": "'Michael Page International Recruitment Ltd' starts with the name 'michael page' of MICHAEL PAGE PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 04130921 leads to Pagegroup Plc, not MICHAEL PAGE PLC."
     },
     {
-      "supplier": "The Team",
-      "issuer": "TEAM PLC",
-      "explanation": "Normalised name 'team' is identical to listed issuer TEAM PLC, but no registry number links them yet. REJECTED by registry: the Companies House ownership chain of 01381015 leads to Writtle Holdings Limited, not TEAM PLC."
+      "supplier": "RIVER TELECOMMUNICATIONS LIMITED",
+      "issuer": "RIVER GLOBAL PLC",
+      "explanation": "'RIVER TELECOMMUNICATIONS LIMITED' starts with the name 'river' of RIVER GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'river' is a common word or name. REJECTED by registry: the Companies House ownership chain of 08668484 leads to Best 4 Business Group Limited, not RIVER GLOBAL PLC."
+    },
+    {
+      "supplier": "RIVER TELECOMMUNICATIONS LIMITED",
+      "issuer": "RIVER GLOBAL PLC",
+      "explanation": "'RIVER TELECOMMUNICATIONS LIMITED' starts with the name 'river' of RIVER GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'river' is a common word or name. REJECTED by registry: the Companies House ownership chain of 08668484 leads to Best 4 Business Group Limited, not RIVER GLOBAL PLC."
+    },
+    {
+      "supplier": "RICOH UK LIMITED",
+      "issuer": "RICOH CO LTD",
+      "explanation": "'RICOH UK LIMITED' starts with the name 'ricoh' of RICOH CO LTD. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 01933173 leads to United Parcel Service, Inc., not RICOH CO LTD."
     }
   ],
   "framework_share": {
