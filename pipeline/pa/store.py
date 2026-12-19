@@ -172,13 +172,14 @@ def refresh_org_names_and_merge(conn) -> dict:
     """Re-apply name normalisation and merge organisations that become identical
     (same normalised name, same postcode, no conflicting Companies House number)."""
     from .matching.normalize import normalise
-    rows = conn.execute("select id, name from organisations").fetchall()
-    changed = 0
+    rows = conn.execute("select id, name, normalised_name from organisations").fetchall()
+    updates = [(r["id"], normalise(r["name"])) for r in rows if normalise(r["name"]) != r["normalised_name"]]
+    changed = len(updates)
     with conn.transaction():
-        for r in rows:
-            n = normalise(r["name"])
-            changed += conn.execute("update organisations set normalised_name=%s where id=%s and normalised_name<>%s",
-                                    (n, r["id"], n)).rowcount
+        if updates:  # one statement, not one per organisation
+            conn.execute("""update organisations o set normalised_name = u.n
+                            from unnest(%s::bigint[], %s::text[]) as u(id, n) where o.id = u.id""",
+                         ([u[0] for u in updates], [u[1] for u in updates]))
         groups = conn.execute(
             """select normalised_name, coalesce(upper(replace(postcode,' ','')),'') pc,
                       array_agg(id order by (companies_house_number is null), id) ids,
