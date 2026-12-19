@@ -1,30 +1,50 @@
-# Scheduled ingestion. Runs every 6 hours on GitHub's servers (free for private repos within limits).
-# Needs one repository secret: DATABASE_URL (your Supabase connection string). Optional: COMPANIES_HOUSE_API_KEY.
+# Scheduled ingestion. Runs every 6 hours on GitHub's servers.
+# Needs repository secrets: DATABASE_URL (Supabase session pooler string) and, optionally, COMPANIES_HOUSE_API_KEY.
+# Run it by hand from the Actions tab with "backfill_from" set to load history (resumable: finished days are skipped).
 name: ingest
 on:
   schedule:
     - cron: "17 */6 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      backfill_from:
+        description: "Load history from this date (YYYY-MM-DD). Leave empty for a normal update."
+        required: false
+        default: ""
+concurrency:
+  group: ingest
+  cancel-in-progress: false
 jobs:
   ingest:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 350
     defaults:
       run:
         working-directory: pipeline
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       COMPANIES_HOUSE_API_KEY: ${{ secrets.COMPANIES_HOUSE_API_KEY }}
+      BACKFILL_FROM: ${{ inputs.backfill_from }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - name: Check secrets are present
+        run: |
+          test -n "$DATABASE_URL" || { echo "::error::DATABASE_URL secret is missing"; exit 1; }
+          if [ -z "$COMPANIES_HOUSE_API_KEY" ]; then echo "::warning::COMPANIES_HOUSE_API_KEY not set; ownership step skipped"; fi
       - run: python -m pa.cli migrate
-      - run: python -m pa.cli refresh-issuers
+      - run: python -W ignore -m pa.cli refresh-issuers
+      - name: Backfill history
+        if: env.BACKFILL_FROM != ''
+        run: |
+          TO=$(date -u +%Y-%m-%dT00:00:00)
+          python -m pa.cli backfill fts --from "${BACKFILL_FROM}T00:00:00" --to "$TO" | tail -n 20
+          python -m pa.cli backfill cf  --from "${BACKFILL_FROM}T00:00:00" --to "$TO" | tail -n 20
       - run: python -m pa.cli update fts cf
-      - name: Ownership chains (only when a Companies House key is configured)
+      - name: Ownership chains
         if: env.COMPANIES_HOUSE_API_KEY != ''
         run: python -m pa.cli ownership
       - run: python -m pa.cli match
