@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-19T21:15:12.573031+00:00",
+  "generated_at": "2026-12-19T21:23:54.414569+00:00",
   "counts": {
     "source_documents": 21536,
     "notices": 21532,
     "awards": 19911,
     "organisations": 18860,
     "listed_issuers": 1601,
-    "corporate_links": 10646,
+    "corporate_links": 11012,
     "entity_matches": 477
   },
   "coverage": [
@@ -64,9 +64,9 @@
     {
       "source": "cf",
       "status": "succeeded",
-      "n": 53,
+      "n": 54,
       "new_docs": 4529,
-      "last": "2026-12-19 21:13:36.251165+00:00"
+      "last": "2026-12-19 21:18:50.995829+00:00"
     },
     {
       "source": "fts",
@@ -78,15 +78,15 @@
     {
       "source": "fts",
       "status": "succeeded",
-      "n": 53,
+      "n": 54,
       "new_docs": 16707,
-      "last": "2026-12-19 21:13:34.690753+00:00"
+      "last": "2026-12-19 21:18:48.994525+00:00"
     }
   ],
   "ingestion_failures": [],
   "ownership": {
     "suppliers_with_ch_number": 8398,
-    "suppliers_resolved": 4994
+    "suppliers_resolved": 5187
   },
   "matches": [
     {
@@ -2123,6 +2123,26 @@
       "explanation": "'Michael Page International Recruitment Ltd' starts with the name 'michael page' of MICHAEL PAGE PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 04130921 leads to Pagegroup Plc, not MICHAEL PAGE PLC."
     },
     {
+      "supplier": "RIVER TELECOMMUNICATIONS LIMITED",
+      "issuer": "RIVER GLOBAL PLC",
+      "explanation": "'RIVER TELECOMMUNICATIONS LIMITED' starts with the name 'river' of RIVER GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'river' is a common word or name. REJECTED by registry: the Companies House ownership chain of 08668484 leads to Best 4 Business Group Limited, not RIVER GLOBAL PLC."
+    },
+    {
+      "supplier": "RIVER TELECOMMUNICATIONS LIMITED",
+      "issuer": "RIVER GLOBAL PLC",
+      "explanation": "'RIVER TELECOMMUNICATIONS LIMITED' starts with the name 'river' of RIVER GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'river' is a common word or name. REJECTED by registry: the Companies House ownership chain of 08668484 leads to Best 4 Business Group Limited, not RIVER GLOBAL PLC."
+    },
+    {
+      "supplier": "RICOH UK LIMITED",
+      "issuer": "RICOH CO LTD",
+      "explanation": "'RICOH UK LIMITED' starts with the name 'ricoh' of RICOH CO LTD. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 01933173 leads to United Parcel Service, Inc., not RICOH CO LTD."
+    },
+    {
+      "supplier": "TEAM Safety Services Ltd",
+      "issuer": "TEAM PLC",
+      "explanation": "'TEAM Safety Services Ltd' starts with the name 'team' of TEAM PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'team' is a common word or name. REJECTED by registry: the Companies House ownership chain of 07069072 leads to Vadella Topco Limited, not TEAM PLC."
+    },
+    {
       "supplier": "MALVERN PANALYTICAL LIMITED",
       "issuer": "MALVERN INTERNATIONAL PLC",
       "explanation": "'MALVERN PANALYTICAL LIMITED' starts with the name 'malvern' of MALVERN INTERNATIONAL PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 01020602 leads to Project Aurora Midco 2 Limited, not MALVERN INTERNATIONAL PLC."
@@ -2136,11 +2156,6 @@
       "supplier": "SUPREME EXECUTIVE CARS LIMITED",
       "issuer": "SUPREME PLC",
       "explanation": "'SUPREME EXECUTIVE CARS LIMITED' starts with the name 'supreme' of SUPREME PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'supreme' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03211164 leads to Knowsley Development Trust Limited, not SUPREME PLC."
-    },
-    {
-      "supplier": "RICOH UK LIMITED",
-      "issuer": "RICOH CO LTD",
-      "explanation": "'RICOH UK LIMITED' starts with the name 'ricoh' of RICOH CO LTD. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 01933173 leads to United Parcel Service, Inc., not RICOH CO LTD."
     },
     {
       "supplier": "KINGFISHER UPVC WINDOWS & DOORS LIMITED",
@@ -2176,21 +2191,6 @@
       "supplier": "Boston Limited",
       "issuer": "BOSTON INTERNATIONAL HOLDINGS PLC",
       "explanation": "'Boston Limited' starts with the name 'boston' of BOSTON INTERNATIONAL HOLDINGS PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'boston' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02771869 leads to Berry Bidco Limited, not BOSTON INTERNATIONAL HOLDINGS PLC."
-    },
-    {
-      "supplier": "TEAM TEACH LTD.",
-      "issuer": "TEAM PLC",
-      "explanation": "'TEAM TEACH LTD.' starts with the name 'team' of TEAM PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'team' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03770582 leads to Duster Tt Bidco Limited, not TEAM PLC."
-    },
-    {
-      "supplier": "ROBINSON & BIRDSELL LIMITED",
-      "issuer": "ROBINSON PLC",
-      "explanation": "'ROBINSON & BIRDSELL LIMITED' starts with the name 'robinson' of ROBINSON PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'robinson' is a common word or name. REJECTED by registry: the Companies House ownership chain of 00576778 leads to Brandon321 Ltd, not ROBINSON PLC."
-    },
-    {
-      "supplier": "RES GROUP LTD",
-      "issuer": "RS GROUP PLC",
-      "explanation": "Name similarity 94% between 'RES GROUP LTD' and RS GROUP PLC. Spelling variant or a different company. REJECTED by registry: the Companies House ownership chain of 03427453 leads to Res Group Holdings Ltd, not RS GROUP PLC."
     }
   ],
   "framework_share": {
