@@ -118,6 +118,12 @@ def store_normalised(conn, source: str, n: NormalisedRelease, doc_id: int, human
                  tender_deadline, contract_start, contract_end, published_at, human_url, is_framework)
                values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) returning id""", vals).fetchone()["id"]
 
+    # Framework status belongs to the whole procurement: propagate across its notices.
+    if n.is_framework:
+        conn.execute("update notices set is_framework=true where ocid=%s and not is_framework", (n.ocid,))
+    elif conn.execute("select 1 from notices where ocid=%s and is_framework limit 1", (n.ocid,)).fetchone():
+        conn.execute("update notices set is_framework=true where id=%s", (notice_id,))
+
     for a in n.awards:
         aid = conn.execute(
             """insert into awards (notice_id, ocid, award_id, status, award_date, value_amount, value_currency,

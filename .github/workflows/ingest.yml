@@ -11,6 +11,8 @@ on:
         description: "Load history from this date (YYYY-MM-DD). Leave empty for a normal update."
         required: false
         default: ""
+permissions:
+  contents: write
 concurrency:
   group: ingest
   cancel-in-progress: false
@@ -52,3 +54,15 @@ jobs:
         run: python -m pa.cli ownership
       - run: python -m pa.cli match
       - run: python -m pa.cli stats
+      - name: Save summary report to the "reports" branch
+        if: always()
+        run: |
+          python -m pa.cli report --out /tmp/latest.json || exit 0
+          cd "$RUNNER_TEMP"
+          git init -q rep && cd rep
+          git config user.name "procurement-alpha-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth 1 origin reports && git checkout -q reports || git checkout -q --orphan reports
+          mkdir -p reports && cp /tmp/latest.json reports/latest.json
+          git add reports && git commit -q -m "Report $(date -u +%Y-%m-%dT%H:%MZ)" && git push -q origin reports || true

@@ -42,3 +42,11 @@ def test_contracts_block_supplies_value_and_type():
     a = n.awards[0]
     assert a.value_amount == 92250.0 and a.value_source == "contract" and a.date_signed == date(2099, 1, 1)
     assert n.notice_type == "UK7" and n.is_framework and n.value_amount == 92250.0
+
+
+def test_framework_detected_from_title():
+    # real case: an award notice titled "... Framework" without techniques flags
+    rel = {"id": "1", "ocid": "o", "tag": ["award"], "tender": {"title": "Digital Documents Solutions (DDS) Framework"}}
+    assert normalise_release(rel).is_framework
+    rel["tender"]["title"] = "Frameworkless widgets"
+    assert not normalise_release(rel).is_framework

@@ -36,6 +36,8 @@ def main(argv=None):
     sub.add_parser("match")
     sub.add_parser("renormalise", help="rebuild normalised tables from stored raw documents")
     sub.add_parser("stats")
+    rp = sub.add_parser("report", help="JSON summary of the database")
+    rp.add_argument("--out")
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     conn = db.connect()
@@ -74,6 +76,13 @@ def main(argv=None):
         out = {t: conn.execute(s).fetchone()["n"] for t, s in q.items()}
         out["notices_by_stage"] = {r["stage"]: r["n"] for r in conn.execute("select stage, count(*) n from notices group by 1")}
         out["matches_by_status"] = {r["status"]: r["n"] for r in conn.execute("select status, count(*) n from entity_matches group by 1")}
+    elif a.cmd == "report":
+        from .report import build
+        out = build(conn)
+        if a.out:
+            from pathlib import Path
+            Path(a.out).write_text(json.dumps(out, indent=2, default=str))
+            out = {"written": a.out}
     print(json.dumps(out, indent=2, default=str))
 
 

@@ -4,7 +4,11 @@ from datetime import date, datetime
 
 from .matching.normalize import normalise, normalise_ch_number
 
+import re
+
 CH_SCHEMES = {"GB-COH"}
+# Award values on frameworks and dynamic purchasing systems are ceilings, not committed spend.
+_FRAMEWORK_WORDS = re.compile(r"\bframework\b|dynamic purchasing|\bDPS\b|\bDMS\b|dynamic market", re.I)
 
 
 @dataclass
@@ -219,7 +223,10 @@ def normalise_release(r: dict) -> NormalisedRelease:
             for d in docs or []:
                 notice_type = notice_type or d.get("noticeType")
     notice_type = notice_type or tender.get("noticeType") or r.get("noticeType")
-    is_framework = bool((tender.get("techniques") or {}).get("hasFrameworkAgreement"))
+    tech = tender.get("techniques") or {}
+    title_text = " ".join(str(x) for x in (tender.get("title"), r.get("title")) if x)
+    is_framework = bool(tech.get("hasFrameworkAgreement") or tech.get("hasDynamicPurchasingSystem")
+                        or _FRAMEWORK_WORDS.search(title_text))
 
     return NormalisedRelease(
         release_id=str(r.get("id")),
