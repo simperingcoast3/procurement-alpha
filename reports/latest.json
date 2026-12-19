@@ -1,0 +1,101 @@
+{
+  "generated_at": "2026-12-19T19:13:19.940908+00:00",
+  "counts": {
+    "source_documents": 21536,
+    "notices": 21532,
+    "awards": 19911,
+    "organisations": 18860,
+    "listed_issuers": 1601,
+    "corporate_links": 589,
+    "entity_matches": 0
+  },
+  "coverage": [
+    {
+      "source": "cf",
+      "stage": "award",
+      "n": 4136,
+      "first": "2026-11-02",
+      "last": "2026-12-18"
+    },
+    {
+      "source": "cf",
+      "stage": "planning",
+      "n": 59,
+      "first": "2026-11-02",
+      "last": "2026-12-18"
+    },
+    {
+      "source": "cf",
+      "stage": "tender",
+      "n": 334,
+      "first": "2026-11-02",
+      "last": "2026-12-18"
+    },
+    {
+      "source": "fts",
+      "stage": "contract",
+      "n": 11143,
+      "first": "2026-11-01",
+      "last": "2026-12-19"
+    },
+    {
+      "source": "fts",
+      "stage": "implementation",
+      "n": 38,
+      "first": "2026-11-02",
+      "last": "2026-12-18"
+    },
+    {
+      "source": "fts",
+      "stage": "planning",
+      "n": 1943,
+      "first": "2026-11-02",
+      "last": "2026-12-19"
+    },
+    {
+      "source": "fts",
+      "stage": "tender",
+      "n": 3879,
+      "first": "2026-11-01",
+      "last": "2026-12-19"
+    }
+  ],
+  "ingestion_runs": [
+    {
+      "source": "cf",
+      "status": "succeeded",
+      "n": 49,
+      "new_docs": 4529,
+      "last": "2026-12-19 19:08:20.448567+00:00"
+    },
+    {
+      "source": "fts",
+      "status": "running",
+      "n": 1,
+      "new_docs": 300,
+      "last": null
+    },
+    {
+      "source": "fts",
+      "status": "succeeded",
+      "n": 49,
+      "new_docs": 16707,
+      "last": "2026-12-19 19:08:18.653632+00:00"
+    }
+  ],
+  "ingestion_failures": [],
+  "ownership": {
+    "suppliers_with_ch_number": 8398,
+    "suppliers_resolved": 214
+  },
+  "matches": [],
+  "top_issuers": [],
+  "largest_non_framework_awards": [],
+  "rejected_examples": [],
+  "framework_share": {
+    "fw": 2559,
+    "total": 17329,
+    "fw_value": "832773858776.70",
+    "total_value": "1057871627683.28"
+  }
+}
