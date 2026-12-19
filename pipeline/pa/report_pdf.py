@@ -125,7 +125,8 @@ def build_pdf(d: dict, path: str):
 
     el.append(PageBreak())
     el.append(Paragraph("Listed companies linked to UK contract awards", H2))
-    el.append(Paragraph("Strongest link per supplier. Sorted by link strength, then non-framework award value.", NOTE))
+    el.append(Paragraph("Confirmed and probable links only. Sorted by link strength, then non-framework award value. "
+                        "Contract values are totals over the whole contract term as published by the buyer.", NOTE))
     rows = [["Listed company", "Ticker", "Market", "Link", "Supplier entities seen on notices", "Awards",
              "of which frameworks", "Non-framework value", "Buyers", "Latest award"]]
     for r in d.get("top_issuers", []):
@@ -133,6 +134,18 @@ def build_pdf(d: dict, path: str):
                      (r.get("suppliers") or "")[:160], r["awards"], r["framework_awards"], gbp(r.get("non_framework_gbp")),
                      r["buyers"], r.get("latest_award") or ""])
     el.append(table(rows, [x * W for x in (.16, .05, .08, .07, .28, .05, .07, .09, .05, .08)]))
+
+    leads = d.get("candidate_leads", [])
+    if leads:
+        el.append(PageBreak())
+        el.append(Paragraph("Name-only leads still to verify (candidates)", H2))
+        el.append(Paragraph("Suppliers whose name resembles a listed company but with no registry link yet. Not counted "
+                            "anywhere else in this report. Many will turn out to be unrelated.", NOTE))
+        rows = [["Listed company it resembles", "Ticker", "Market", "Supplier names", "Awards", "Score"]]
+        for r in leads:
+            rows.append([r["issuer"], r.get("ticker") or "", r.get("market_segment") or "", (r.get("suppliers") or "")[:150],
+                         r["awards"], f"{float(r['score']):.2f}"])
+        el.append(table(rows, [x * W for x in (.22, .06, .1, .48, .07, .07)]))
 
     big = d.get("largest_non_framework_awards", [])
     if big:

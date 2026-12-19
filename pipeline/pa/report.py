@@ -29,7 +29,7 @@ def build(conn, top_n: int = 120) -> dict:
         with m as (
           select em.issuer_id, em.organisation_id, em.status, em.method,
                  rank() over (partition by em.organisation_id order by em.score desc) rk
-          from entity_matches em where em.status <> 'rejected')
+          from entity_matches em where em.status in ('confirmed', 'probable'))
         select li.name issuer, li.ticker, li.market_segment, li.icb_industry,
                max(case m.status when 'confirmed' then 3 when 'probable' then 2 else 1 end) best_status,
                string_agg(distinct m.method, ', ') methods,
@@ -51,6 +51,16 @@ def build(conn, top_n: int = 120) -> dict:
         limit {int(top_n)}""")
     for r in out["top_issuers"]:
         r["best_status"] = {3: "confirmed", 2: "probable", 1: "candidate"}[r["best_status"]]
+    out["candidate_leads"] = _rows(conn, """
+        select li.name issuer, li.ticker, li.market_segment, string_agg(distinct o.name, '; ') suppliers,
+               count(distinct s.award_id) awards, max(em.score) score
+        from entity_matches em join listed_issuers li on li.id=em.issuer_id
+        join organisations o on o.id=em.organisation_id
+        left join award_suppliers s on s.organisation_id=o.id
+        where em.status='candidate'
+          and not exists (select 1 from entity_matches e2 where e2.organisation_id=em.organisation_id
+                          and e2.status in ('confirmed','probable'))
+        group by 1,2,3 order by max(em.score) desc, count(distinct s.award_id) desc limit 30""")
     out["largest_non_framework_awards"] = _rows(conn, """
         select * from (
         select distinct on (n.ocid, o.id, a.value_amount)
