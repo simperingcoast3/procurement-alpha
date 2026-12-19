@@ -154,9 +154,10 @@ class Matcher:
                 elif (is_distinctive(issuer.core) and not is_common_word(issuer.core)
                       and any(normalise(l["parent_name"]).startswith(issuer.core) for l in chain)):
                     fam = next(l["parent_name"] for l in chain if normalise(l["parent_name"]).startswith(issuer.core))
-                    m.status, m.score = "probable", max(m.score, 0.75)
-                    m.explanation += (f" Companies House ownership chain includes {fam}, which carries the "
-                                      f"{issuer.name} name; the final link to the listed company is not yet verified.")
+                    # A parent sharing the name is common for unrelated small groups ("X Holdings Ltd" above
+                    # "X Ltd"), so this stays a candidate.
+                    m.explanation += (f" Its Companies House parent is {fam}, which shares the name but is not "
+                                      f"{issuer.name}; unverified.")
                 else:
                     top = chain[-1]["parent_name"]
                     m.status, m.score = "rejected", 0.0
