@@ -107,8 +107,9 @@ def build_pdf(d: dict, path: str):
             ("vat_inclusive", "valued only including VAT"),
             ("with_extension_date", "with a published latest end date including extensions")]) + ".",
         f"Companies House ownership has been traced for <b>{own.get('suppliers_resolved', 0):,}</b> of "
-        f"<b>{own.get('suppliers_with_ch_number', 0):,}</b> suppliers that publish a company number. The rest are traced "
-        "automatically in the next scheduled runs.",
+        f"<b>{own.get('suppliers_with_ch_number', 0):,}</b> suppliers that publish a company number."
+        + ("" if own.get('suppliers_resolved', 0) >= own.get('suppliers_with_ch_number', 0)
+           else " The rest are traced automatically in the next scheduled runs."),
         f"Supplier-to-listed-company links: <b>{m.get('confirmed', 0)}</b> confirmed, <b>{m.get('probable', 0)}</b> probable, "
         f"<b>{m.get('candidate', 0)}</b> candidates, <b>{m.get('rejected', 0)}</b> rejected by registry evidence.",
     ]
@@ -129,6 +130,9 @@ def build_pdf(d: dict, path: str):
         "Ownership share comes from the Companies House register bands: <b>majority</b> (over 50% at every step of the "
         "chain), <b>minority</b> (25-50% at some step, so only part of the contract belongs to the listed company) or "
         "<b>share unknown</b> (control recorded but band not yet fetched).",
+        "<b>Asset managers:</b> where the listed parent is a fund manager (for example Aberdeen and Rock Rail), the "
+        "register shows the manager's fund vehicle in control, but the profits belong mostly to the fund's investors. "
+        "These links are not yet separated out and should not be read as the listed company's own revenue.",
         "Companies with several listed securities (for example ordinary and preference shares) appear once, with all tickers.",
         "<b>Annual value</b> spreads the published value over the longest possible term including extensions. Buyers usually "
         "publish the value for that whole term, so this is the cautious figure; the first term alone may be smaller.",
