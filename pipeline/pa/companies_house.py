@@ -41,6 +41,8 @@ class CompaniesHouse:
                 "source": "companies_house_psc",
                 "source_url": f"https://find-and-update.company-information.service.gov.uk/company/{number}/persons-with-significant-control",
                 "ceased_on": it.get("ceased_on"),
+                "natures_of_control": it.get("natures_of_control") or [],
+                "max_share_band": share_band(it.get("natures_of_control") or []),
             })
         return out
 
@@ -54,16 +56,34 @@ class CompaniesHouse:
         return None
 
 
+def share_band(natures: list[str] | None) -> str | None:
+    """Highest shareholding band in a PSC 'natures_of_control' list."""
+    if natures is None:
+        return None
+    joined = " ".join(natures)
+    for band in ("75-to-100", "50-to-75", "25-to-50"):
+        if f"ownership-of-shares-{band}" in joined:
+            return band.replace("-to-", "-")
+    for band in ("75-to-100", "50-to-75", "25-to-50"):
+        if f"voting-rights-{band}" in joined:
+            return band.replace("-to-", "-")
+    return "control_other" if natures else None
+
+
 def store_links(conn, links: list[dict]):
     for l in links:
         conn.execute(
             """insert into corporate_links (child_companies_house_number, parent_companies_house_number, parent_name,
-                   parent_country, relationship, evidence_kind, source, source_url, ceased_on)
+                   parent_country, relationship, evidence_kind, source, source_url, ceased_on,
+                   natures_of_control, max_share_band)
                values (%(child_companies_house_number)s, %(parent_companies_house_number)s, %(parent_name)s,
-                       %(parent_country)s, %(relationship)s, %(evidence_kind)s, %(source)s, %(source_url)s, %(ceased_on)s)
+                       %(parent_country)s, %(relationship)s, %(evidence_kind)s, %(source)s, %(source_url)s, %(ceased_on)s,
+                       %(natures_of_control)s, %(max_share_band)s)
                on conflict (child_companies_house_number, parent_name, relationship) do update set
                    parent_companies_house_number=excluded.parent_companies_house_number,
-                   ceased_on=excluded.ceased_on, retrieved_at=now()""", l)
+                   ceased_on=excluded.ceased_on, retrieved_at=now(),
+                   natures_of_control=excluded.natures_of_control, max_share_band=excluded.max_share_band""",
+            {"natures_of_control": None, "max_share_band": None, **l})
 
 
 def resolve_ownership(conn, ch: CompaniesHouse, max_depth: int = 6, limit: int | None = None,
@@ -110,3 +130,24 @@ def resolve_ownership(conn, ch: CompaniesHouse, max_depth: int = 6, limit: int |
         conn.execute("update organisations set ownership_resolved_at=now() where companies_house_number=%s", (n,))
         conn.commit()
     return {"suppliers_pending": len(numbers), "suppliers_resolved_now": done, "psc_requests": fetched}
+
+
+def refresh_share_bands(conn, ch: CompaniesHouse, max_minutes: float | None = None) -> dict:
+    """Re-fetch PSC entries, fetched before share bands were recorded, for companies on the ownership path
+    of a confirmed listed-company match. Small and targeted: only links that affect a reported result."""
+    import time
+    t0 = time.monotonic()
+    rows = conn.execute("""
+        select distinct p->>'child' as child from entity_matches em, jsonb_array_elements(em.path) p
+        where em.status = 'confirmed' and em.path is not null
+          and exists (select 1 from corporate_links c where c.child_companies_house_number = p->>'child'
+                      and c.natures_of_control is null and c.relationship = 'psc_corporate_control')""").fetchall()
+    done = 0
+    for r in rows:
+        if max_minutes and time.monotonic() - t0 > max_minutes * 60:
+            break
+        links = ch.corporate_parents(r["child"])
+        store_links(conn, links)
+        conn.commit()
+        done += 1
+    return {"companies_pending": len(rows), "refreshed": done}

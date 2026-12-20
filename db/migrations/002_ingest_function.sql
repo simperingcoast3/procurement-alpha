@@ -95,36 +95,44 @@ begin
                    procurement_method = n->>'procurement_method', tender_deadline = (n->>'tender_deadline')::timestamptz,
                    contract_start = (n->>'contract_start')::date, contract_end = (n->>'contract_end')::date,
                    published_at = (r->>'published_at')::timestamptz, human_url = r->>'human_url',
-                   is_framework = (n->>'is_framework')::boolean
+                   is_framework = (n->>'is_framework')::boolean,
+                   procurement_kind = coalesce(n->>'procurement_kind', 'contract'),
+                   parent_framework_ocid = n->>'parent_framework_ocid'
              where id = v_notice;
             delete from awards where awards.notice_id = v_notice;
         else
             insert into notices (source, release_id, ocid, source_document_id, stage, tags, notice_type, title,
                                  description, buyer_id, value_amount, value_currency, value_kind, cpv_codes,
                                  procurement_method, tender_deadline, contract_start, contract_end, published_at,
-                                 human_url, is_framework)
+                                 human_url, is_framework, procurement_kind, parent_framework_ocid)
             values (r->>'source', r->>'release_id', r->>'ocid', doc_id, n->>'stage',
                     array(select jsonb_array_elements_text(n->'tags')), n->>'notice_type', n->>'title',
                     n->>'description', v_buyer, (n->>'value_amount')::numeric, n->>'value_currency', n->>'value_kind',
                     array(select jsonb_array_elements_text(n->'cpv_codes')), n->>'procurement_method',
                     (n->>'tender_deadline')::timestamptz, (n->>'contract_start')::date, (n->>'contract_end')::date,
-                    (r->>'published_at')::timestamptz, r->>'human_url', (n->>'is_framework')::boolean)
+                    (r->>'published_at')::timestamptz, r->>'human_url', (n->>'is_framework')::boolean,
+                    coalesce(n->>'procurement_kind', 'contract'), n->>'parent_framework_ocid')
             returning id into v_notice;
         end if;
 
         -- framework status belongs to the whole procurement
         if (n->>'is_framework')::boolean then
-            update notices set is_framework = true where ocid = r->>'ocid' and not is_framework;
-        elsif exists (select 1 from notices where ocid = r->>'ocid' and is_framework) then
-            update notices set is_framework = true where id = v_notice;
+            update notices set is_framework = true, procurement_kind = 'framework'
+             where ocid = r->>'ocid' and not is_framework and procurement_kind <> 'call_off';
+        elsif coalesce(n->>'procurement_kind', 'contract') <> 'call_off'
+              and exists (select 1 from notices where ocid = r->>'ocid' and is_framework) then
+            update notices set is_framework = true, procurement_kind = 'framework' where id = v_notice;
         end if;
 
         for a in select * from jsonb_array_elements(coalesce(r->'awards','[]'::jsonb)) loop
             insert into awards (notice_id, ocid, award_id, status, award_date, value_amount, value_currency,
-                                contract_start, contract_end, date_signed, value_source)
+                                contract_start, contract_end, date_signed, value_source,
+                                max_extent_date, has_renewal, has_options, value_includes_vat)
             values (v_notice, r->>'ocid', a->>'award_id', a->>'status', (a->>'award_date')::date,
                     (a->>'value_amount')::numeric, a->>'value_currency', (a->>'contract_start')::date,
-                    (a->>'contract_end')::date, (a->>'date_signed')::date, a->>'value_source')
+                    (a->>'contract_end')::date, (a->>'date_signed')::date, a->>'value_source',
+                    (a->>'max_extent_date')::date, (a->>'has_renewal')::boolean, (a->>'has_options')::boolean,
+                    coalesce((a->>'value_includes_vat')::boolean, false))
             on conflict (notice_id, award_id) do update set status = excluded.status
             returning id into award_pk;
             for sk in select * from jsonb_array_elements_text(coalesce(a->'supplier_keys','[]'::jsonb)) loop

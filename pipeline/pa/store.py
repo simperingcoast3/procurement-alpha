@@ -244,6 +244,7 @@ def page_payload(fr: FetchedRelease, run_id: int | None, force_doc_id: int | Non
             "value_kind": n.value_kind, "cpv_codes": n.cpv_codes, "procurement_method": n.procurement_method,
             "tender_deadline": _d(n.tender_deadline), "contract_start": _d(n.contract_start),
             "contract_end": _d(n.contract_end), "is_framework": n.is_framework,
+            "procurement_kind": n.procurement_kind, "parent_framework_ocid": n.parent_framework_ocid,
         },
         "parties": parties,
         "awards": [{
@@ -251,6 +252,8 @@ def page_payload(fr: FetchedRelease, run_id: int | None, force_doc_id: int | Non
             "value_amount": a.value_amount, "value_currency": a.value_currency,
             "contract_start": _d(a.contract_start), "contract_end": _d(a.contract_end),
             "date_signed": _d(a.date_signed), "value_source": a.value_source,
+            "max_extent_date": _d(a.max_extent_date), "has_renewal": a.has_renewal, "has_options": a.has_options,
+            "value_includes_vat": a.value_includes_vat,
             "supplier_keys": a.supplier_party_ids,
         } for a in n.awards],
     }

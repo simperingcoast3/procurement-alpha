@@ -80,6 +80,7 @@ def build_pdf(d: dict, path: str):
     c = d["counts"]
     own = d.get("ownership", {})
     fw = d.get("framework_share", {})
+    fl = d.get("flags", {})
     m = {}
     for r in d.get("matches", []):
         m[r["status"]] = m.get(r["status"], 0) + r["n"]
@@ -96,9 +97,15 @@ def build_pdf(d: dict, path: str):
         f"<b>{c['notices']:,}</b> procurement notices ({c['source_documents']:,} original documents kept unchanged with source "
         f"links and retrieval dates), <b>{c['awards']:,}</b> contract awards and <b>{c['organisations']:,}</b> buyers and suppliers.",
         f"<b>{c['listed_issuers']:,}</b> London-listed equity lines (Main Market and AIM) to match suppliers against.",
-        f"<b>{fw_pct:.0f}%</b> of the published award value sits on frameworks or dynamic purchasing systems. Those figures "
-        "are spending ceilings shared by many suppliers, not money any supplier will receive, so they are excluded from the "
-        "values below.",
+        f"<b>{fw_pct:.0f}%</b> of the published award value is framework set-up (frameworks, dynamic purchasing systems, "
+        "standing and approved lists). Those figures are spending ceilings shared by many suppliers, not money any supplier "
+        "will receive, so they are excluded from the values below. Call-offs (actual orders placed under a framework) "
+        "<b>are</b> included and shown separately.",
+        "Data checks on every award: " + ", ".join(f"<b>{fl.get(k, 0):,}</b> {lbl}" for k, lbl in [
+            ("old_awards_republished", "awarded more than 6 months before the notice (old awards republished)"),
+            ("future_dated", "with an award date after the notice date"),
+            ("vat_inclusive", "valued only including VAT"),
+            ("with_extension_date", "with a published latest end date including extensions")]) + ".",
         f"Companies House ownership has been traced for <b>{own.get('suppliers_resolved', 0):,}</b> of "
         f"<b>{own.get('suppliers_with_ch_number', 0):,}</b> suppliers that publish a company number. The rest are traced "
         "automatically in the next scheduled runs.",
@@ -119,7 +126,15 @@ def build_pdf(d: dict, path: str):
         "Companies House lists any company holding <b>over 25%</b> of shares or votes, so a confirmed link can be a joint "
         "venture or minority stake (for example an infrastructure fund's share of a rolling-stock company), not a wholly "
         "owned subsidiary. The listed company's share of the contract may therefore be partial.",
-        "A listed company can appear twice when it has more than one listed security (for example ordinary and preference shares).",
+        "Ownership share comes from the Companies House register bands: <b>majority</b> (over 50% at every step of the "
+        "chain), <b>minority</b> (25-50% at some step, so only part of the contract belongs to the listed company) or "
+        "<b>share unknown</b> (control recorded but band not yet fetched).",
+        "Companies with several listed securities (for example ordinary and preference shares) appear once, with all tickers.",
+        "<b>Annual value</b> spreads the published value over the longest possible term including extensions. Buyers usually "
+        "publish the value for that whole term, so this is the cautious figure; the first term alone may be smaller.",
+        "<b>First seen</b> is the earliest notice for that procurement in this database (which starts 1 November 2026). "
+        "Awards flagged <b>old</b> were made months earlier and are probably already known to the market. Company "
+        "announcements (RNS) have <b>not</b> been checked yet, so a contract may already have been announced.",
         "All values are as published by the buyer. A contract value is the buyer's estimate of total spend over the whole "
         "contract term. It is not annual revenue and is not guaranteed.",
     ]:
@@ -129,15 +144,23 @@ def build_pdf(d: dict, path: str):
 
     el.append(PageBreak())
     el.append(Paragraph("Listed companies linked to UK contract awards", H2))
-    el.append(Paragraph("Confirmed and probable links only. Sorted by link strength, then non-framework award value. "
-                        "Contract values are totals over the whole contract term as published by the buyer.", NOTE))
-    rows = [["Listed company", "Ticker", "Market", "Link", "Supplier entities seen on notices", "Awards",
-             "of which frameworks", "Non-framework value", "Buyers", "Latest award"]]
+    el.append(Paragraph("Confirmed and probable links only. Sorted by link strength, then contract plus call-off value. "
+                        "Values are totals over the whole term as published by the buyer; annual value is the cautious "
+                        "spread over the longest term. Repeated notices for the same award are counted once.", NOTE))
+    rows = [["Listed company", "Tickers", "Link", "Ownership", "Supplier entities seen on notices", "Procure-ments",
+             "Framework places", "Contracts", "Call-offs", "Annual value", "Checks", "Latest award"]]
     for r in d.get("top_issuers", []):
-        rows.append([r["issuer"], r.get("ticker") or "", r.get("market_segment") or "", status_cell(r["best_status"]),
-                     (r.get("suppliers") or "")[:160], r["awards"], r["framework_awards"], gbp(r.get("non_framework_gbp")),
-                     r["buyers"], r.get("latest_award") or ""])
-    el.append(table(rows, [x * W for x in (.16, .05, .08, .07, .28, .05, .07, .09, .05, .08)]))
+        own_txt = ", ".join(x for x in [(r.get("relationships") or "").replace("_", " "),
+                                        r.get("ownership_bands") or ""] if x)
+        checks = "; ".join(t for t in [
+            f"{r['old_awards_republished']} old" if r.get("old_awards_republished") else "",
+            f"{r['future_dated']} future-dated" if r.get("future_dated") else "",
+            f"{r['vat_inclusive']} incl. VAT" if r.get("vat_inclusive") else "",
+            f"{r['awards_without_dates']} no term dates" if r.get("awards_without_dates") else ""] if t)
+        rows.append([r["issuer"], r.get("tickers") or "", status_cell(r["best_status"]), own_txt,
+                     (r.get("suppliers") or "")[:140], r["procurements"], r["framework_places"], gbp(r.get("contract_gbp")),
+                     gbp(r.get("call_off_gbp")), gbp(r.get("annual_gbp_max_term")), checks, r.get("latest_award") or ""])
+    el.append(table(rows, [x * W for x in (.14, .05, .06, .08, .2, .05, .05, .07, .06, .07, .09, .07)]))
 
     leads = d.get("candidate_leads", [])
     if leads:
@@ -155,13 +178,25 @@ def build_pdf(d: dict, path: str):
     if big:
         el.append(PageBreak())
         el.append(Paragraph("Largest non-framework awards to confirmed or probable listed-company links", H2))
-        rows = [["Listed company", "Link", "Supplier", "Buyer", "Contract", "Value", "Awarded", "Ends", "Notice"]]
+        el.append(Paragraph("Kind: contract or call-off under a framework. Term: first term / longest with extensions, in "
+                            "years. Old = awarded over 6 months before the notice.", NOTE))
+        rows = [["Listed company", "Link", "Supplier", "Buyer", "Contract", "Kind", "Value", "Annual", "Term (yrs)",
+                 "Awarded", "First seen", "Checks", "Notice"]]
         for r in big:
+            term = "/".join(str(x) if x is not None else "?" for x in (r.get("initial_term_years"), r.get("max_term_years")))
+            checks = "; ".join(t for t in [
+                "old" if r.get("flag_old_award_republished") else "",
+                "future-dated" if r.get("flag_future_award_date") else "",
+                "incl. VAT" if r.get("value_includes_vat") else "",
+                "extension options" if (r.get("max_extent_date") or r.get("has_renewal") or r.get("has_options")) else "",
+                (r.get("relationship") or "").replace("_", " ") if r.get("relationship") not in (None, "same_entity") else ""]
+                if t)
             rows.append([f"{r['issuer']} ({r.get('ticker') or ''})", status_cell(r["status"]), r["supplier"], r.get("buyer") or "",
-                         (r.get("title") or "")[:110], gbp(r.get("gbp")), r.get("award_date") or "", r.get("contract_end") or "",
+                         (r.get("title") or "")[:90], (r.get("procurement_kind") or "").replace("_", "-"), gbp(r.get("gbp")),
+                         gbp(r.get("annual_gbp")), term, r.get("award_date") or "", r.get("first_public_date") or "", checks,
                          Paragraph(f'<link href="{esc(r.get("human_url"))}" color="blue">view</link>', SMALL)
                          if r.get("human_url") else ""])
-        el.append(table(rows, [x * W for x in (.14, .07, .14, .15, .24, .07, .07, .07, .05)]))
+        el.append(table(rows, [x * W for x in (.11, .06, .1, .11, .17, .05, .06, .06, .05, .07, .07, .06, .03)]))
 
     rej = d.get("rejected_examples", [])
     if rej:
@@ -178,6 +213,9 @@ def build_pdf(d: dict, path: str):
         "No company financials yet, so there is no comparison of contract value with revenue or market value. That is the next phase.",
         "Listed parents incorporated outside the UK are only linked when the ownership register names them exactly.",
         "Some buyers publish awards late or without values; missing values are shown as n/a, never estimated.",
+        "Company announcements (RNS) are not yet checked, so the report cannot yet say whether the market already knew.",
+        "Incumbent supplier, minimum committed spend and each supplier's share of a multi-supplier award are rarely published "
+        "in notices, so they are not shown.",
     ]:
         el.append(Paragraph("• " + b, BODY))
 

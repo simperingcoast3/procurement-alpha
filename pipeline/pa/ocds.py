@@ -8,7 +8,11 @@ import re
 
 CH_SCHEMES = {"GB-COH"}
 # Award values on frameworks and dynamic purchasing systems are ceilings, not committed spend.
-_FRAMEWORK_WORDS = re.compile(r"\bframework\b|dynamic purchasing|\bDPS\b|\bDMS\b|dynamic market", re.I)
+_FRAMEWORK_WORDS = re.compile(
+    r"\bframework\b|dynamic purchasing|\bDPS\b|\bDMS\b|dynamic market|standing list|approved (?:contractors? )?list"
+    r"|list of approved|approved contractors|select list|preferred supplier list|\bPSL\b", re.I)
+# A contract awarded UNDER a framework is real, supplier-specific spend and must not be excluded.
+_CALL_OFF_WORDS = re.compile(r"call[- ]?off|mini[- ]competition|further competition|direct award (?:under|from|via)", re.I)
 
 
 @dataclass
@@ -38,6 +42,10 @@ class Award:
     supplier_party_ids: list[str] = field(default_factory=list)
     date_signed: date | None = None
     value_source: str | None = None
+    max_extent_date: date | None = None     # latest end date if every extension is taken
+    has_renewal: bool | None = None
+    has_options: bool | None = None
+    value_includes_vat: bool = False        # only a gross (VAT-inclusive) amount was published
 
 
 @dataclass
@@ -62,6 +70,8 @@ class NormalisedRelease:
     parties: list[Party]
     awards: list[Award]
     is_framework: bool = False
+    procurement_kind: str = "contract"       # 'framework' | 'call_off' | 'contract'
+    parent_framework_ocid: str | None = None
 
 
 def parse_dt(v) -> datetime | None:
@@ -96,18 +106,26 @@ def stage_from_tags(tags: list[str]) -> str:
     return "other"
 
 
-def _value(obj) -> tuple[float | None, str | None]:
+def _value_full(obj) -> tuple[float | None, str | None, bool]:
+    """(amount, currency, is_gross). Net amount preferred; gross (incl. VAT) used only when nothing else."""
     if not isinstance(obj, dict):
-        return None, None
+        return None, None, False
     v = obj.get("value") or {}
-    amt = v.get("amount") if isinstance(v, dict) else None
-    if amt is None and isinstance(v, dict):
-        amt = v.get("amountGross")
+    if not isinstance(v, dict):
+        return None, None, False
+    amt, gross = v.get("amount"), False
+    if amt is None and v.get("amountGross") is not None:
+        amt, gross = v.get("amountGross"), True
     try:
         amt = float(amt) if amt is not None else None
     except (TypeError, ValueError):
         amt = None
-    return amt, (v.get("currency") if isinstance(v, dict) else None)
+    return amt, v.get("currency"), gross and amt is not None
+
+
+def _value(obj) -> tuple[float | None, str | None]:
+    amt, cur, _ = _value_full(obj)
+    return amt, cur
 
 
 def _cpvs(tender: dict) -> list[str]:
@@ -155,9 +173,11 @@ def normalise_release(r: dict) -> NormalisedRelease:
 
     # suppliers referenced only inside awards, without a parties entry
     awards = []
+    raw_awards = {}
     for a in r.get("awards") or []:
-        amt, cur = _value(a)
+        amt, cur, gross = _value_full(a)
         cp = a.get("contractPeriod") or {}
+        raw_awards[str(a.get("id"))] = (a, cp, gross)
         sup_ids = []
         for s in a.get("suppliers") or []:
             sid = str(s.get("id") or s.get("name"))
@@ -170,16 +190,27 @@ def normalise_release(r: dict) -> NormalisedRelease:
         awards.append(Award(str(a.get("id")), a.get("status"), parse_date(a.get("date")), amt, cur,
                             parse_date(cp.get("startDate")), parse_date(cp.get("endDate")), sup_ids))
 
+    for a in awards:
+        ra, cp, gross = raw_awards.get(a.award_id, ({}, {}, False))
+        a.max_extent_date = parse_date(cp.get("maxExtentDate"))
+        a.has_renewal = ra.get("hasRenewal")
+        a.has_options = ra.get("hasOptions")
+        a.value_includes_vat = gross
+
     # Under the Procurement Act notices, value/period/signature live on contracts[] linked by awardID.
     by_award = {a.award_id: a for a in awards}
     for c in r.get("contracts") or []:
         a = by_award.get(str(c.get("awardID")))
         if not a:
             continue
-        c_amt, c_cur = _value(c)
+        c_amt, c_cur, c_gross = _value_full(c)
         per = c.get("period") or {}
         if a.value_amount is None and c_amt is not None:
             a.value_amount, a.value_currency, a.value_source = c_amt, c_cur, "contract"
+            a.value_includes_vat = c_gross
+        a.max_extent_date = a.max_extent_date or parse_date(per.get("maxExtentDate"))
+        a.has_renewal = a.has_renewal if a.has_renewal is not None else c.get("hasRenewal")
+        a.has_options = a.has_options if a.has_options is not None else c.get("hasOptions")
         a.contract_start = a.contract_start or parse_date(per.get("startDate"))
         a.contract_end = a.contract_end or parse_date(per.get("endDate"))
         a.date_signed = parse_date(c.get("dateSigned"))
@@ -225,8 +256,22 @@ def normalise_release(r: dict) -> NormalisedRelease:
     notice_type = notice_type or tender.get("noticeType") or r.get("noticeType")
     tech = tender.get("techniques") or {}
     title_text = " ".join(str(x) for x in (tender.get("title"), r.get("title")) if x)
-    is_framework = bool(tech.get("hasFrameworkAgreement") or tech.get("hasDynamicPurchasingSystem")
-                        or _FRAMEWORK_WORDS.search(title_text))
+    # Lot-level max extent dates when the award does not carry its own
+    lot_extent = max((parse_date((l.get("contractPeriod") or {}).get("maxExtentDate")) for l in tender.get("lots") or []
+                      if (l.get("contractPeriod") or {}).get("maxExtentDate")), default=None)
+    for a in awards:
+        a.max_extent_date = a.max_extent_date or lot_extent
+
+    parent_fw = next((str(rp.get("identifier")) for rp in r.get("relatedProcesses") or []
+                      if {"framework", "parent"} & set(rp.get("relationship") or [])), None)
+    if parent_fw or _CALL_OFF_WORDS.search(title_text):
+        proc_kind = "call_off"
+    elif (tech.get("hasFrameworkAgreement") or tech.get("hasDynamicPurchasingSystem")
+          or _FRAMEWORK_WORDS.search(title_text)):
+        proc_kind = "framework"
+    else:
+        proc_kind = "contract"
+    is_framework = proc_kind == "framework"
 
     return NormalisedRelease(
         release_id=str(r.get("id")),
@@ -249,4 +294,6 @@ def normalise_release(r: dict) -> NormalisedRelease:
         parties=parties,
         awards=awards,
         is_framework=is_framework,
+        procurement_kind=proc_kind,
+        parent_framework_ocid=parent_fw,
     )

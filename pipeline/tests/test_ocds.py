@@ -50,3 +50,29 @@ def test_framework_detected_from_title():
     assert normalise_release(rel).is_framework
     rel["tender"]["title"] = "Frameworkless widgets"
     assert not normalise_release(rel).is_framework
+
+
+def test_call_off_under_framework_is_not_excluded():
+    # shape seen in real FTS award notices: relatedProcesses points at the framework's ocid
+    rel = {"id": "1", "ocid": "o2", "tag": ["award"], "tender": {"title": "Digital delivery partner (call-off from DDaT framework)"},
+           "relatedProcesses": [{"id": "framework", "scheme": "ocid", "identifier": "ocds-h6vhtk-04e7db",
+                                 "relationship": ["framework"]}]}
+    n = normalise_release(rel)
+    assert n.procurement_kind == "call_off" and not n.is_framework and n.parent_framework_ocid == "ocds-h6vhtk-04e7db"
+
+
+def test_standing_list_is_framework_like():
+    rel = {"id": "1", "ocid": "o", "tag": ["award"], "tender": {"title": "Standing List of Approved Contractors (SLAC) 2026"}}
+    n = normalise_release(rel)
+    assert n.procurement_kind == "framework" and n.is_framework
+
+
+def test_extension_dates_and_vat_flag():
+    rel = {"id": "1", "ocid": "o", "tag": ["award"], "tender": {"title": "Repairs"},
+           "parties": [{"id": "S", "name": "Example Ltd", "roles": ["supplier"]}],
+           "awards": [{"id": "1", "status": "active", "suppliers": [{"id": "S", "name": "Example Ltd"}],
+                       "value": {"currency": "GBP", "amountGross": 3030000}, "hasRenewal": True,
+                       "contractPeriod": {"startDate": "2027-04-01T00:00:00+01:00", "endDate": "2030-03-31T23:59:59+01:00",
+                                          "maxExtentDate": "2032-03-31T23:59:59+01:00"}}]}
+    a = normalise_release(rel).awards[0]
+    assert a.value_includes_vat and a.has_renewal and a.max_extent_date == date(2032, 3, 31)

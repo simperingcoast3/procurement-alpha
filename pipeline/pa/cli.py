@@ -63,8 +63,10 @@ def main(argv=None):
         out = load_issuers(conn, path, "LSE", "lse_instrument_list", url, sheets=LSE_EQUITY_SHEETS)
         out["file"] = path.name
     elif a.cmd == "ownership":
-        from .companies_house import CompaniesHouse, resolve_ownership
-        out = resolve_ownership(conn, CompaniesHouse(), max_minutes=a.max_minutes)
+        from .companies_house import CompaniesHouse, refresh_share_bands, resolve_ownership
+        api = CompaniesHouse()
+        out = {"share_bands": refresh_share_bands(conn, api, max_minutes=20),
+               "chains": resolve_ownership(conn, api, max_minutes=a.max_minutes)}
     elif a.cmd == "renormalise":
         from .store import refresh_org_names_and_merge, renormalise_all
         out = {"organisations": refresh_org_names_and_merge(conn), "releases": renormalise_all(conn)}

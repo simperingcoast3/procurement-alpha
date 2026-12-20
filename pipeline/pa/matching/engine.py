@@ -47,6 +47,7 @@ class Match:
     evidence_kind: str
     explanation: str
     path: list | None = None
+    ownership_band: str | None = None
 
 
 FUZZY_THRESHOLD = 93
@@ -74,6 +75,7 @@ class Matcher:
                 for link in self.parent_links.get(child, []):
                     parent = link.get("parent_companies_house_number")
                     step = p + [{"child": child, "parent": parent, "parent_name": link["parent_name"],
+                                 "share_band": link.get("max_share_band"), "max_share_band": link.get("max_share_band"),
                                  "source_url": link.get("source_url")}]
                     if parent and parent in self.by_ch:
                         return self.by_ch[parent], step
@@ -99,20 +101,54 @@ class Matcher:
             frontier = nxt
         return out
 
+    def _paths(self, ch: str, max_depth: int = 6):
+        """Yield (link, path) for every PSC link above `ch`, where path is the list of links from ch up to it."""
+        frontier, seen = [(ch, [])], {ch}
+        for _ in range(max_depth):
+            nxt = []
+            for child, path in frontier:
+                for l in self.parent_links.get(child, []):
+                    if l.get("relationship") == "psc_none":
+                        continue
+                    p2 = path + [l]
+                    yield l, p2
+                    parent = l.get("parent_companies_house_number")
+                    if parent and parent not in seen:
+                        seen.add(parent)
+                        nxt.append((parent, p2))
+            frontier = nxt
+
+    @staticmethod
+    def _ownership(path: list[dict]) -> tuple[str, str]:
+        """(relationship, weakest band) along an ownership path."""
+        rank = {"75-100": 3, "50-75": 2, "25-50": 1, "control_other": 0}
+        bands = [l.get("max_share_band") for l in path]
+        if any(b is None for b in bands):
+            return "parent_share_unknown", "unknown"
+        weakest = min(bands, key=lambda b: rank[b])
+        return ("majority_owned" if rank[weakest] >= 2 else "minority_stake"), weakest
+
     def _registry_parent_matches(self, name: str, ch: str) -> list[Match]:
         """Any listed issuer named in the supplier's Companies House ownership chain, whatever the supplier is called."""
-        chain = self._chain_names(ch)
         out, seen = [], set()
-        for l in chain:
+        for l, path in self._paths(ch):
             for i in self.by_norm.get(normalise(l["parent_name"]), []):
                 if i.id in seen:
                     continue
                 seen.add(i.id)
-                out.append(Match(i.id, "ch_parent_name", "subsidiary", 0.9, "confirmed", "fact",
-                                 f"Companies House PSC register names {l['parent_name']} "
-                                 f"({l.get('parent_country') or 'country not stated'}) in the ownership chain of {name}.",
-                                 [{"child": x["child_companies_house_number"], "parent_name": x["parent_name"],
-                                   "source_url": x.get("source_url")} for x in chain]))
+                rel, band = self._ownership(path)
+                share = {"majority_owned": "a majority-owned subsidiary", "minority_stake": "partly owned (stake below 50%)",
+                         "parent_share_unknown": "controlled (share not yet recorded)"}[rel]
+                m = Match(i.id, "ch_parent_name", rel, 0.9, "confirmed", "fact",
+                          f"Companies House PSC register names {l['parent_name']} "
+                          f"({l.get('parent_country') or 'country not stated'}) in the ownership chain of {name}: "
+                          f"{share}, weakest link {band.replace('-', '–')}%." if band not in ("unknown", "control_other")
+                          else f"Companies House PSC register names {l['parent_name']} "
+                               f"({l.get('parent_country') or 'country not stated'}) in the ownership chain of {name}: {share}.",
+                          [{"child": x["child_companies_house_number"], "parent_name": x["parent_name"],
+                            "share_band": x.get("max_share_band"), "source_url": x.get("source_url")} for x in path])
+                m.ownership_band = band
+                out.append(m)
         return out
 
     def match(self, name: str, norm: str, ch: str | None) -> list[Match]:
@@ -130,7 +166,7 @@ class Matcher:
                 issuer = next(i for i in self.issuers if i.id == m.issuer_id)
                 hit = [l for l in chain if normalise(l["parent_name"]) == issuer.norm]
                 if hit:
-                    m.method, m.relationship, m.score, m.status = "ch_parent_name", "subsidiary", 0.9, "confirmed"
+                    m.method, m.relationship, m.score, m.status = "ch_parent_name", "parent_share_unknown", 0.9, "confirmed"
                     m.evidence_kind = "fact"
                     m.explanation = (f"Companies House PSC register names {hit[0]['parent_name']} "
                                      f"({hit[0].get('parent_country') or 'country not stated'}) as a controlling parent of {name}.")
@@ -177,8 +213,13 @@ class Matcher:
             if found:
                 i, path = found
                 chain = " -> ".join([ch] + [s["parent_name"] for s in path])
-                out.append(Match(i.id, "ch_parent_chain", "subsidiary", 0.95, "confirmed", "fact",
-                                 f"Companies House PSC register: {chain}. {name} is controlled by {i.name}.", path))
+                rel, band = self._ownership(path)
+                share = {"majority_owned": f"{name} is majority-owned by {i.name} (weakest link {band}%).",
+                         "minority_stake": f"{i.name} holds only a minority stake (weakest link {band}) - "
+                                           f"do not count all of this supplier's work as {i.name}'s revenue.",
+                         "parent_share_unknown": f"{name} is controlled by {i.name}; share size not yet recorded."}[rel]
+                out.append(Match(i.id, "ch_parent_chain", rel, 0.95, "confirmed", "fact",
+                                 f"Companies House PSC register: {chain}. {share}", path, band))
                 return out
         if not norm:
             return out
@@ -229,14 +270,14 @@ def run_matching(conn, only_suppliers: bool = True) -> dict:
             for x in m.match(o["name"], o["normalised_name"], o["companies_house_number"]):
                 conn.execute(
                     """insert into entity_matches (organisation_id, issuer_id, method, relationship, score, status,
-                                                   evidence_kind, explanation, path)
-                       values (%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                                                   evidence_kind, explanation, path, ownership_band)
+                       values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
                        on conflict (organisation_id, issuer_id, method) do update set
                          score=excluded.score, status=excluded.status, explanation=excluded.explanation,
-                         path=excluded.path, relationship=excluded.relationship
+                         path=excluded.path, relationship=excluded.relationship, ownership_band=excluded.ownership_band
                        where entity_matches.reviewed_at is null""",
                     (o["id"], x.issuer_id, x.method, x.relationship, x.score, x.status, x.evidence_kind,
-                     x.explanation, Jsonb(x.path) if x.path else None))
+                     x.explanation, Jsonb(x.path) if x.path else None, x.ownership_band))
                 counts[x.method] = counts.get(x.method, 0) + 1
     conn.commit()
     counts["organisations_checked"] = len(orgs)

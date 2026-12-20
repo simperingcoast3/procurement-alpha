@@ -59,7 +59,7 @@ def test_parent_chain(conn):
     conn.commit()
     run_matching(conn)
     r = conn.execute("select * from entity_matches where issuer_id=%s", (pid,)).fetchone()
-    assert r["method"] == "ch_parent_chain" and r["relationship"] == "subsidiary" and len(r["path"]) == 2
+    assert r["method"] == "ch_parent_chain" and r["relationship"] == "parent_share_unknown" and len(r["path"]) == 2
 
 
 def test_reviewed_match_not_overwritten(conn):
@@ -116,7 +116,8 @@ class FakeCH:
         self.calls += 1
         return [{"child_companies_house_number": number, "parent_companies_house_number": p, "parent_name": name,
                  "parent_country": "England", "relationship": "psc_corporate_control", "evidence_kind": "fact",
-                 "source": "test", "source_url": None, "ceased_on": None} for p, name in self.tree.get(number, [])]
+                 "source": "test", "source_url": None, "ceased_on": None,
+                 "max_share_band": (rest[0] if rest else None)} for p, name, *rest in self.tree.get(number, [])]
 
 
 def test_resolve_ownership_walks_chain_then_matching_confirms(conn):
@@ -131,6 +132,30 @@ def test_resolve_ownership_walks_chain_then_matching_confirms(conn):
     run_matching(conn)
     r = conn.execute("select * from entity_matches where issuer_id=%s", (pid,)).fetchone()
     assert r["method"] == "ch_parent_chain" and r["status"] == "confirmed"
+
+
+def test_minority_stake_is_labelled(conn):
+    from pa.companies_house import resolve_ownership
+    ingest_release(conn, fr(award_release()), None)
+    pid = _issuer(conn, "Holdco Plc", "holdco", "09999999", "X9")
+    conn.commit()
+    ch = FakeCH({"01234567": [("05555555", "Midco Ltd", "75-100")], "05555555": [("09999999", "Holdco Plc", "25-50")]})
+    resolve_ownership(conn, ch)
+    run_matching(conn)
+    r = conn.execute("select * from entity_matches where issuer_id=%s", (pid,)).fetchone()
+    assert r["relationship"] == "minority_stake" and r["ownership_band"] == "25-50"
+
+
+def test_majority_band_is_labelled(conn):
+    from pa.companies_house import resolve_ownership
+    ingest_release(conn, fr(award_release()), None)
+    pid = _issuer(conn, "Holdco Plc", "holdco", "09999999", "X9")
+    conn.commit()
+    ch = FakeCH({"01234567": [("09999999", "Holdco Plc", "75-100")]})
+    resolve_ownership(conn, ch)
+    run_matching(conn)
+    r = conn.execute("select * from entity_matches where issuer_id=%s", (pid,)).fetchone()
+    assert r["relationship"] == "majority_owned" and r["ownership_band"] == "75-100"
 
 
 def test_no_corporate_parent_does_not_reject_same_name(conn):
@@ -157,3 +182,12 @@ def test_listed_parent_found_from_chain_even_with_unrelated_name(conn):
     run_matching(conn)
     r = conn.execute("select * from entity_matches where issuer_id=%s", (iid,)).fetchone()
     assert r["status"] == "confirmed" and r["method"] == "ch_parent_name"
+
+
+def test_award_metrics_view(conn):
+    ingest_release(conn, fr(award_release()), None)
+    conn.commit()
+    m = conn.execute("select * from v_award_metrics").fetchone()
+    # 3.2m over 2099-04-01..2101-03-31 (2 years) -> 1.6m a year; award dated the day before publication
+    assert m["initial_term_years"] == 2 and 1_590_000 < m["annual_value_over_max_term"] < 1_610_000
+    assert m["flag_future_award_date"] is False and m["procurement_kind"] == "contract"
