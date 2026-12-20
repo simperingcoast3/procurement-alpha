@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T06:08:06.983252+00:00",
+  "generated_at": "2026-12-20T12:09:08.987559+00:00",
   "counts": {
     "source_documents": 21536,
     "notices": 21532,
@@ -64,9 +64,9 @@
     {
       "source": "cf",
       "status": "succeeded",
-      "n": 57,
+      "n": 58,
       "new_docs": 4529,
-      "last": "2026-12-20 04:56:57.499431+00:00"
+      "last": "2026-12-20 12:07:31.606514+00:00"
     },
     {
       "source": "fts",
@@ -78,9 +78,9 @@
     {
       "source": "fts",
       "status": "succeeded",
-      "n": 57,
+      "n": 58,
       "new_docs": 16707,
-      "last": "2026-12-20 04:56:55.465182+00:00"
+      "last": "2026-12-20 12:07:30.108314+00:00"
     }
   ],
   "ingestion_failures": [],
@@ -2354,11 +2354,6 @@
   ],
   "rejected_examples": [
     {
-      "supplier": "Michael Page International Recruitment Ltd",
-      "issuer": "MICHAEL PAGE PLC",
-      "explanation": "'Michael Page International Recruitment Ltd' starts with the name 'michael page' of MICHAEL PAGE PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 04130921 leads to Pagegroup Plc, not MICHAEL PAGE PLC."
-    },
-    {
       "supplier": "KNIGHTS BROWN CONSTRUCTION LTD",
       "issuer": "KNIGHTS GROUP HOLDINGS PLC",
       "explanation": "'KNIGHTS BROWN CONSTRUCTION LTD' starts with the name 'knights' of KNIGHTS GROUP HOLDINGS PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'knights' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02081940 leads to Knights Brown Group Holdings Limited, not KNIGHTS GROUP HOLDINGS PLC."
@@ -2387,11 +2382,6 @@
       "supplier": "RICOH UK LIMITED",
       "issuer": "RICOH CO LTD",
       "explanation": "'RICOH UK LIMITED' starts with the name 'ricoh' of RICOH CO LTD. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 01933173 leads to United Parcel Service, Inc., not RICOH CO LTD."
-    },
-    {
-      "supplier": "SAGE CARE LIMITED",
-      "issuer": "THE SAGE GROUP PLC",
-      "explanation": "'SAGE CARE LIMITED' starts with the name 'sage' of THE SAGE GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'sage' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03288501 leads to Cch Sp Jco Limited, not THE SAGE GROUP PLC."
     },
     {
       "supplier": "TEAM Safety Services Ltd",
@@ -2427,6 +2417,16 @@
       "supplier": "KINGFISHER UPVC WINDOWS & DOORS LIMITED",
       "issuer": "KINGFISHER PLC",
       "explanation": "'KINGFISHER UPVC WINDOWS & DOORS LIMITED' starts with the name 'kingfisher' of KINGFISHER PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 02538690 leads to Kfw Enterprises Ltd, not KINGFISHER PLC."
+    },
+    {
+      "supplier": "COHORT SOFTWARE LTD",
+      "issuer": "COHORT PLC",
+      "explanation": "'COHORT SOFTWARE LTD' starts with the name 'cohort' of COHORT PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'cohort' is a common word or name. REJECTED by registry: the Companies House ownership chain of 07946943 leads to Cority Software Inc., not COHORT PLC."
+    },
+    {
+      "supplier": "DIALES CONSULT LIMITED",
+      "issuer": "DIALES GROUP PLC",
+      "explanation": "'DIALES CONSULT LIMITED' starts with the name 'diales' of DIALES GROUP PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 03881875 leads to Ab Traction, not DIALES GROUP PLC."
     }
   ],
   "framework_share": {
