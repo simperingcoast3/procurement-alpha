@@ -254,6 +254,7 @@ def page_payload(fr: FetchedRelease, run_id: int | None, force_doc_id: int | Non
             "date_signed": _d(a.date_signed), "value_source": a.value_source,
             "max_extent_date": _d(a.max_extent_date), "has_renewal": a.has_renewal, "has_options": a.has_options,
             "value_includes_vat": a.value_includes_vat,
+            "date_published": a.date_published.isoformat() if a.date_published else None,
             "supplier_keys": a.supplier_party_ids,
         } for a in n.awards],
     }

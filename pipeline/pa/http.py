@@ -18,6 +18,13 @@ class HttpClient:
         self._last = 0.0
 
     def get_json(self, url: str, params: dict | None = None, headers: dict | None = None, auth=None):
+        r = self._get(url, params, headers, auth)
+        return r.json(), r.url
+
+    def get_bytes(self, url: str, params: dict | None = None, headers: dict | None = None, auth=None) -> bytes:
+        return self._get(url, params, headers, auth).content
+
+    def _get(self, url, params=None, headers=None, auth=None):
         for attempt in range(self.max_retries + 1):
             wait = self.min_interval - (time.monotonic() - self._last)
             if wait > 0:
@@ -40,5 +47,5 @@ class HttpClient:
                 time.sleep(min(delay, 300))
                 continue
             r.raise_for_status()
-            return r.json(), r.url
+            return r
         raise RuntimeError("unreachable")

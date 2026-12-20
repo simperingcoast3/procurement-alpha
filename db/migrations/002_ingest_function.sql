@@ -127,12 +127,12 @@ begin
         for a in select * from jsonb_array_elements(coalesce(r->'awards','[]'::jsonb)) loop
             insert into awards (notice_id, ocid, award_id, status, award_date, value_amount, value_currency,
                                 contract_start, contract_end, date_signed, value_source,
-                                max_extent_date, has_renewal, has_options, value_includes_vat)
+                                max_extent_date, has_renewal, has_options, value_includes_vat, date_published)
             values (v_notice, r->>'ocid', a->>'award_id', a->>'status', (a->>'award_date')::date,
                     (a->>'value_amount')::numeric, a->>'value_currency', (a->>'contract_start')::date,
                     (a->>'contract_end')::date, (a->>'date_signed')::date, a->>'value_source',
                     (a->>'max_extent_date')::date, (a->>'has_renewal')::boolean, (a->>'has_options')::boolean,
-                    coalesce((a->>'value_includes_vat')::boolean, false))
+                    coalesce((a->>'value_includes_vat')::boolean, false), (a->>'date_published')::timestamptz)
             on conflict (notice_id, award_id) do update set status = excluded.status
             returning id into award_pk;
             for sk in select * from jsonb_array_elements_text(coalesce(a->'supplier_keys','[]'::jsonb)) loop

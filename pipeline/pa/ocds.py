@@ -46,6 +46,7 @@ class Award:
     has_renewal: bool | None = None
     has_options: bool | None = None
     value_includes_vat: bool = False        # only a gross (VAT-inclusive) amount was published
+    date_published: datetime | None = None  # when the buyer says the award notice was published (award.datePublished)
 
 
 @dataclass
@@ -89,6 +90,10 @@ def parse_dt(v) -> datetime | None:
 def parse_date(v) -> date | None:
     dt = parse_dt(v)
     return dt.date() if dt else None
+
+
+# Procurement Act dynamic market notices (advertise, establish, modify, cease): admission to a list, not a contract.
+DYNAMIC_MARKET_NOTICES = {"UK13", "UK14", "UK15", "UK16"}
 
 
 def stage_from_tags(tags: list[str]) -> str:
@@ -196,6 +201,10 @@ def normalise_release(r: dict) -> NormalisedRelease:
         a.has_renewal = ra.get("hasRenewal")
         a.has_options = ra.get("hasOptions")
         a.value_includes_vat = gross
+        pubs = [parse_dt(ra.get("datePublished"))] + [parse_dt(d.get("datePublished")) for d in ra.get("documents") or []
+                                                     if d.get("documentType") in ("awardNotice", "contractNotice", None)]
+        pubs = [x for x in pubs if x]
+        a.date_published = min(pubs) if pubs else None
 
     # Under the Procurement Act notices, value/period/signature live on contracts[] linked by awardID.
     by_award = {a.award_id: a for a in awards}
@@ -267,7 +276,7 @@ def normalise_release(r: dict) -> NormalisedRelease:
     if parent_fw or _CALL_OFF_WORDS.search(title_text):
         proc_kind = "call_off"
     elif (tech.get("hasFrameworkAgreement") or tech.get("hasDynamicPurchasingSystem")
-          or _FRAMEWORK_WORDS.search(title_text)):
+          or notice_type in DYNAMIC_MARKET_NOTICES or _FRAMEWORK_WORDS.search(title_text)):
         proc_kind = "framework"
     else:
         proc_kind = "contract"

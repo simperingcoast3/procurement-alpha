@@ -1,0 +1,59 @@
+name: Historical procurement backfill (to files)
+
+# Downloads Contracts Finder (2016-) and Find a Tender (2021-) history, one job per source and year,
+# into monthly gzip files with checksums, and attaches them to the GitHub release "history-data".
+# Touches no database. Re-running skips nothing remotely but is safe: assets are replaced.
+
+on:
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: "JSON list of [source, year] pairs to fetch, or 'all'"
+        default: "all"
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        run: |
+          if [ "${{ inputs.sources }}" = "all" ]; then
+            python3 -c 'import json,datetime;y=datetime.date.today().year;print("matrix="+json.dumps({"include":[{"source":"cf","year":i} for i in range(2016,y+1)]+[{"source":"fts","year":i} for i in range(2021,y+1)]}))' >> "$GITHUB_OUTPUT"
+          else
+            python3 -c 'import json,sys;p=json.loads(sys.argv[1]);print("matrix="+json.dumps({"include":[{"source":s,"year":y} for s,y in p]}))' '${{ inputs.sources }}' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Make sure the release exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view history-data -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+          gh release create history-data -R "$GITHUB_REPOSITORY" --title "Historical procurement data" \
+            --notes "Raw OCDS releases from Contracts Finder and Find a Tender (Open Government Licence v3.0), one gzip JSON-lines file per month with a manifest (count, SHA-256). Produced by .github/workflows/history.yml."
+
+  fetch:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 4          # be gentle with the government APIs
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pa.cli history-fetch ${{ matrix.source }} ${{ matrix.year }} --out ../data/history
+      - name: Attach files to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload history-data ../data/history/${{ matrix.source }}/* --clobber -R "$GITHUB_REPOSITORY"
