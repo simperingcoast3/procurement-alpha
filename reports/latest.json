@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-19T21:38:16.961604+00:00",
+  "generated_at": "2026-12-20T06:08:06.983252+00:00",
   "counts": {
     "source_documents": 21536,
     "notices": 21532,
     "awards": 19911,
     "organisations": 18860,
     "listed_issuers": 1601,
-    "corporate_links": 11017,
-    "entity_matches": 480
+    "corporate_links": 16773,
+    "entity_matches": 533
   },
   "coverage": [
     {
@@ -64,9 +64,9 @@
     {
       "source": "cf",
       "status": "succeeded",
-      "n": 56,
+      "n": 57,
       "new_docs": 4529,
-      "last": "2026-12-19 21:35:39.241950+00:00"
+      "last": "2026-12-20 04:56:57.499431+00:00"
     },
     {
       "source": "fts",
@@ -78,22 +78,22 @@
     {
       "source": "fts",
       "status": "succeeded",
-      "n": 56,
+      "n": 57,
       "new_docs": 16707,
-      "last": "2026-12-19 21:35:36.811101+00:00"
+      "last": "2026-12-20 04:56:55.465182+00:00"
     }
   ],
   "ingestion_failures": [],
   "ownership": {
     "suppliers_with_ch_number": 8398,
-    "suppliers_resolved": 5191
+    "suppliers_resolved": 8398
   },
   "matches": [
     {
       "method": "ch_parent_name",
       "status": "confirmed",
       "evidence_kind": "fact",
-      "n": 208
+      "n": 261
     },
     {
       "method": "name_prefix_family",
@@ -190,11 +190,11 @@
       "icb_industry": "Industrials",
       "best_status": "confirmed",
       "methods": "ch_parent_name",
-      "suppliers": "Coastal Red Ltd T/A Lynx; First Customer Contact Limited; FIRST RAIL HOLDINGS LIMITED; FIRST SOUTH YORKSHIRE LIMITED; FIRST WEST YORKSHIRE LIMITED",
-      "awards": 8,
+      "suppliers": "Coastal Red Ltd T/A Lynx; First Bus Group Limited; First Customer Contact Limited; FIRST RAIL HOLDINGS LIMITED; FIRST SOUTH YORKSHIRE LIMITED; FIRST WEST YORKSHIRE LIMITED",
+      "awards": 9,
       "framework_awards": 0,
-      "non_framework_gbp": "264008865.34",
-      "buyers": 4,
+      "non_framework_gbp": "264058865.34",
+      "buyers": 5,
       "latest_award": "2026-12-18"
     },
     {
@@ -204,8 +204,8 @@
       "icb_industry": "Industrials",
       "best_status": "confirmed",
       "methods": "ch_parent_name, name_exact",
-      "suppliers": "Mitie (Defence) Limited; Mitie Care & Custody Ltd; MITIE CLEANING & ENVIRONMENTAL SERVICES LIMITED; MITIE GROUP PLC; Mitie Landscapes Ltd; MITIE LIMITED; MITIE PROPERTY SERVICES (UK) LIMITED; MITIE SECURITY LIMITED; Mitie Technical Facilities Management Ltd; Tersus Consultancy Ltd",
-      "awards": 21,
+      "suppliers": "MARLOWE FIRE & SECURITY LIMITED; Mitie (Defence) Limited; Mitie Care & Custody Ltd; MITIE CLEANING & ENVIRONMENTAL SERVICES LIMITED; MITIE GROUP PLC; Mitie Landscapes Ltd; MITIE LIMITED; MITIE PROPERTY SERVICES (UK) LIMITED; MITIE SECURITY LIMITED; Mitie Technical Facilities Management Ltd; RHI INDUSTRIALS LIMITED; ROCK POWER CONNECTIONS LTD; Tersus Consultancy Ltd",
+      "awards": 24,
       "framework_awards": 4,
       "non_framework_gbp": "144719309.04",
       "buyers": 19,
@@ -316,12 +316,12 @@
       "icb_industry": "Industrials",
       "best_status": "confirmed",
       "methods": "ch_parent_name, name_exact",
-      "suppliers": "BAE Surface Ships; BAE Systems",
-      "awards": 3,
+      "suppliers": "BAE Surface Ships; BAE Systems; PULSE POWER AND MEASUREMENT LIMITED",
+      "awards": 4,
       "framework_awards": 1,
-      "non_framework_gbp": "47715397.0",
-      "buyers": 3,
-      "latest_award": "2025-05-30"
+      "non_framework_gbp": "47763951.5",
+      "buyers": 4,
+      "latest_award": "2026-11-10"
     },
     {
       "issuer": "VISTRY GROUP PLC",
@@ -344,12 +344,12 @@
       "icb_industry": "Industrials",
       "best_status": "confirmed",
       "methods": "ch_parent_name",
-      "suppliers": "NAVTECH RADAR LIMITED",
-      "awards": 1,
+      "suppliers": "CROWCON DETECTION INSTRUMENTS LIMITED; FORTRESS INTERLOCKS LIMITED; HWM-WATER LIMITED; NAVTECH RADAR LIMITED",
+      "awards": 4,
       "framework_awards": 0,
-      "non_framework_gbp": "37800000.0",
-      "buyers": 1,
-      "latest_award": null
+      "non_framework_gbp": "37849161.75",
+      "buyers": 4,
+      "latest_award": "2026-11-25"
     },
     {
       "issuer": "LEGAL & GENERAL GROUP PLC",
@@ -395,6 +395,20 @@
     },
     {
       "issuer": "NATWEST GROUP PLC",
+      "ticker": "90ID",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Financials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name, name_exact",
+      "suppliers": "NATIONAL WESTMINSTER BANK PUBLIC LIMITED COMPANY; NATWEST GROUP PLC; Royal Bank of Scotland plc",
+      "awards": 7,
+      "framework_awards": 4,
+      "non_framework_gbp": "14100000.0",
+      "buyers": 4,
+      "latest_award": "2026-11-26"
+    },
+    {
+      "issuer": "NATWEST GROUP PLC",
       "ticker": "91ID",
       "market_segment": "MAIN MARKET",
       "icb_industry": "Financials",
@@ -410,20 +424,6 @@
     {
       "issuer": "NATWEST GROUP PLC",
       "ticker": "NWG",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Financials",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name, name_exact",
-      "suppliers": "NATIONAL WESTMINSTER BANK PUBLIC LIMITED COMPANY; NATWEST GROUP PLC; Royal Bank of Scotland plc",
-      "awards": 7,
-      "framework_awards": 4,
-      "non_framework_gbp": "14100000.0",
-      "buyers": 4,
-      "latest_award": "2026-11-26"
-    },
-    {
-      "issuer": "NATWEST GROUP PLC",
-      "ticker": "90ID",
       "market_segment": "MAIN MARKET",
       "icb_industry": "Financials",
       "best_status": "confirmed",
@@ -484,11 +484,11 @@
       "icb_industry": "Technology",
       "best_status": "confirmed",
       "methods": "ch_parent_name",
-      "suppliers": "Access Intelligence Media and Communications Ltd",
-      "awards": 3,
+      "suppliers": "Access Intelligence Media and Communications Ltd; Vuelio",
+      "awards": 4,
       "framework_awards": 0,
-      "non_framework_gbp": "6017515.0",
-      "buyers": 3,
+      "non_framework_gbp": "6089515.0",
+      "buyers": 4,
       "latest_award": "2026-11-30"
     },
     {
@@ -549,35 +549,21 @@
     },
     {
       "issuer": "LLOYDS BANKING GROUP PLC",
+      "ticker": "LLOY",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Financials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "Agile Applications Limited; AMBERJACK GLOBAL LIMITED; ASHTONS HOSPITAL PHARMACY SERVICES LIMITED; EUROPEAN ADMINISTRATION LIMITED; IEG4 LIMITED; Kick ICT Group Ltd; LEX AUTOLEASE LIMITED; LLOYDS BANK PLC; Talos 360 Ltd; TMC Pharma Services Ltd; TUSKERDIRECT LIMITED",
+      "awards": 25,
+      "framework_awards": 13,
+      "non_framework_gbp": "4025551.43",
+      "buyers": 16,
+      "latest_award": "2026-12-14"
+    },
+    {
+      "issuer": "LLOYDS BANKING GROUP PLC",
       "ticker": "LLPD",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Financials",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name",
-      "suppliers": "Agile Applications Limited; AMBERJACK GLOBAL LIMITED; ASHTONS HOSPITAL PHARMACY SERVICES LIMITED; EUROPEAN ADMINISTRATION LIMITED; IEG4 LIMITED; Kick ICT Group Ltd; LEX AUTOLEASE LIMITED; LLOYDS BANK PLC; Talos 360 Ltd; TMC Pharma Services Ltd; TUSKERDIRECT LIMITED",
-      "awards": 25,
-      "framework_awards": 13,
-      "non_framework_gbp": "4025551.43",
-      "buyers": 16,
-      "latest_award": "2026-12-14"
-    },
-    {
-      "issuer": "LLOYDS BANKING GROUP PLC",
-      "ticker": "LLPJ",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Financials",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name",
-      "suppliers": "Agile Applications Limited; AMBERJACK GLOBAL LIMITED; ASHTONS HOSPITAL PHARMACY SERVICES LIMITED; EUROPEAN ADMINISTRATION LIMITED; IEG4 LIMITED; Kick ICT Group Ltd; LEX AUTOLEASE LIMITED; LLOYDS BANK PLC; Talos 360 Ltd; TMC Pharma Services Ltd; TUSKERDIRECT LIMITED",
-      "awards": 25,
-      "framework_awards": 13,
-      "non_framework_gbp": "4025551.43",
-      "buyers": 16,
-      "latest_award": "2026-12-14"
-    },
-    {
-      "issuer": "LLOYDS BANKING GROUP PLC",
-      "ticker": "LLPH",
       "market_segment": "MAIN MARKET",
       "icb_industry": "Financials",
       "best_status": "confirmed",
@@ -605,7 +591,21 @@
     },
     {
       "issuer": "LLOYDS BANKING GROUP PLC",
-      "ticker": "LLOY",
+      "ticker": "LLPH",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Financials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "Agile Applications Limited; AMBERJACK GLOBAL LIMITED; ASHTONS HOSPITAL PHARMACY SERVICES LIMITED; EUROPEAN ADMINISTRATION LIMITED; IEG4 LIMITED; Kick ICT Group Ltd; LEX AUTOLEASE LIMITED; LLOYDS BANK PLC; Talos 360 Ltd; TMC Pharma Services Ltd; TUSKERDIRECT LIMITED",
+      "awards": 25,
+      "framework_awards": 13,
+      "non_framework_gbp": "4025551.43",
+      "buyers": 16,
+      "latest_award": "2026-12-14"
+    },
+    {
+      "issuer": "LLOYDS BANKING GROUP PLC",
+      "ticker": "LLPJ",
       "market_segment": "MAIN MARKET",
       "icb_industry": "Financials",
       "best_status": "confirmed",
@@ -624,11 +624,11 @@
       "icb_industry": "Financials",
       "best_status": "confirmed",
       "methods": "ch_parent_name",
-      "suppliers": "Forensic Analytics Limited; UK LANDSCAPES LIMITED",
-      "awards": 7,
+      "suppliers": "CROWN PLUS LIMITED; Forensic Analytics Limited; UK LANDSCAPES LIMITED",
+      "awards": 8,
       "framework_awards": 1,
       "non_framework_gbp": "3773566.62",
-      "buyers": 6,
+      "buyers": 7,
       "latest_award": "2026-12-16"
     },
     {
@@ -792,12 +792,12 @@
       "icb_industry": "Technology",
       "best_status": "confirmed",
       "methods": "ch_parent_name",
-      "suppliers": "NETCALL TECHNOLOGY LIMITED",
-      "awards": 3,
+      "suppliers": "GOVTECH SOLUTIONS LIMITED; NETCALL TECHNOLOGY LIMITED",
+      "awards": 5,
       "framework_awards": 0,
-      "non_framework_gbp": "1148935.0",
-      "buyers": 2,
-      "latest_award": "2026-11-02"
+      "non_framework_gbp": "1213438.0",
+      "buyers": 4,
+      "latest_award": "2026-12-16"
     },
     {
       "issuer": "GAMMA COMMUNICATIONS PLC",
@@ -862,11 +862,11 @@
       "icb_industry": "Utilities",
       "best_status": "confirmed",
       "methods": "ch_parent_name",
-      "suppliers": "SSE Energy Supply Limited",
-      "awards": 2,
+      "suppliers": "NEOS NETWORKS LIMITED; SSE Energy Supply Limited",
+      "awards": 3,
       "framework_awards": 0,
       "non_framework_gbp": "726831.0",
-      "buyers": 1,
+      "buyers": 2,
       "latest_award": "2026-10-30"
     },
     {
@@ -940,6 +940,20 @@
       "latest_award": "2026-11-30"
     },
     {
+      "issuer": "POLLEN STREET GROUP LIMITED",
+      "ticker": "POLN",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Financials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "Bright Network (UK) LIMITED; PROACTIS LIMITED; User Vision Limited",
+      "awards": 3,
+      "framework_awards": 0,
+      "non_framework_gbp": "426688.04",
+      "buyers": 3,
+      "latest_award": "2026-11-27"
+    },
+    {
       "issuer": "RS GROUP PLC",
       "ticker": "RS1",
       "market_segment": "MAIN MARKET",
@@ -952,20 +966,6 @@
       "non_framework_gbp": "426000.0",
       "buyers": 4,
       "latest_award": "2026-11-24"
-    },
-    {
-      "issuer": "POLLEN STREET GROUP LIMITED",
-      "ticker": "POLN",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Financials",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name",
-      "suppliers": "PROACTIS LIMITED; User Vision Limited",
-      "awards": 2,
-      "framework_awards": 0,
-      "non_framework_gbp": "402688.04",
-      "buyers": 2,
-      "latest_award": "2026-11-27"
     },
     {
       "issuer": "YU GROUP PLC",
@@ -996,8 +996,8 @@
       "latest_award": "2026-12-14"
     },
     {
-      "issuer": "FORESIGHT ENTERPRISE VCT PLC",
-      "ticker": "FTF",
+      "issuer": "FORESIGHT VCT PLC",
+      "ticker": "FTV",
       "market_segment": "MAIN MARKET",
       "icb_industry": "Financials",
       "best_status": "confirmed",
@@ -1010,8 +1010,8 @@
       "latest_award": "2026-12-09"
     },
     {
-      "issuer": "FORESIGHT VCT PLC",
-      "ticker": "FTV",
+      "issuer": "FORESIGHT ENTERPRISE VCT PLC",
+      "ticker": "FTF",
       "market_segment": "MAIN MARKET",
       "icb_industry": "Financials",
       "best_status": "confirmed",
@@ -1086,11 +1086,11 @@
       "icb_industry": "Industrials",
       "best_status": "confirmed",
       "methods": "ch_parent_name",
-      "suppliers": "Matchtech Limited",
-      "awards": 1,
+      "suppliers": "Matchtech Group (UK) Limited; Matchtech Limited",
+      "awards": 2,
       "framework_awards": 0,
       "non_framework_gbp": "228000.0",
-      "buyers": 1,
+      "buyers": 2,
       "latest_award": "2026-08-23"
     },
     {
@@ -1100,11 +1100,11 @@
       "icb_industry": "Technology",
       "best_status": "confirmed",
       "methods": "ch_parent_name",
-      "suppliers": "LNRS; LNRS DATA SERVICES LIMITED",
-      "awards": 3,
+      "suppliers": "Lexis Nexis; LNRS; LNRS DATA SERVICES LIMITED",
+      "awards": 6,
       "framework_awards": 0,
-      "non_framework_gbp": "179776.05",
-      "buyers": 3,
+      "non_framework_gbp": "222168.78",
+      "buyers": 4,
       "latest_award": "2026-12-15"
     },
     {
@@ -1156,9 +1156,9 @@
       "icb_industry": "Industrials",
       "best_status": "confirmed",
       "methods": "ch_parent_name",
-      "suppliers": "AMALGAMATED CONSTRUCTION LTD; SEYMOUR (CIVIL ENGINEERING CONTRACTORS) LTD",
-      "awards": 5,
-      "framework_awards": 3,
+      "suppliers": "AMALGAMATED CONSTRUCTION LTD; CAPPAGH BROWNE UTILITIES LIMITED; CLARKE TELECOM LIMITED; EDWARDS DIVING SERVICES LIMITED; ENVOLVE INFRASTRUCTURE LIMITED; EXCALON LIMITED; J.BROWNE CONSTRUCTION COMPANY LIMITED; QTS Group Ltd; SEYMOUR (CIVIL ENGINEERING CONTRACTORS) LTD",
+      "awards": 10,
+      "framework_awards": 4,
       "non_framework_gbp": "137079.0",
       "buyers": 5,
       "latest_award": "2026-12-08"
@@ -1198,11 +1198,11 @@
       "icb_industry": "Utilities",
       "best_status": "confirmed",
       "methods": "ch_parent_name",
-      "suppliers": "NORTHERN POWERGRID (NORTHEAST) PLC",
-      "awards": 2,
+      "suppliers": "INTEGRATED UTILITY SERVICES LIMITED; NORTHERN POWERGRID (NORTHEAST) PLC",
+      "awards": 3,
       "framework_awards": 0,
       "non_framework_gbp": "95541.58",
-      "buyers": 1,
+      "buyers": 2,
       "latest_award": "2026-04-29"
     },
     {
@@ -1234,6 +1234,20 @@
       "latest_award": "2026-11-18"
     },
     {
+      "issuer": "ADVANCEDADVT LIMITED",
+      "ticker": "ADVT",
+      "market_segment": "AIM",
+      "icb_industry": "Technology",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "INTEGRATED BUSINESS SOFTWARE AND SOLUTIONS LIMITED; WORKFORCE MANAGEMENT SOFTWARE LIMITED",
+      "awards": 5,
+      "framework_awards": 3,
+      "non_framework_gbp": "88740.8",
+      "buyers": 3,
+      "latest_award": "2026-12-04"
+    },
+    {
       "issuer": "RIGHTMOVE PLC",
       "ticker": "RMV",
       "market_segment": "MAIN MARKET",
@@ -1246,6 +1260,20 @@
       "non_framework_gbp": "84469.66",
       "buyers": 1,
       "latest_award": "2026-11-04"
+    },
+    {
+      "issuer": "PENNON GROUP PLC",
+      "ticker": "PNN",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Utilities",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "SOUTH WEST WATER (CIS) DIVERT/CONNECT",
+      "awards": 1,
+      "framework_awards": 0,
+      "non_framework_gbp": "59842.76",
+      "buyers": 1,
+      "latest_award": "2026-11-10"
     },
     {
       "issuer": "TEAM PLC",
@@ -1276,18 +1304,32 @@
       "latest_award": "2026-10-22"
     },
     {
-      "issuer": "ADVANCEDADVT LIMITED",
-      "ticker": "ADVT",
-      "market_segment": "AIM",
-      "icb_industry": "Technology",
+      "issuer": "FORESIGHT GROUP HOLDINGS LIMITED",
+      "ticker": "FSG",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Financials",
       "best_status": "confirmed",
       "methods": "ch_parent_name",
-      "suppliers": "INTEGRATED BUSINESS SOFTWARE AND SOLUTIONS LIMITED",
-      "awards": 4,
-      "framework_awards": 3,
-      "non_framework_gbp": "41150.0",
-      "buyers": 2,
-      "latest_award": "2026-12-04"
+      "suppliers": "ALIMENTARY INNERVATIONS LIMITED",
+      "awards": 1,
+      "framework_awards": 0,
+      "non_framework_gbp": "52682.7",
+      "buyers": 1,
+      "latest_award": "2026-10-11"
+    },
+    {
+      "issuer": "PETARDS GROUP PLC",
+      "ticker": "PEG",
+      "market_segment": "AIM",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "QRO SOLUTIONS LIMITED",
+      "awards": 1,
+      "framework_awards": 0,
+      "non_framework_gbp": "45859.0",
+      "buyers": 1,
+      "latest_award": "2026-04-01"
     },
     {
       "issuer": "GOODWIN PLC",
@@ -1304,6 +1346,62 @@
       "latest_award": "2026-09-24"
     },
     {
+      "issuer": "FINTEL PLC",
+      "ticker": "FNTL",
+      "market_segment": "AIM",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "DEFAQTO LTD",
+      "awards": 1,
+      "framework_awards": 0,
+      "non_framework_gbp": "36244.19",
+      "buyers": 1,
+      "latest_award": "2026-12-04"
+    },
+    {
+      "issuer": "JUDGES SCIENTIFIC PLC",
+      "ticker": "JDG",
+      "market_segment": "AIM",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "Armfield",
+      "awards": 1,
+      "framework_awards": 0,
+      "non_framework_gbp": "33339.0",
+      "buyers": 1,
+      "latest_award": "2026-11-02"
+    },
+    {
+      "issuer": "CT PRIVATE EQUITY TRUST PLC",
+      "ticker": "CTPE",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Financials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "AMERCARE LIMITED",
+      "awards": 1,
+      "framework_awards": 0,
+      "non_framework_gbp": "19422.0",
+      "buyers": 1,
+      "latest_award": "2026-11-26"
+    },
+    {
+      "issuer": "GENUS PLC",
+      "ticker": "GNS",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Health Care",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "PROMAR INTERNATIONAL LTD",
+      "awards": 2,
+      "framework_awards": 0,
+      "non_framework_gbp": "12450.0",
+      "buyers": 1,
+      "latest_award": "2026-06-09"
+    },
+    {
       "issuer": "NIOX GROUP PLC",
       "ticker": "NIOX",
       "market_segment": "AIM",
@@ -1316,6 +1414,34 @@
       "non_framework_gbp": "12391.0",
       "buyers": 1,
       "latest_award": "2026-11-13"
+    },
+    {
+      "issuer": "SDI GROUP PLC",
+      "ticker": "SDI",
+      "market_segment": "AIM",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "MPB INDUSTRIES LIMITED",
+      "awards": 1,
+      "framework_awards": 0,
+      "non_framework_gbp": "12272.08",
+      "buyers": 1,
+      "latest_award": "2026-11-17"
+    },
+    {
+      "issuer": "FLOWTECH FLUIDPOWER PLC",
+      "ticker": "FLO",
+      "market_segment": "AIM",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "FLUIDPOWER GROUP UK LIMITED",
+      "awards": 1,
+      "framework_awards": 0,
+      "non_framework_gbp": "11997.15",
+      "buyers": 1,
+      "latest_award": "2026-11-30"
     },
     {
       "issuer": "ZIGUP PLC",
@@ -1332,48 +1458,6 @@
       "latest_award": "2026-11-30"
     },
     {
-      "issuer": "ADVANCED MEDICAL SOLUTIONS GROUP PLC",
-      "ticker": "AMS",
-      "market_segment": "AIM",
-      "icb_industry": "Health Care",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name",
-      "suppliers": "ADVANCED MEDICAL SOLUTIONS LIMITED",
-      "awards": 1,
-      "framework_awards": 1,
-      "non_framework_gbp": null,
-      "buyers": 1,
-      "latest_award": "2026-08-06"
-    },
-    {
-      "issuer": "DUKE CAPITAL LIMITED",
-      "ticker": "DUKE",
-      "market_segment": "AIM",
-      "icb_industry": "Financials",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name",
-      "suppliers": "SOUTH WEST INTERVENTION SERVICES LIMITED",
-      "awards": 2,
-      "framework_awards": 2,
-      "non_framework_gbp": null,
-      "buyers": 1,
-      "latest_award": "2026-11-03"
-    },
-    {
-      "issuer": "EENERGY GROUP PLC",
-      "ticker": "EAAS",
-      "market_segment": "AIM",
-      "icb_industry": "Industrials",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name",
-      "suppliers": "EENERGY SERVICES UK LIMITED",
-      "awards": 1,
-      "framework_awards": 1,
-      "non_framework_gbp": null,
-      "buyers": 1,
-      "latest_award": "2026-11-04"
-    },
-    {
       "issuer": "FRANCHISE BRANDS PLC",
       "ticker": "FRAN",
       "market_segment": "AIM",
@@ -1388,17 +1472,17 @@
       "latest_award": "2026-11-26"
     },
     {
-      "issuer": "GALLIFORD TRY HOLDINGS PLC",
-      "ticker": "GFRD",
-      "market_segment": "MAIN MARKET",
+      "issuer": "HERCULES PLC",
+      "ticker": "HERC",
+      "market_segment": "AIM",
       "icb_industry": "Industrials",
       "best_status": "confirmed",
-      "methods": "ch_parent_name",
-      "suppliers": "Galliford Try Construction Limited (1)",
-      "awards": 4,
-      "framework_awards": 3,
+      "methods": "ch_parent_name, name_exact",
+      "suppliers": "HERCULES PLC; LYONS POWER SERVICES LIMITED",
+      "awards": 2,
+      "framework_awards": 0,
       "non_framework_gbp": null,
-      "buyers": 2,
+      "buyers": 1,
       "latest_award": null
     },
     {
@@ -1436,12 +1520,68 @@
       "icb_industry": "Financials",
       "best_status": "confirmed",
       "methods": "ch_parent_name",
-      "suppliers": "MARCUS & MARCUS LIMITED; SKERN LODGE LIMITED; VENTURE-PEOPLE LIMITED",
-      "awards": 9,
+      "suppliers": "GRAYCE GROUP LIMITED; MARCUS & MARCUS LIMITED; SKERN LODGE LIMITED; VENTURE-PEOPLE LIMITED",
+      "awards": 10,
       "framework_awards": 9,
       "non_framework_gbp": null,
-      "buyers": 2,
+      "buyers": 3,
       "latest_award": "2026-11-19"
+    },
+    {
+      "issuer": "EENERGY GROUP PLC",
+      "ticker": "EAAS",
+      "market_segment": "AIM",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "EENERGY SERVICES UK LIMITED",
+      "awards": 1,
+      "framework_awards": 1,
+      "non_framework_gbp": null,
+      "buyers": 1,
+      "latest_award": "2026-11-04"
+    },
+    {
+      "issuer": "DUKE CAPITAL LIMITED",
+      "ticker": "DUKE",
+      "market_segment": "AIM",
+      "icb_industry": "Financials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "SOUTH WEST INTERVENTION SERVICES LIMITED",
+      "awards": 2,
+      "framework_awards": 2,
+      "non_framework_gbp": null,
+      "buyers": 1,
+      "latest_award": "2026-11-03"
+    },
+    {
+      "issuer": "CALEDONIA INVESTMENTS PLC",
+      "ticker": "CLDN",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Financials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "PRO MECH LIMITED",
+      "awards": 1,
+      "framework_awards": 0,
+      "non_framework_gbp": null,
+      "buyers": 1,
+      "latest_award": null
+    },
+    {
+      "issuer": "NEXUS INFRASTRUCTURE PLC",
+      "ticker": "NEXS",
+      "market_segment": "AIM",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "COLEMAN CONSTRUCTION & UTILITIES LIMITED",
+      "awards": 1,
+      "framework_awards": 0,
+      "non_framework_gbp": null,
+      "buyers": 1,
+      "latest_award": null
     },
     {
       "issuer": "ORIGIN ENTERPRISES PLC",
@@ -1450,12 +1590,40 @@
       "icb_industry": "Consumer Staples",
       "best_status": "confirmed",
       "methods": "ch_parent_name",
-      "suppliers": "Keystone Environmental Ltd",
-      "awards": 1,
+      "suppliers": "BOWLAND ECOLOGY LIMITED; Keystone Environmental Ltd; NEO ENVIRONMENTAL LTD",
+      "awards": 3,
       "framework_awards": 1,
       "non_framework_gbp": null,
-      "buyers": 1,
+      "buyers": 2,
       "latest_award": "2026-12-04"
+    },
+    {
+      "issuer": "BRCK GROUP PLC",
+      "ticker": "BRCK",
+      "market_segment": "AIM",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "H.S.JACKSON & SON(FENCING)LIMITED",
+      "awards": 1,
+      "framework_awards": 0,
+      "non_framework_gbp": null,
+      "buyers": 1,
+      "latest_award": null
+    },
+    {
+      "issuer": "PUBLIC POLICY HOLDING COMPANY, INC.",
+      "ticker": "PPHC",
+      "market_segment": "AIM",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "PAGEFIELD COMMUNICATIONS LIMITED",
+      "awards": 3,
+      "framework_awards": 3,
+      "non_framework_gbp": null,
+      "buyers": 1,
+      "latest_award": null
     },
     {
       "issuer": "RENTOKIL INITIAL PLC",
@@ -1464,12 +1632,26 @@
       "icb_industry": "Industrials",
       "best_status": "confirmed",
       "methods": "ch_parent_name",
-      "suppliers": "Rentokil Initial UK Ltd t/a Initial Washroom Hygiene",
-      "awards": 2,
+      "suppliers": "DUCTCLEAN (UK) LIMITED; Rentokil Initial UK Ltd t/a Initial Washroom Hygiene",
+      "awards": 3,
       "framework_awards": 1,
       "non_framework_gbp": null,
       "buyers": 2,
       "latest_award": "2026-11-10"
+    },
+    {
+      "issuer": "RTC GROUP PLC",
+      "ticker": "RTC",
+      "market_segment": "AIM",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "GANYMEDE SOLUTIONS LIMITED",
+      "awards": 1,
+      "framework_awards": 0,
+      "non_framework_gbp": null,
+      "buyers": 1,
+      "latest_award": null
     },
     {
       "issuer": "SANTANDER UK PLC",
@@ -1500,6 +1682,20 @@
       "latest_award": "2026-11-26"
     },
     {
+      "issuer": "SCIENCE GROUP PLC",
+      "ticker": "SAG",
+      "market_segment": "AIM",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "TPG Services Limited",
+      "awards": 1,
+      "framework_awards": 1,
+      "non_framework_gbp": null,
+      "buyers": 1,
+      "latest_award": null
+    },
+    {
       "issuer": "SEVERN TRENT PLC",
       "ticker": "SVT",
       "market_segment": "MAIN MARKET",
@@ -1514,270 +1710,102 @@
       "latest_award": null
     },
     {
+      "issuer": "AMCOMRI GROUP PLC",
+      "ticker": "AMCO",
+      "market_segment": "AIM",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "J.A. HARRISON & COMPANY (MANCHESTER) LIMITED",
+      "awards": 1,
+      "framework_awards": 0,
+      "non_framework_gbp": null,
+      "buyers": 1,
+      "latest_award": null
+    },
+    {
+      "issuer": "SIG PLC",
+      "ticker": "SHI",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "SIG TRADING LIMITED",
+      "awards": 1,
+      "framework_awards": 0,
+      "non_framework_gbp": null,
+      "buyers": 1,
+      "latest_award": null
+    },
+    {
+      "issuer": "SOLID STATE PLC",
+      "ticker": "SOLI",
+      "market_segment": "AIM",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "STEATITE LIMITED",
+      "awards": 1,
+      "framework_awards": 0,
+      "non_framework_gbp": null,
+      "buyers": 1,
+      "latest_award": null
+    },
+    {
+      "issuer": "SPEEDY HIRE PLC",
+      "ticker": "SDY",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "SPEEDY ASSET SERVICES LIMITED",
+      "awards": 1,
+      "framework_awards": 0,
+      "non_framework_gbp": null,
+      "buyers": 1,
+      "latest_award": null
+    },
+    {
       "issuer": "SYNECTICS PLC",
       "ticker": "SNX",
       "market_segment": "AIM",
       "icb_industry": "Industrials",
       "best_status": "confirmed",
       "methods": "ch_parent_name",
-      "suppliers": "OCULAR INTEGRATION LIMITED",
-      "awards": 1,
+      "suppliers": "OCULAR INTEGRATION LIMITED; SYNECTIC SYSTEMS GROUP LIMITED",
+      "awards": 2,
       "framework_awards": 1,
-      "non_framework_gbp": null,
-      "buyers": 1,
-      "latest_award": "2026-11-30"
-    },
-    {
-      "issuer": "WPP PLC",
-      "ticker": "WPP",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Consumer Discretionary",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name",
-      "suppliers": "WPP MEDIA UK LTD; WUNDERMAN THOMPSON COMMERCE UK LIMITED trading as VML",
-      "awards": 5,
-      "framework_awards": 5,
-      "non_framework_gbp": null,
-      "buyers": 4,
-      "latest_award": "2026-12-04"
-    },
-    {
-      "issuer": "ZIGUP PLC",
-      "ticker": "67GX",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Industrials",
-      "best_status": "confirmed",
-      "methods": "ch_parent_name",
-      "suppliers": "NORTHGATE VEHICLE HIRE LIMITED",
-      "awards": 3,
-      "framework_awards": 2,
       "non_framework_gbp": null,
       "buyers": 2,
       "latest_award": "2026-11-30"
     },
     {
-      "issuer": "SOFTCAT PLC",
-      "ticker": "SCT",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Technology",
-      "best_status": "probable",
-      "methods": "name_exact",
-      "suppliers": "Softcat plc; Softcat Plc; SOFTCAT PLC",
-      "awards": 109,
-      "framework_awards": 16,
-      "non_framework_gbp": "150764294.83",
-      "buyers": 71,
-      "latest_award": "2026-12-18"
-    },
-    {
-      "issuer": "TAYLOR WIMPEY PLC",
-      "ticker": "TW.",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Consumer Discretionary",
-      "best_status": "probable",
-      "methods": "name_exact",
-      "suppliers": "Taylor Wimpey",
-      "awards": 1,
-      "framework_awards": 0,
-      "non_framework_gbp": "13160000.0",
-      "buyers": 1,
-      "latest_award": null
-    },
-    {
-      "issuer": "SPRINGFIELD PROPERTIES PLC",
-      "ticker": "SPR",
+      "issuer": "ADVANCED MEDICAL SOLUTIONS GROUP PLC",
+      "ticker": "AMS",
       "market_segment": "AIM",
-      "icb_industry": "Consumer Discretionary",
-      "best_status": "probable",
-      "methods": "name_exact",
-      "suppliers": "Springfield Properties PLC",
-      "awards": 1,
-      "framework_awards": 0,
-      "non_framework_gbp": "3181650.0",
-      "buyers": 1,
-      "latest_award": "2026-11-18"
-    },
-    {
-      "issuer": "EXPERIAN PLC",
-      "ticker": "EXPN",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Industrials",
-      "best_status": "probable",
-      "methods": "name_exact",
-      "suppliers": "Experian Limited",
-      "awards": 3,
-      "framework_awards": 0,
-      "non_framework_gbp": "2307500.0",
-      "buyers": 1,
-      "latest_award": "2026-09-29"
-    },
-    {
-      "issuer": "TRIAD GROUP PLC",
-      "ticker": "TRD",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Technology",
-      "best_status": "probable",
-      "methods": "name_exact",
-      "suppliers": "Triad Group Plc",
-      "awards": 1,
-      "framework_awards": 0,
-      "non_framework_gbp": "814250.0",
-      "buyers": 1,
-      "latest_award": "2026-11-13"
-    },
-    {
-      "issuer": "OXFORD NANOPORE TECHNOLOGIES PLC",
-      "ticker": "ONT",
-      "market_segment": "MAIN MARKET",
       "icb_industry": "Health Care",
-      "best_status": "probable",
-      "methods": "name_exact",
-      "suppliers": "Oxford Nanopore Technologies Ltd",
-      "awards": 4,
-      "framework_awards": 2,
-      "non_framework_gbp": "734750.33",
-      "buyers": 3,
-      "latest_award": "2026-12-14"
-    },
-    {
-      "issuer": "ECCLESIASTICAL INSURANCE OFFICE PLC",
-      "ticker": "ELLA",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Financials",
-      "best_status": "probable",
-      "methods": "name_exact",
-      "suppliers": "ECCLESIASTICAL INSURANCE OFFICE PUBLIC LIMITED COMPANY",
-      "awards": 8,
-      "framework_awards": 0,
-      "non_framework_gbp": "238558.56",
-      "buyers": 7,
-      "latest_award": "2026-11-16"
-    },
-    {
-      "issuer": "PERSONAL GROUP HOLDINGS PLC",
-      "ticker": "PGH",
-      "market_segment": "AIM",
-      "icb_industry": "Financials",
-      "best_status": "probable",
-      "methods": "name_exact",
-      "suppliers": "Personal Group Holdings Plc",
-      "awards": 3,
-      "framework_awards": 2,
-      "non_framework_gbp": "161230.0",
-      "buyers": 2,
-      "latest_award": "2026-10-02"
-    },
-    {
-      "issuer": "GB GROUP PLC",
-      "ticker": "GBG",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Technology",
-      "best_status": "probable",
-      "methods": "name_exact",
-      "suppliers": "GB Group PLC",
-      "awards": 1,
-      "framework_awards": 0,
-      "non_framework_gbp": "144698.0",
-      "buyers": 1,
-      "latest_award": "2023-10-26"
-    },
-    {
-      "issuer": "SAVILLS PLC",
-      "ticker": "SVS",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Real Estate",
-      "best_status": "probable",
-      "methods": "name_exact",
-      "suppliers": "Savills",
-      "awards": 1,
-      "framework_awards": 0,
-      "non_framework_gbp": "27450.0",
-      "buyers": 1,
-      "latest_award": "2026-11-20"
-    },
-    {
-      "issuer": "WISE GROUP PLC",
-      "ticker": "WISE",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Industrials",
-      "best_status": "probable",
-      "methods": "name_exact",
-      "suppliers": "THE WISE GROUP",
+      "best_status": "confirmed",
+      "methods": "ch_parent_name",
+      "suppliers": "ADVANCED MEDICAL SOLUTIONS LIMITED",
       "awards": 1,
       "framework_awards": 1,
       "non_framework_gbp": null,
       "buyers": 1,
-      "latest_award": "2026-11-26"
-    },
-    {
-      "issuer": "DCC ENERGY PLC",
-      "ticker": "DCC",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Industrials",
-      "best_status": "probable",
-      "methods": "name_exact",
-      "suppliers": "DCC Energy Ltd",
-      "awards": 1,
-      "framework_awards": 1,
-      "non_framework_gbp": null,
-      "buyers": 1,
-      "latest_award": "2026-12-17"
+      "latest_award": "2026-08-06"
     },
     {
       "issuer": "VP PLC",
       "ticker": "VP.",
       "market_segment": "MAIN MARKET",
       "icb_industry": "Industrials",
-      "best_status": "probable",
-      "methods": "name_exact",
-      "suppliers": "VP PLC",
-      "awards": 2,
+      "best_status": "confirmed",
+      "methods": "ch_parent_name, name_exact",
+      "suppliers": "Hire Station Limited t/a Brandon Hire Station; VP PLC",
+      "awards": 3,
       "framework_awards": 2,
-      "non_framework_gbp": null,
-      "buyers": 1,
-      "latest_award": "2026-12-01"
-    },
-    {
-      "issuer": "HERCULES PLC",
-      "ticker": "HERC",
-      "market_segment": "AIM",
-      "icb_industry": "Industrials",
-      "best_status": "probable",
-      "methods": "name_exact",
-      "suppliers": "HERCULES PLC",
-      "awards": 1,
-      "framework_awards": 0,
-      "non_framework_gbp": null,
-      "buyers": 1,
-      "latest_award": null
-    },
-    {
-      "issuer": "RC FORNAX PLC",
-      "ticker": "RCFX",
-      "market_segment": "AIM",
-      "icb_industry": "Industrials",
-      "best_status": "probable",
-      "methods": "name_exact",
-      "suppliers": "RC FORNAX PLC",
-      "awards": 47,
-      "framework_awards": 1,
       "non_framework_gbp": null,
       "buyers": 2,
-      "latest_award": null
-    },
-    {
-      "issuer": "HOWDEN JOINERY GROUP PLC",
-      "ticker": "HWDN",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Consumer Discretionary",
-      "best_status": "probable",
-      "methods": "name_exact",
-      "suppliers": "HOWDEN JOINERY GROUP PLC",
-      "awards": 2,
-      "framework_awards": 2,
-      "non_framework_gbp": null,
-      "buyers": 1,
-      "latest_award": "2026-12-14"
+      "latest_award": "2026-12-01"
     }
   ],
   "candidate_leads": [
@@ -2326,14 +2354,69 @@
   ],
   "rejected_examples": [
     {
-      "supplier": "SUPREME EXECUTIVE CARS LIMITED",
-      "issuer": "SUPREME PLC",
-      "explanation": "'SUPREME EXECUTIVE CARS LIMITED' starts with the name 'supreme' of SUPREME PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'supreme' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03211164 leads to Knowsley Development Trust Limited, not SUPREME PLC."
+      "supplier": "Michael Page International Recruitment Ltd",
+      "issuer": "MICHAEL PAGE PLC",
+      "explanation": "'Michael Page International Recruitment Ltd' starts with the name 'michael page' of MICHAEL PAGE PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 04130921 leads to Pagegroup Plc, not MICHAEL PAGE PLC."
+    },
+    {
+      "supplier": "KNIGHTS BROWN CONSTRUCTION LTD",
+      "issuer": "KNIGHTS GROUP HOLDINGS PLC",
+      "explanation": "'KNIGHTS BROWN CONSTRUCTION LTD' starts with the name 'knights' of KNIGHTS GROUP HOLDINGS PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'knights' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02081940 leads to Knights Brown Group Holdings Limited, not KNIGHTS GROUP HOLDINGS PLC."
+    },
+    {
+      "supplier": "RIVER TELECOMMUNICATIONS LIMITED",
+      "issuer": "RIVER GLOBAL PLC",
+      "explanation": "'RIVER TELECOMMUNICATIONS LIMITED' starts with the name 'river' of RIVER GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'river' is a common word or name. REJECTED by registry: the Companies House ownership chain of 08668484 leads to Best 4 Business Group Limited, not RIVER GLOBAL PLC."
+    },
+    {
+      "supplier": "RIVER TELECOMMUNICATIONS LIMITED",
+      "issuer": "RIVER GLOBAL PLC",
+      "explanation": "'RIVER TELECOMMUNICATIONS LIMITED' starts with the name 'river' of RIVER GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'river' is a common word or name. REJECTED by registry: the Companies House ownership chain of 08668484 leads to Best 4 Business Group Limited, not RIVER GLOBAL PLC."
+    },
+    {
+      "supplier": "COMPASS MINERALS UK LIMITED",
+      "issuer": "COMPASS GROUP PLC",
+      "explanation": "'COMPASS MINERALS UK LIMITED' starts with the name 'compass' of COMPASS GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'compass' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02654529 leads to Compass Minerals International Inc, not COMPASS GROUP PLC."
+    },
+    {
+      "supplier": "SAGA Truck and Van Ltd",
+      "issuer": "SAGA PLC",
+      "explanation": "'SAGA Truck and Van Ltd' starts with the name 'saga' of SAGA PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'saga' is a common word or name. REJECTED by registry: the Companies House ownership chain of 01196089 leads to Rcm Gb Ltd, not SAGA PLC."
+    },
+    {
+      "supplier": "RICOH UK LIMITED",
+      "issuer": "RICOH CO LTD",
+      "explanation": "'RICOH UK LIMITED' starts with the name 'ricoh' of RICOH CO LTD. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 01933173 leads to United Parcel Service, Inc., not RICOH CO LTD."
+    },
+    {
+      "supplier": "SAGE CARE LIMITED",
+      "issuer": "THE SAGE GROUP PLC",
+      "explanation": "'SAGE CARE LIMITED' starts with the name 'sage' of THE SAGE GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'sage' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03288501 leads to Cch Sp Jco Limited, not THE SAGE GROUP PLC."
+    },
+    {
+      "supplier": "TEAM Safety Services Ltd",
+      "issuer": "TEAM PLC",
+      "explanation": "'TEAM Safety Services Ltd' starts with the name 'team' of TEAM PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'team' is a common word or name. REJECTED by registry: the Companies House ownership chain of 07069072 leads to Vadella Topco Limited, not TEAM PLC."
     },
     {
       "supplier": "Boston Scientific Limited",
       "issuer": "BOSTON INTERNATIONAL HOLDINGS PLC",
       "explanation": "'Boston Scientific Limited' starts with the name 'boston' of BOSTON INTERNATIONAL HOLDINGS PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'boston' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02729626 leads to Boston Scientific Corporation, not BOSTON INTERNATIONAL HOLDINGS PLC."
+    },
+    {
+      "supplier": "MALVERN PANALYTICAL LIMITED",
+      "issuer": "MALVERN INTERNATIONAL PLC",
+      "explanation": "'MALVERN PANALYTICAL LIMITED' starts with the name 'malvern' of MALVERN INTERNATIONAL PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 01020602 leads to Project Aurora Midco 2 Limited, not MALVERN INTERNATIONAL PLC."
+    },
+    {
+      "supplier": "OPTIMA HEALTH UK LIMITED",
+      "issuer": "OPTIMA HEALTH PLC",
+      "explanation": "'OPTIMA HEALTH UK LIMITED' starts with the name 'optima health' of OPTIMA HEALTH PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 08544676 leads to Oh Assist Limited, not OPTIMA HEALTH PLC."
+    },
+    {
+      "supplier": "SUPREME EXECUTIVE CARS LIMITED",
+      "issuer": "SUPREME PLC",
+      "explanation": "'SUPREME EXECUTIVE CARS LIMITED' starts with the name 'supreme' of SUPREME PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'supreme' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03211164 leads to Knowsley Development Trust Limited, not SUPREME PLC."
     },
     {
       "supplier": "TEAM PROJECTS LTD",
@@ -2344,61 +2427,6 @@
       "supplier": "KINGFISHER UPVC WINDOWS & DOORS LIMITED",
       "issuer": "KINGFISHER PLC",
       "explanation": "'KINGFISHER UPVC WINDOWS & DOORS LIMITED' starts with the name 'kingfisher' of KINGFISHER PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 02538690 leads to Kfw Enterprises Ltd, not KINGFISHER PLC."
-    },
-    {
-      "supplier": "COHORT SOFTWARE LTD",
-      "issuer": "COHORT PLC",
-      "explanation": "'COHORT SOFTWARE LTD' starts with the name 'cohort' of COHORT PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'cohort' is a common word or name. REJECTED by registry: the Companies House ownership chain of 07946943 leads to Cority Software Inc., not COHORT PLC."
-    },
-    {
-      "supplier": "DIALES CONSULT LIMITED",
-      "issuer": "DIALES GROUP PLC",
-      "explanation": "'DIALES CONSULT LIMITED' starts with the name 'diales' of DIALES GROUP PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 03881875 leads to Ab Traction, not DIALES GROUP PLC."
-    },
-    {
-      "supplier": "SAGE CARE LIMITED",
-      "issuer": "THE SAGE GROUP PLC",
-      "explanation": "'SAGE CARE LIMITED' starts with the name 'sage' of THE SAGE GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'sage' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03288501 leads to Cch Sp Jco Limited, not THE SAGE GROUP PLC."
-    },
-    {
-      "supplier": "GOODWIN TANKS LIMITED",
-      "issuer": "GOODWIN PLC",
-      "explanation": "'GOODWIN TANKS LIMITED' starts with the name 'goodwin' of GOODWIN PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'goodwin' is a common word or name. REJECTED by registry: the Companies House ownership chain of 01745462 leads to Goodwin Tanks Holdings Limited, not GOODWIN PLC."
-    },
-    {
-      "supplier": "Mission Decisions Ltd",
-      "issuer": "THE MISSION GROUP PLC",
-      "explanation": "'Mission Decisions Ltd' starts with the name 'mission' of THE MISSION GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'mission' is a common word or name. REJECTED by registry: the Companies House ownership chain of 14805595 leads to Cambridge Future Tech Ltd., not THE MISSION GROUP PLC."
-    },
-    {
-      "supplier": "CHARIOT TRANSPORT SOLUTIONS LIMITED",
-      "issuer": "CHARIOT LIMITED",
-      "explanation": "'CHARIOT TRANSPORT SOLUTIONS LIMITED' starts with the name 'chariot' of CHARIOT LIMITED. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 14165063 leads to Conveya Group Limited, not CHARIOT LIMITED."
-    },
-    {
-      "supplier": "Boston Limited",
-      "issuer": "BOSTON INTERNATIONAL HOLDINGS PLC",
-      "explanation": "'Boston Limited' starts with the name 'boston' of BOSTON INTERNATIONAL HOLDINGS PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'boston' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02771869 leads to Berry Bidco Limited, not BOSTON INTERNATIONAL HOLDINGS PLC."
-    },
-    {
-      "supplier": "TEAM TEACH LTD.",
-      "issuer": "TEAM PLC",
-      "explanation": "'TEAM TEACH LTD.' starts with the name 'team' of TEAM PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'team' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03770582 leads to Duster Tt Bidco Limited, not TEAM PLC."
-    },
-    {
-      "supplier": "COMPASS COMMUNITY SCHOOLS LIMITED",
-      "issuer": "COMPASS GROUP PLC",
-      "explanation": "'COMPASS COMMUNITY SCHOOLS LIMITED' starts with the name 'compass' of COMPASS GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'compass' is a common word or name. REJECTED by registry: the Companies House ownership chain of 15250171 leads to Liberi Topco Limited, not COMPASS GROUP PLC."
-    },
-    {
-      "supplier": "TEAM Safety Services Ltd",
-      "issuer": "TEAM PLC",
-      "explanation": "'TEAM Safety Services Ltd' starts with the name 'team' of TEAM PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'team' is a common word or name. REJECTED by registry: the Companies House ownership chain of 07069072 leads to Vadella Topco Limited, not TEAM PLC."
-    },
-    {
-      "supplier": "SAGA Truck and Van Ltd",
-      "issuer": "SAGA PLC",
-      "explanation": "'SAGA Truck and Van Ltd' starts with the name 'saga' of SAGA PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'saga' is a common word or name. REJECTED by registry: the Companies House ownership chain of 01196089 leads to Rcm Gb Ltd, not SAGA PLC."
     }
   ],
   "framework_share": {
