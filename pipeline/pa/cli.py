@@ -68,7 +68,6 @@ def main(argv=None):
         out = load_issuers(conn, a.path, a.exchange, "lse_instrument_list", a.source_url,
                            sheets=LSE_EQUITY_SHEETS if a.exchange == "LSE" else None)
     elif a.cmd == "refresh-issuers":
-        from pathlib import Path
         from .issuers import LSE_EQUITY_SHEETS, fetch_lse_instrument_list, load_issuers
         path, url = fetch_lse_instrument_list(Path(__file__).resolve().parents[2] / "data" / "reference")
         out = load_issuers(conn, path, "LSE", "lse_instrument_list", url, sheets=LSE_EQUITY_SHEETS)
@@ -108,7 +107,6 @@ def main(argv=None):
         from .report import build
         out = build(conn)
         if a.out:
-            from pathlib import Path
             Path(a.out).write_text(json.dumps(out, indent=2, default=str))
             out = {"written": a.out}
     print(json.dumps(out, indent=2, default=str))
