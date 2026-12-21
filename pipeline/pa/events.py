@@ -52,6 +52,10 @@ from awards a join notices n on n.id = a.notice_id
 where coalesce(n.notice_type, '') <> 'UK12'
   and coalesce(a.status, '') not in ('cancelled', 'unsuccessful');
 
+create index on _base (source, ocid, award_id, published_at);
+
+analyze _base;
+
 insert into award_events (event_key, source, ocid, award_id, buyer_id, title, procurement_kind, event_kind,
        stage_reached, status, supplier_org_ids, supplier_count, value_amount, value_currency, value_includes_vat,
        award_date, date_signed, contract_start, contract_end, max_extent_date, has_renewal, has_options,
