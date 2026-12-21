@@ -191,3 +191,16 @@ def test_award_metrics_view(conn):
     # 3.2m over 2099-04-01..2101-03-31 (2 years) -> 1.6m a year; award dated the day before publication
     assert m["initial_term_years"] == 2 and 1_590_000 < m["annual_value_over_max_term"] < 1_610_000
     assert m["flag_future_award_date"] is False and m["procurement_kind"] == "contract"
+
+
+def test_fund_vehicle_in_chain_is_fund_managed(conn):
+    from pa.companies_house import resolve_ownership
+    ingest_release(conn, fr(award_release()), None)
+    pid = _issuer(conn, "Holdco Plc", "holdco", "09999999", "X9")
+    conn.commit()
+    ch = FakeCH({"01234567": [("05555555", "Example Infrastructure Fund LP", "75-100")],
+                 "05555555": [("09999999", "Holdco Plc", "75-100")]})
+    resolve_ownership(conn, ch)
+    run_matching(conn)
+    r = conn.execute("select * from entity_matches where issuer_id=%s", (pid,)).fetchone()
+    assert r["relationship"] == "fund_managed"

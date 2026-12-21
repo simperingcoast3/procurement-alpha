@@ -42,5 +42,5 @@ alter table corporate_links add column if not exists natures_of_control text[];
 alter table corporate_links add column if not exists max_share_band text;   -- '75-100' | '50-75' | '25-50' | 'control_other' | null (not fetched)
 alter table entity_matches drop constraint if exists entity_matches_relationship_check;
 alter table entity_matches add constraint entity_matches_relationship_check
-    check (relationship in ('same_entity', 'subsidiary', 'majority_owned', 'minority_stake', 'parent_share_unknown'));
+    check (relationship in ('same_entity', 'subsidiary', 'majority_owned', 'minority_stake', 'parent_share_unknown', 'fund_managed'));
 alter table entity_matches add column if not exists ownership_band text;

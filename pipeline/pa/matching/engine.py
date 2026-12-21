@@ -52,6 +52,10 @@ class Match:
 
 FUZZY_THRESHOLD = 93
 
+import re
+_FUND_WORDS = re.compile(r"\b(l\.?p\.?|llp|g\.?p\.?|general partner|fund|funds|nominees?|partnership|scsp|sicav|"
+                         r"investors?|infrastructure partners|capital partners)\b", re.I)
+
 
 class Matcher:
     def __init__(self, issuers: list[Issuer], parent_links: dict[str, list[dict]] | None = None,
@@ -120,7 +124,14 @@ class Matcher:
 
     @staticmethod
     def _ownership(path: list[dict]) -> tuple[str, str]:
-        """(relationship, weakest band) along an ownership path."""
+        """(relationship, weakest band) along an ownership path.
+
+        A path through a fund vehicle (limited partnership, general partner, fund, nominee) means the listed
+        company manages the investment for clients: control is recorded, but the economics belong to the fund's
+        investors. Those links are 'fund_managed', never counted as the listed company's own revenue."""
+        if any(_FUND_WORDS.search(l.get("parent_name") or "") for l in path[:-1]):
+            bands = [l.get("max_share_band") for l in path]
+            return "fund_managed", next((b for b in bands if b), "unknown")
         rank = {"75-100": 3, "50-75": 2, "25-50": 1, "control_other": 0}
         bands = [l.get("max_share_band") for l in path]
         if any(b is None for b in bands):
@@ -138,7 +149,8 @@ class Matcher:
                 seen.add(i.id)
                 rel, band = self._ownership(path)
                 share = {"majority_owned": "a majority-owned subsidiary", "minority_stake": "partly owned (stake below 50%)",
-                         "parent_share_unknown": "controlled (share not yet recorded)"}[rel]
+                         "parent_share_unknown": "controlled (share not yet recorded)",
+                         "fund_managed": "held through a fund vehicle, so likely managed for investors rather than owned"}[rel]
                 m = Match(i.id, "ch_parent_name", rel, 0.9, "confirmed", "fact",
                           f"Companies House PSC register names {l['parent_name']} "
                           f"({l.get('parent_country') or 'country not stated'}) in the ownership chain of {name}: "
@@ -217,7 +229,9 @@ class Matcher:
                 share = {"majority_owned": f"{name} is majority-owned by {i.name} (weakest link {band}%).",
                          "minority_stake": f"{i.name} holds only a minority stake (weakest link {band}) - "
                                            f"do not count all of this supplier's work as {i.name}'s revenue.",
-                         "parent_share_unknown": f"{name} is controlled by {i.name}; share size not yet recorded."}[rel]
+                         "parent_share_unknown": f"{name} is controlled by {i.name}; share size not yet recorded.",
+                         "fund_managed": f"{name} is held through a fund vehicle in {i.name}'s chain: {i.name} likely "
+                                         f"manages it for investors, so its revenue is not {i.name}'s own."}[rel]
                 out.append(Match(i.id, "ch_parent_chain", rel, 0.95, "confirmed", "fact",
                                  f"Companies House PSC register: {chain}. {share}", path, band))
                 return out

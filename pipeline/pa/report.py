@@ -53,9 +53,10 @@ def build(conn, top_n: int = 120) -> dict:
                string_agg(distinct supplier, '; ') suppliers,
                count(distinct ocid) procurements,
                count(distinct ocid) filter (where procurement_kind = 'framework') framework_places,
-               sum(value_amount) filter (where procurement_kind = 'contract' and value_currency = 'GBP') contract_gbp,
-               sum(value_amount) filter (where procurement_kind = 'call_off' and value_currency = 'GBP') call_off_gbp,
-               sum(annual_value_over_max_term) filter (where procurement_kind <> 'framework' and value_currency = 'GBP')
+               sum(value_amount) filter (where procurement_kind = 'contract' and value_currency = 'GBP' and relationship not in ('minority_stake', 'fund_managed')) contract_gbp,
+               sum(value_amount) filter (where procurement_kind = 'call_off' and value_currency = 'GBP' and relationship not in ('minority_stake', 'fund_managed')) call_off_gbp,
+               sum(value_amount) filter (where procurement_kind <> 'framework' and value_currency = 'GBP' and not (relationship not in ('minority_stake', 'fund_managed'))) partly_owned_gbp,
+               sum(annual_value_over_max_term) filter (where procurement_kind <> 'framework' and value_currency = 'GBP' and relationship not in ('minority_stake', 'fund_managed'))
                    annual_gbp_max_term,
                count(*) filter (where procurement_kind <> 'framework' and value_amount is not null
                                 and annual_value_over_max_term is null) awards_without_dates,
@@ -67,7 +68,7 @@ def build(conn, top_n: int = 120) -> dict:
         from d
         group by issuer
         order by best_status desc, coalesce(sum(value_amount) filter (where procurement_kind <> 'framework'
-                 and value_currency = 'GBP'), 0) desc
+                 and value_currency = 'GBP' and relationship not in ('minority_stake', 'fund_managed')), 0) desc
         limit {int(top_n)}""")
     for r in out["top_issuers"]:
         r["best_status"] = {3: "confirmed", 2: "probable", 1: "candidate"}[r["best_status"]]

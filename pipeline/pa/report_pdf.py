@@ -130,9 +130,9 @@ def build_pdf(d: dict, path: str):
         "Ownership share comes from the Companies House register bands: <b>majority</b> (over 50% at every step of the "
         "chain), <b>minority</b> (25-50% at some step, so only part of the contract belongs to the listed company) or "
         "<b>share unknown</b> (control recorded but band not yet fetched).",
-        "<b>Asset managers:</b> where the listed parent is a fund manager (for example Aberdeen and Rock Rail), the "
-        "register shows the manager's fund vehicle in control, but the profits belong mostly to the fund's investors. "
-        "These links are not yet separated out and should not be read as the listed company's own revenue.",
+        "<b>Fund managed:</b> where the ownership chain runs through a fund vehicle (a limited partnership, general "
+        "partner, fund or nominee), the listed company most likely manages the business for investors (for example "
+        "Aberdeen and Rock Rail). These are labelled <b>fund managed</b> and left out of the value totals.",
         "Companies with several listed securities (for example ordinary and preference shares) appear once, with all tickers.",
         "<b>Annual value</b> spreads the published value over the longest possible term including extensions. Buyers usually "
         "publish the value for that whole term, so this is the cautious figure; the first term alone may be smaller.",
@@ -150,7 +150,8 @@ def build_pdf(d: dict, path: str):
     el.append(Paragraph("Listed companies linked to UK contract awards", H2))
     el.append(Paragraph("Confirmed and probable links only. Sorted by link strength, then contract plus call-off value. "
                         "Values are totals over the whole term as published by the buyer; annual value is the cautious "
-                        "spread over the longest term. Repeated notices for the same award are counted once.", NOTE))
+                        "spread over the longest term. Repeated notices for the same award are counted once. Contract and "
+                        "call-off values exclude minority stakes and fund-managed holdings.", NOTE))
     rows = [["Listed company", "Tickers", "Link", "Ownership", "Supplier entities seen on notices", "Procure-ments",
              "Framework places", "Contracts", "Call-offs", "Annual value", "Checks", "Latest award"]]
     for r in d.get("top_issuers", []):
