@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-23T05:59:17.431182+00:00",
+  "generated_at": "2026-12-23T13:46:13.972865+00:00",
   "counts": {
-    "source_documents": 22877,
-    "notices": 22873,
-    "awards": 21126,
-    "organisations": 20051,
+    "source_documents": 23173,
+    "notices": 23169,
+    "awards": 21394,
+    "organisations": 20189,
     "listed_issuers": 1601,
-    "corporate_links": 17828,
-    "entity_matches": 578
+    "corporate_links": 17971,
+    "entity_matches": 581
   },
   "coverage": [
     {
       "source": "cf",
       "stage": "award",
-      "n": 4417,
+      "n": 4438,
       "first": "2026-11-02",
-      "last": "2026-12-22"
+      "last": "2026-12-23"
     },
     {
       "source": "cf",
@@ -27,16 +27,16 @@
     {
       "source": "cf",
       "stage": "tender",
-      "n": 349,
+      "n": 351,
       "first": "2026-11-02",
-      "last": "2026-12-22"
+      "last": "2026-12-23"
     },
     {
       "source": "fts",
       "stage": "contract",
-      "n": 11872,
+      "n": 12080,
       "first": "2026-11-01",
-      "last": "2026-12-22"
+      "last": "2026-12-23"
     },
     {
       "source": "fts",
@@ -48,25 +48,25 @@
     {
       "source": "fts",
       "stage": "planning",
-      "n": 2049,
+      "n": 2071,
       "first": "2026-11-02",
-      "last": "2026-12-22"
+      "last": "2026-12-23"
     },
     {
       "source": "fts",
       "stage": "tender",
-      "n": 4086,
+      "n": 4129,
       "first": "2026-11-01",
-      "last": "2026-12-22"
+      "last": "2026-12-23"
     }
   ],
   "ingestion_runs": [
     {
       "source": "cf",
       "status": "succeeded",
-      "n": 67,
-      "new_docs": 4825,
-      "last": "2026-12-23 05:57:19.483003+00:00"
+      "n": 68,
+      "new_docs": 4848,
+      "last": "2026-12-23 13:42:44.001304+00:00"
     },
     {
       "source": "fts",
@@ -78,28 +78,28 @@
     {
       "source": "fts",
       "status": "succeeded",
-      "n": 67,
-      "new_docs": 17752,
-      "last": "2026-12-23 05:57:17.358607+00:00"
+      "n": 68,
+      "new_docs": 18025,
+      "last": "2026-12-23 13:42:41.719665+00:00"
     }
   ],
   "ingestion_failures": [],
   "ownership": {
-    "suppliers_with_ch_number": 9060,
-    "suppliers_resolved": 9060
+    "suppliers_with_ch_number": 9143,
+    "suppliers_resolved": 9143
   },
   "matches": [
     {
       "method": "ch_parent_name",
       "status": "confirmed",
       "evidence_kind": "fact",
-      "n": 277
+      "n": 278
     },
     {
       "method": "name_prefix_family",
       "status": "candidate",
       "evidence_kind": "inference",
-      "n": 227
+      "n": 229
     },
     {
       "method": "name_exact",
@@ -224,12 +224,12 @@
       "relationships": "majority_owned, same_entity",
       "ownership_bands": "75-100",
       "suppliers": "OAKLAND GROUP SERVICES LIMITED; Softcat plc; Softcat Plc; SOFTCAT PLC",
-      "procurements": 108,
+      "procurements": 109,
       "framework_places": 12,
-      "contract_gbp": "150367137.38",
+      "contract_gbp": "150420366.58",
       "call_off_gbp": "2942617.13",
       "partly_owned_gbp": null,
-      "annual_gbp_max_term": "26195821",
+      "annual_gbp_max_term": "26249233",
       "awards_without_dates": 12,
       "old_awards_republished": 16,
       "future_dated": 0,
@@ -356,18 +356,18 @@
       "relationships": "majority_owned",
       "ownership_bands": "75-100",
       "suppliers": "BYTES SOFTWARE SERVICES LIMITED; PHOENIX SOFTWARE LIMITED",
-      "procurements": 54,
+      "procurements": 55,
       "framework_places": 4,
-      "contract_gbp": "75849853.95",
+      "contract_gbp": "76010257.81",
       "call_off_gbp": "431078.68",
       "partly_owned_gbp": null,
-      "annual_gbp_max_term": "19165111",
+      "annual_gbp_max_term": "19326066",
       "awards_without_dates": 12,
       "old_awards_republished": 5,
       "future_dated": 0,
       "vat_inclusive": 3,
       "buyers": 47,
-      "latest_award": "2026-12-18"
+      "latest_award": "2026-12-23"
     },
     {
       "issuer": "BALFOUR BEATTY PLC",
@@ -686,12 +686,12 @@
       "relationships": "majority_owned",
       "ownership_bands": "75-100",
       "suppliers": "HAYS SPECIALIST RECRUITMENT LIMITED",
-      "procurements": 22,
+      "procurements": 23,
       "framework_places": 1,
-      "contract_gbp": "4906280.29",
+      "contract_gbp": "4931595.17",
       "call_off_gbp": "260200.0",
       "partly_owned_gbp": null,
-      "annual_gbp_max_term": "2755929",
+      "annual_gbp_max_term": "2808168",
       "awards_without_dates": 0,
       "old_awards_republished": 6,
       "future_dated": 0,
@@ -774,7 +774,7 @@
       "relationships": "majority_owned",
       "ownership_bands": "75-100",
       "suppliers": "MTI Technology Ltd; Ricoh UK Ltd",
-      "procurements": 13,
+      "procurements": 14,
       "framework_places": 4,
       "contract_gbp": "3815120.97",
       "call_off_gbp": null,
@@ -784,7 +784,7 @@
       "old_awards_republished": 2,
       "future_dated": 0,
       "vat_inclusive": 1,
-      "buyers": 12,
+      "buyers": 13,
       "latest_award": "2026-12-10"
     },
     {
@@ -986,6 +986,28 @@
       "latest_award": "2026-11-25"
     },
     {
+      "issuer": "TOYOTA MOTOR CORPORATION",
+      "tickers": "TYT",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Consumer Discretionary",
+      "best_status": "confirmed",
+      "relationships": "majority_owned",
+      "ownership_bands": "75-100",
+      "suppliers": "KINTO UK LIMITED; TOYOTA(G.B.) PLC",
+      "procurements": 12,
+      "framework_places": 3,
+      "contract_gbp": "1017854.90",
+      "call_off_gbp": "661221.0",
+      "partly_owned_gbp": null,
+      "annual_gbp_max_term": "737110",
+      "awards_without_dates": 5,
+      "old_awards_republished": 1,
+      "future_dated": 0,
+      "vat_inclusive": 1,
+      "buyers": 8,
+      "latest_award": "2026-12-23"
+    },
+    {
       "issuer": "QINETIQ GROUP PLC",
       "tickers": "QQ.",
       "market_segment": "MAIN MARKET",
@@ -1006,28 +1028,6 @@
       "vat_inclusive": 0,
       "buyers": 2,
       "latest_award": null
-    },
-    {
-      "issuer": "TOYOTA MOTOR CORPORATION",
-      "tickers": "TYT",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Consumer Discretionary",
-      "best_status": "confirmed",
-      "relationships": "majority_owned",
-      "ownership_bands": "75-100",
-      "suppliers": "KINTO UK LIMITED; TOYOTA(G.B.) PLC",
-      "procurements": 11,
-      "framework_places": 3,
-      "contract_gbp": "801156.98",
-      "call_off_gbp": "661221.0",
-      "partly_owned_gbp": null,
-      "annual_gbp_max_term": "737110",
-      "awards_without_dates": 4,
-      "old_awards_republished": 1,
-      "future_dated": 0,
-      "vat_inclusive": 1,
-      "buyers": 8,
-      "latest_award": "2026-12-10"
     },
     {
       "issuer": "NETCALL PLC",
@@ -1109,7 +1109,7 @@
       "contract_gbp": "46812.0",
       "call_off_gbp": "920680.56",
       "partly_owned_gbp": null,
-      "annual_gbp_max_term": "338427",
+      "annual_gbp_max_term": "336505",
       "awards_without_dates": 0,
       "old_awards_republished": 0,
       "future_dated": 0,
@@ -1910,6 +1910,28 @@
       "latest_award": "2026-11-02"
     },
     {
+      "issuer": "SPIRAX GROUP PLC",
+      "tickers": "SPX",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "relationships": "majority_owned",
+      "ownership_bands": "75-100",
+      "suppliers": "Spirax-Sarco Limited",
+      "procurements": 1,
+      "framework_places": 0,
+      "contract_gbp": "27584.0",
+      "call_off_gbp": null,
+      "partly_owned_gbp": null,
+      "annual_gbp_max_term": "5551",
+      "awards_without_dates": 0,
+      "old_awards_republished": 0,
+      "future_dated": 0,
+      "vat_inclusive": 0,
+      "buyers": 1,
+      "latest_award": "2026-10-31"
+    },
+    {
       "issuer": "GENUS PLC",
       "tickers": "GNS",
       "market_segment": "MAIN MARKET",
@@ -2040,160 +2062,6 @@
       "vat_inclusive": 0,
       "buyers": 1,
       "latest_award": "2026-04-01"
-    },
-    {
-      "issuer": "ZINC MEDIA GROUP PLC",
-      "tickers": "ZIN",
-      "market_segment": "AIM",
-      "icb_industry": "Consumer Discretionary",
-      "best_status": "confirmed",
-      "relationships": "majority_owned",
-      "ownership_bands": "75-100",
-      "suppliers": "THE EDGE PICTURE CO LIMITED",
-      "procurements": 1,
-      "framework_places": 1,
-      "contract_gbp": null,
-      "call_off_gbp": null,
-      "partly_owned_gbp": null,
-      "annual_gbp_max_term": null,
-      "awards_without_dates": 0,
-      "old_awards_republished": 0,
-      "future_dated": 0,
-      "vat_inclusive": 0,
-      "buyers": 1,
-      "latest_award": null
-    },
-    {
-      "issuer": "CT PRIVATE EQUITY TRUST PLC",
-      "tickers": "CTPE",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Financials",
-      "best_status": "confirmed",
-      "relationships": "fund_managed",
-      "ownership_bands": "75-100",
-      "suppliers": "AMERCARE LIMITED",
-      "procurements": 1,
-      "framework_places": 0,
-      "contract_gbp": null,
-      "call_off_gbp": null,
-      "partly_owned_gbp": "19422.0",
-      "annual_gbp_max_term": null,
-      "awards_without_dates": 0,
-      "old_awards_republished": 0,
-      "future_dated": 0,
-      "vat_inclusive": 0,
-      "buyers": 1,
-      "latest_award": "2026-11-26"
-    },
-    {
-      "issuer": "DUKE CAPITAL LIMITED",
-      "tickers": "DUKE",
-      "market_segment": "AIM",
-      "icb_industry": "Financials",
-      "best_status": "confirmed",
-      "relationships": "majority_owned",
-      "ownership_bands": "75-100",
-      "suppliers": "SOUTH WEST INTERVENTION SERVICES LIMITED",
-      "procurements": 1,
-      "framework_places": 1,
-      "contract_gbp": null,
-      "call_off_gbp": null,
-      "partly_owned_gbp": null,
-      "annual_gbp_max_term": null,
-      "awards_without_dates": 0,
-      "old_awards_republished": 0,
-      "future_dated": 0,
-      "vat_inclusive": 0,
-      "buyers": 1,
-      "latest_award": "2026-11-03"
-    },
-    {
-      "issuer": "EARNZ PLC",
-      "tickers": "EARN",
-      "market_segment": "AIM",
-      "icb_industry": "Industrials",
-      "best_status": "confirmed",
-      "relationships": "majority_owned",
-      "ownership_bands": "75-100",
-      "suppliers": "A&D CARBON SOLUTIONS LTD; COSGROVE & DREW LTD",
-      "procurements": 3,
-      "framework_places": 3,
-      "contract_gbp": null,
-      "call_off_gbp": null,
-      "partly_owned_gbp": null,
-      "annual_gbp_max_term": null,
-      "awards_without_dates": 0,
-      "old_awards_republished": 0,
-      "future_dated": 0,
-      "vat_inclusive": 1,
-      "buyers": 3,
-      "latest_award": "2026-11-26"
-    },
-    {
-      "issuer": "EENERGY GROUP PLC",
-      "tickers": "EAAS",
-      "market_segment": "AIM",
-      "icb_industry": "Industrials",
-      "best_status": "confirmed",
-      "relationships": "majority_owned",
-      "ownership_bands": "75-100",
-      "suppliers": "EENERGY SERVICES UK LIMITED",
-      "procurements": 1,
-      "framework_places": 1,
-      "contract_gbp": null,
-      "call_off_gbp": null,
-      "partly_owned_gbp": null,
-      "annual_gbp_max_term": null,
-      "awards_without_dates": 0,
-      "old_awards_republished": 0,
-      "future_dated": 0,
-      "vat_inclusive": 0,
-      "buyers": 1,
-      "latest_award": "2026-11-04"
-    },
-    {
-      "issuer": "FORESIGHT ENTERPRISE VCT PLC",
-      "tickers": "FTF",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Financials",
-      "best_status": "confirmed",
-      "relationships": "minority_stake",
-      "ownership_bands": "25-50",
-      "suppliers": "ITAD LIMITED",
-      "procurements": 1,
-      "framework_places": 0,
-      "contract_gbp": null,
-      "call_off_gbp": null,
-      "partly_owned_gbp": "364799.0",
-      "annual_gbp_max_term": null,
-      "awards_without_dates": 0,
-      "old_awards_republished": 0,
-      "future_dated": 0,
-      "vat_inclusive": 0,
-      "buyers": 1,
-      "latest_award": "2026-12-09"
-    },
-    {
-      "issuer": "FORESIGHT GROUP HOLDINGS LIMITED",
-      "tickers": "FSG",
-      "market_segment": "MAIN MARKET",
-      "icb_industry": "Financials",
-      "best_status": "confirmed",
-      "relationships": "fund_managed",
-      "ownership_bands": "75-100",
-      "suppliers": "ALIMENTARY INNERVATIONS LIMITED",
-      "procurements": 1,
-      "framework_places": 0,
-      "contract_gbp": null,
-      "call_off_gbp": null,
-      "partly_owned_gbp": "52682.7",
-      "annual_gbp_max_term": null,
-      "awards_without_dates": 0,
-      "old_awards_republished": 0,
-      "future_dated": 0,
-      "vat_inclusive": 0,
-      "buyers": 1,
-      "latest_award": "2026-10-11"
     },
     {
       "issuer": "FRANCHISE BRANDS PLC",
@@ -2328,26 +2196,26 @@
       "latest_award": "2025-12-19"
     },
     {
-      "issuer": "CALEDONIA INVESTMENTS PLC",
-      "tickers": "CLDN",
+      "issuer": "FORESIGHT GROUP HOLDINGS LIMITED",
+      "tickers": "FSG",
       "market_segment": "MAIN MARKET",
       "icb_industry": "Financials",
       "best_status": "confirmed",
-      "relationships": "majority_owned",
-      "ownership_bands": "50-75",
-      "suppliers": "PRO MECH LIMITED",
+      "relationships": "fund_managed",
+      "ownership_bands": "75-100",
+      "suppliers": "ALIMENTARY INNERVATIONS LIMITED",
       "procurements": 1,
-      "framework_places": 1,
+      "framework_places": 0,
       "contract_gbp": null,
       "call_off_gbp": null,
-      "partly_owned_gbp": null,
+      "partly_owned_gbp": "52682.7",
       "annual_gbp_max_term": null,
       "awards_without_dates": 0,
       "old_awards_republished": 0,
       "future_dated": 0,
       "vat_inclusive": 0,
       "buyers": 1,
-      "latest_award": null
+      "latest_award": "2026-10-11"
     },
     {
       "issuer": "KISTOS HOLDINGS PLC",
@@ -2370,6 +2238,28 @@
       "vat_inclusive": 0,
       "buyers": 1,
       "latest_award": null
+    },
+    {
+      "issuer": "FORESIGHT ENTERPRISE VCT PLC",
+      "tickers": "FTF",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Financials",
+      "best_status": "confirmed",
+      "relationships": "minority_stake",
+      "ownership_bands": "25-50",
+      "suppliers": "ITAD LIMITED",
+      "procurements": 1,
+      "framework_places": 0,
+      "contract_gbp": null,
+      "call_off_gbp": null,
+      "partly_owned_gbp": "364799.0",
+      "annual_gbp_max_term": null,
+      "awards_without_dates": 0,
+      "old_awards_republished": 0,
+      "future_dated": 0,
+      "vat_inclusive": 0,
+      "buyers": 1,
+      "latest_award": "2026-12-09"
     },
     {
       "issuer": "M&C SAATCHI PLC",
@@ -2416,14 +2306,14 @@
       "latest_award": "2026-12-16"
     },
     {
-      "issuer": "BRCK GROUP PLC",
-      "tickers": "BRCK",
+      "issuer": "EENERGY GROUP PLC",
+      "tickers": "EAAS",
       "market_segment": "AIM",
       "icb_industry": "Industrials",
       "best_status": "confirmed",
       "relationships": "majority_owned",
       "ownership_bands": "75-100",
-      "suppliers": "H.S.JACKSON & SON(FENCING)LIMITED",
+      "suppliers": "EENERGY SERVICES UK LIMITED",
       "procurements": 1,
       "framework_places": 1,
       "contract_gbp": null,
@@ -2435,7 +2325,29 @@
       "future_dated": 0,
       "vat_inclusive": 0,
       "buyers": 1,
-      "latest_award": null
+      "latest_award": "2026-11-04"
+    },
+    {
+      "issuer": "EARNZ PLC",
+      "tickers": "EARN",
+      "market_segment": "AIM",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "relationships": "majority_owned",
+      "ownership_bands": "75-100",
+      "suppliers": "A&D CARBON SOLUTIONS LTD; COSGROVE & DREW LTD",
+      "procurements": 3,
+      "framework_places": 3,
+      "contract_gbp": null,
+      "call_off_gbp": null,
+      "partly_owned_gbp": null,
+      "annual_gbp_max_term": null,
+      "awards_without_dates": 0,
+      "old_awards_republished": 0,
+      "future_dated": 0,
+      "vat_inclusive": 1,
+      "buyers": 3,
+      "latest_award": "2026-11-26"
     },
     {
       "issuer": "NEXT 15 GROUP PLC",
@@ -2480,6 +2392,28 @@
       "vat_inclusive": 0,
       "buyers": 1,
       "latest_award": null
+    },
+    {
+      "issuer": "DUKE CAPITAL LIMITED",
+      "tickers": "DUKE",
+      "market_segment": "AIM",
+      "icb_industry": "Financials",
+      "best_status": "confirmed",
+      "relationships": "majority_owned",
+      "ownership_bands": "75-100",
+      "suppliers": "SOUTH WEST INTERVENTION SERVICES LIMITED",
+      "procurements": 1,
+      "framework_places": 1,
+      "contract_gbp": null,
+      "call_off_gbp": null,
+      "partly_owned_gbp": null,
+      "annual_gbp_max_term": null,
+      "awards_without_dates": 0,
+      "old_awards_republished": 0,
+      "future_dated": 0,
+      "vat_inclusive": 0,
+      "buyers": 1,
+      "latest_award": "2026-11-03"
     },
     {
       "issuer": "ORIGIN ENTERPRISES PLC",
@@ -2545,7 +2479,7 @@
       "future_dated": 0,
       "vat_inclusive": 1,
       "buyers": 1,
-      "latest_award": "2026-12-08"
+      "latest_award": null
     },
     {
       "issuer": "PUBLIC POLICY HOLDING COMPANY, INC.",
@@ -2592,6 +2526,28 @@
       "latest_award": "2026-11-10"
     },
     {
+      "issuer": "CT PRIVATE EQUITY TRUST PLC",
+      "tickers": "CTPE",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Financials",
+      "best_status": "confirmed",
+      "relationships": "fund_managed",
+      "ownership_bands": "75-100",
+      "suppliers": "AMERCARE LIMITED",
+      "procurements": 1,
+      "framework_places": 0,
+      "contract_gbp": null,
+      "call_off_gbp": null,
+      "partly_owned_gbp": "19422.0",
+      "annual_gbp_max_term": null,
+      "awards_without_dates": 0,
+      "old_awards_republished": 0,
+      "future_dated": 0,
+      "vat_inclusive": 0,
+      "buyers": 1,
+      "latest_award": "2026-11-26"
+    },
+    {
       "issuer": "RTC GROUP PLC",
       "tickers": "RTC",
       "market_segment": "AIM",
@@ -2615,7 +2571,7 @@
     },
     {
       "issuer": "SANTANDER UK PLC",
-      "tickers": "SAN, SANB",
+      "tickers": "SANB",
       "market_segment": "MAIN MARKET",
       "icb_industry": "Financials",
       "best_status": "confirmed",
@@ -2658,14 +2614,14 @@
       "latest_award": null
     },
     {
-      "issuer": "AMCOMRI GROUP PLC",
-      "tickers": "AMCO",
-      "market_segment": "AIM",
-      "icb_industry": "Industrials",
+      "issuer": "CALEDONIA INVESTMENTS PLC",
+      "tickers": "CLDN",
+      "market_segment": "MAIN MARKET",
+      "icb_industry": "Financials",
       "best_status": "confirmed",
       "relationships": "majority_owned",
-      "ownership_bands": "75-100",
-      "suppliers": "J.A. HARRISON & COMPANY (MANCHESTER) LIMITED",
+      "ownership_bands": "50-75",
+      "suppliers": "PRO MECH LIMITED",
       "procurements": 1,
       "framework_places": 1,
       "contract_gbp": null,
@@ -2688,6 +2644,28 @@
       "relationships": "majority_owned",
       "ownership_bands": "75-100",
       "suppliers": "SEVERN TRENT SERVICES OPERATIONS UK LIMITED",
+      "procurements": 1,
+      "framework_places": 1,
+      "contract_gbp": null,
+      "call_off_gbp": null,
+      "partly_owned_gbp": null,
+      "annual_gbp_max_term": null,
+      "awards_without_dates": 0,
+      "old_awards_republished": 0,
+      "future_dated": 0,
+      "vat_inclusive": 0,
+      "buyers": 1,
+      "latest_award": null
+    },
+    {
+      "issuer": "BRCK GROUP PLC",
+      "tickers": "BRCK",
+      "market_segment": "AIM",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "relationships": "majority_owned",
+      "ownership_bands": "75-100",
+      "suppliers": "H.S.JACKSON & SON(FENCING)LIMITED",
       "procurements": 1,
       "framework_places": 1,
       "contract_gbp": null,
@@ -2766,6 +2744,28 @@
       "vat_inclusive": 0,
       "buyers": 1,
       "latest_award": null
+    },
+    {
+      "issuer": "SYNECTICS PLC",
+      "tickers": "SNX",
+      "market_segment": "AIM",
+      "icb_industry": "Industrials",
+      "best_status": "confirmed",
+      "relationships": "majority_owned",
+      "ownership_bands": "75-100",
+      "suppliers": "OCULAR INTEGRATION LIMITED; SYNECTIC SYSTEMS GROUP LIMITED",
+      "procurements": 2,
+      "framework_places": 2,
+      "contract_gbp": null,
+      "call_off_gbp": null,
+      "partly_owned_gbp": null,
+      "annual_gbp_max_term": null,
+      "awards_without_dates": 0,
+      "old_awards_republished": 0,
+      "future_dated": 0,
+      "vat_inclusive": 1,
+      "buyers": 2,
+      "latest_award": "2026-11-30"
     }
   ],
   "candidate_leads": [
@@ -2826,19 +2826,19 @@
       "score": "0.6"
     },
     {
+      "issuer": "SAVILLS PLC",
+      "ticker": "SVS",
+      "market_segment": "MAIN MARKET",
+      "suppliers": "Savills (UK) Limited; Savills (UK) Ltd; Savills UK Limited 1  2  3  4  5  6  7  8; Savills UK Limited 1 7 8",
+      "awards": 30,
+      "score": "0.6"
+    },
+    {
       "issuer": "BUNZL PLC",
       "ticker": "BNZL",
       "market_segment": "MAIN MARKET",
       "suppliers": "Bunzl catering Supplies; Bunzl Catering Supplies; Bunzl Cleaning & Hygiene Supplies; Bunzl Greenham; Bunzl UK Limited; Bunzl UK Ltd T/A Bunzl Cleaning & Hygiene Supplies",
       "awards": 27,
-      "score": "0.6"
-    },
-    {
-      "issuer": "SAVILLS PLC",
-      "ticker": "SVS",
-      "market_segment": "MAIN MARKET",
-      "suppliers": "Savills (UK) Limited; Savills (UK) Ltd; Savills UK Limited 1  2  3  4  5  6  7  8; Savills UK Limited 1 7 8",
-      "awards": 26,
       "score": "0.6"
     },
     {
@@ -2874,18 +2874,18 @@
       "score": "0.6"
     },
     {
-      "issuer": "SOLID STATE PLC",
-      "ticker": "SOLI",
-      "market_segment": "AIM",
-      "suppliers": "SOLID STATE SECURITY LIMITED",
-      "awards": 10,
-      "score": "0.6"
-    },
-    {
       "issuer": "UNIPHAR PLC",
       "ticker": "UPR",
       "market_segment": "AIM",
       "suppliers": "Uniphar Medtech Ltd; Uniphar Medtech Ltd t/a Tekno Surgical; Uniphar Medtech UK LTD",
+      "awards": 10,
+      "score": "0.6"
+    },
+    {
+      "issuer": "SOLID STATE PLC",
+      "ticker": "SOLI",
+      "market_segment": "AIM",
+      "suppliers": "SOLID STATE SECURITY LIMITED",
       "awards": 10,
       "score": "0.6"
     },
@@ -2895,14 +2895,6 @@
       "market_segment": "MAIN MARKET",
       "suppliers": "TotalEnergies Gas and Power Limited; TOTALENERGIES MARKETING GHANA PLC",
       "awards": 9,
-      "score": "0.6"
-    },
-    {
-      "issuer": "GATELEY (HOLDINGS) PLC",
-      "ticker": "GTLY",
-      "market_segment": "AIM",
-      "suppliers": "GATELEY RJA LIMITED",
-      "awards": 8,
       "score": "0.6"
     },
     {
@@ -2918,6 +2910,14 @@
       "ticker": "PAGE",
       "market_segment": "MAIN MARKET",
       "suppliers": "Michael Page International Recruitment Limited; Michael Page International Recruitment Ltd",
+      "awards": 8,
+      "score": "0.6"
+    },
+    {
+      "issuer": "GATELEY (HOLDINGS) PLC",
+      "ticker": "GTLY",
+      "market_segment": "AIM",
+      "suppliers": "GATELEY RJA LIMITED",
       "awards": 8,
       "score": "0.6"
     },
@@ -2946,18 +2946,18 @@
       "score": "0.6"
     },
     {
-      "issuer": "BABCOCK INTERNATIONAL GROUP PLC",
-      "ticker": "BAB",
-      "market_segment": "MAIN MARKET",
-      "suppliers": "Babcock Aerospace Ltd; Babcock Land Defence Limited; BABCOCK LAND DEFENCE LIMITED",
-      "awards": 7,
-      "score": "0.6"
-    },
-    {
       "issuer": "MITIE GROUP PLC",
       "ticker": "MTO",
       "market_segment": "MAIN MARKET",
       "suppliers": "Mitie Care & Custody Ltd; MITIE FM LIMITED; Mitie Limited; Mitie Security Limited; Mitie Security Ltd",
+      "awards": 7,
+      "score": "0.6"
+    },
+    {
+      "issuer": "BABCOCK INTERNATIONAL GROUP PLC",
+      "ticker": "BAB",
+      "market_segment": "MAIN MARKET",
+      "suppliers": "Babcock Aerospace Ltd; Babcock Land Defence Limited; BABCOCK LAND DEFENCE LIMITED",
       "awards": 7,
       "score": "0.6"
     },
@@ -2986,10 +2986,10 @@
       "score": "0.6"
     },
     {
-      "issuer": "FAIRVIEW INTERNATIONAL PLC",
-      "ticker": "FIL",
-      "market_segment": "MAIN MARKET",
-      "suppliers": "FAIRVIEW HEALTH LIMITED; Fairview Health Ltd",
+      "issuer": "TRACSIS PLC",
+      "ticker": "TRCS",
+      "market_segment": "AIM",
+      "suppliers": "Tracsis Rail Technology and Services Limited",
       "awards": 4,
       "score": "0.6"
     },
@@ -3002,10 +3002,10 @@
       "score": "0.6"
     },
     {
-      "issuer": "TRACSIS PLC",
-      "ticker": "TRCS",
-      "market_segment": "AIM",
-      "suppliers": "Tracsis Rail Technology and Services Limited",
+      "issuer": "FAIRVIEW INTERNATIONAL PLC",
+      "ticker": "FIL",
+      "market_segment": "MAIN MARKET",
+      "suppliers": "FAIRVIEW HEALTH LIMITED; Fairview Health Ltd",
       "awards": 4,
       "score": "0.6"
     }
@@ -3795,32 +3795,32 @@
   "procurement_kinds": [
     {
       "procurement_kind": "call_off",
-      "awards": 1736,
-      "gbp": "8251840257.79"
+      "awards": 1771,
+      "gbp": "8325325669.85"
     },
     {
       "procurement_kind": "contract",
-      "awards": 14146,
-      "gbp": "224370702159.99"
+      "awards": 14330,
+      "gbp": "224856850834.89"
     },
     {
       "procurement_kind": "framework",
-      "awards": 2524,
-      "gbp": "845650089015.82"
+      "awards": 2540,
+      "gbp": "846224792857.18"
     }
   ],
   "flags": {
-    "total": 21126,
-    "old_awards_republished": 1798,
+    "total": 21394,
+    "old_awards_republished": 1813,
     "future_dated": 26,
-    "vat_inclusive": 1832,
-    "with_extension_date": 4423
+    "vat_inclusive": 1855,
+    "with_extension_date": 4499
   },
   "ownership_bands": [
     {
       "relationship": "majority_owned",
       "ownership_band": "75-100",
-      "n": 209
+      "n": 210
     },
     {
       "relationship": "minority_stake",
@@ -3890,6 +3890,11 @@
       "explanation": "'SUPREME EXECUTIVE CARS LIMITED' starts with the name 'supreme' of SUPREME PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'supreme' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03211164 leads to Knowsley Development Trust Limited, not SUPREME PLC."
     },
     {
+      "supplier": "COHORT SOFTWARE LTD",
+      "issuer": "COHORT PLC",
+      "explanation": "'COHORT SOFTWARE LTD' starts with the name 'cohort' of COHORT PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'cohort' is a common word or name. REJECTED by registry: the Companies House ownership chain of 07946943 leads to Cority Software Inc., not COHORT PLC."
+    },
+    {
       "supplier": "KNIGHTS BROWN CONSTRUCTION LTD",
       "issuer": "KNIGHTS GROUP HOLDINGS PLC",
       "explanation": "'KNIGHTS BROWN CONSTRUCTION LTD' starts with the name 'knights' of KNIGHTS GROUP HOLDINGS PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'knights' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02081940 leads to Knights Brown Group Holdings Limited, not KNIGHTS GROUP HOLDINGS PLC."
@@ -3920,20 +3925,15 @@
       "explanation": "'GOODWIN TANKS LIMITED' starts with the name 'goodwin' of GOODWIN PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'goodwin' is a common word or name. REJECTED by registry: the Companies House ownership chain of 01745462 leads to Goodwin Tanks Holdings Limited, not GOODWIN PLC."
     },
     {
-      "supplier": "RIVER RIDGE RECYCLING (PORTADOWN) LTD",
-      "issuer": "RIVER GLOBAL PLC",
-      "explanation": "'RIVER RIDGE RECYCLING (PORTADOWN) LTD' starts with the name 'river' of RIVER GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'river' is a common word or name. REJECTED by registry: the Companies House ownership chain of NI610647 leads to Vision Bidco Limited, not RIVER GLOBAL PLC."
-    },
-    {
-      "supplier": "RIVER RIDGE RECYCLING (PORTADOWN) LTD",
-      "issuer": "RIVER GLOBAL PLC",
-      "explanation": "'RIVER RIDGE RECYCLING (PORTADOWN) LTD' starts with the name 'river' of RIVER GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'river' is a common word or name. REJECTED by registry: the Companies House ownership chain of NI610647 leads to Vision Bidco Limited, not RIVER GLOBAL PLC."
+      "supplier": "OPTIMA HEALTH UK LIMITED",
+      "issuer": "OPTIMA HEALTH PLC",
+      "explanation": "'OPTIMA HEALTH UK LIMITED' starts with the name 'optima health' of OPTIMA HEALTH PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 08544676 leads to Oh Assist Limited, not OPTIMA HEALTH PLC."
     }
   ],
   "framework_share": {
-    "fw": 2524,
-    "total": 18406,
-    "fw_value": "845650089015.82",
-    "total_value": "1078272631433.60"
+    "fw": 2540,
+    "total": 18641,
+    "fw_value": "846224792857.18",
+    "total_value": "1079406969361.92"
   }
 }
