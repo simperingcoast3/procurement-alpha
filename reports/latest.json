@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-22T23:05:43.646748+00:00",
+  "generated_at": "2026-12-23T05:59:17.431182+00:00",
   "counts": {
-    "source_documents": 22876,
-    "notices": 22872,
-    "awards": 21101,
+    "source_documents": 22877,
+    "notices": 22873,
+    "awards": 21126,
     "organisations": 20051,
     "listed_issuers": 1601,
     "corporate_links": 17828,
@@ -34,7 +34,7 @@
     {
       "source": "fts",
       "stage": "contract",
-      "n": 11871,
+      "n": 11872,
       "first": "2026-11-01",
       "last": "2026-12-22"
     },
@@ -64,9 +64,9 @@
     {
       "source": "cf",
       "status": "succeeded",
-      "n": 66,
+      "n": 67,
       "new_docs": 4825,
-      "last": "2026-12-22 23:02:57.187765+00:00"
+      "last": "2026-12-23 05:57:19.483003+00:00"
     },
     {
       "source": "fts",
@@ -78,9 +78,9 @@
     {
       "source": "fts",
       "status": "succeeded",
-      "n": 66,
-      "new_docs": 17751,
-      "last": "2026-12-22 23:02:53.131010+00:00"
+      "n": 67,
+      "new_docs": 17752,
+      "last": "2026-12-23 05:57:17.358607+00:00"
     }
   ],
   "ingestion_failures": [],
@@ -1489,7 +1489,7 @@
       "future_dated": 0,
       "vat_inclusive": 0,
       "buyers": 2,
-      "latest_award": "2026-11-26"
+      "latest_award": "2026-11-11"
     },
     {
       "issuer": "RELX PLC",
@@ -2615,7 +2615,7 @@
     },
     {
       "issuer": "SANTANDER UK PLC",
-      "tickers": "SANB",
+      "tickers": "SAN, SANB",
       "market_segment": "MAIN MARKET",
       "icb_industry": "Financials",
       "best_status": "confirmed",
@@ -3810,7 +3810,7 @@
     }
   ],
   "flags": {
-    "total": 21101,
+    "total": 21126,
     "old_awards_republished": 1798,
     "future_dated": 26,
     "vat_inclusive": 1832,
@@ -3905,11 +3905,6 @@
       "explanation": "'RIVER TELECOMMUNICATIONS LIMITED' starts with the name 'river' of RIVER GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'river' is a common word or name. REJECTED by registry: the Companies House ownership chain of 08668484 leads to Best 4 Business Group Limited, not RIVER GLOBAL PLC."
     },
     {
-      "supplier": "SAGE CARE LIMITED",
-      "issuer": "THE SAGE GROUP PLC",
-      "explanation": "'SAGE CARE LIMITED' starts with the name 'sage' of THE SAGE GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'sage' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03288501 leads to Cch Sp Jco Limited, not THE SAGE GROUP PLC."
-    },
-    {
       "supplier": "DIALES CONSULT LIMITED",
       "issuer": "DIALES GROUP PLC",
       "explanation": "'DIALES CONSULT LIMITED' starts with the name 'diales' of DIALES GROUP PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 03881875 leads to Ab Traction, not DIALES GROUP PLC."
@@ -3923,6 +3918,11 @@
       "supplier": "GOODWIN TANKS LIMITED",
       "issuer": "GOODWIN PLC",
       "explanation": "'GOODWIN TANKS LIMITED' starts with the name 'goodwin' of GOODWIN PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'goodwin' is a common word or name. REJECTED by registry: the Companies House ownership chain of 01745462 leads to Goodwin Tanks Holdings Limited, not GOODWIN PLC."
+    },
+    {
+      "supplier": "RIVER RIDGE RECYCLING (PORTADOWN) LTD",
+      "issuer": "RIVER GLOBAL PLC",
+      "explanation": "'RIVER RIDGE RECYCLING (PORTADOWN) LTD' starts with the name 'river' of RIVER GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'river' is a common word or name. REJECTED by registry: the Companies House ownership chain of NI610647 leads to Vision Bidco Limited, not RIVER GLOBAL PLC."
     },
     {
       "supplier": "RIVER RIDGE RECYCLING (PORTADOWN) LTD",
