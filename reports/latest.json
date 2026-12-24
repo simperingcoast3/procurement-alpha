@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-24T13:54:10.198160+00:00",
+  "generated_at": "2026-12-24T22:54:53.330739+00:00",
   "counts": {
-    "source_documents": 23643,
-    "notices": 23639,
-    "awards": 21865,
-    "organisations": 20522,
+    "source_documents": 23676,
+    "notices": 23672,
+    "awards": 21896,
+    "organisations": 20538,
     "listed_issuers": 1601,
-    "corporate_links": 18333,
-    "entity_matches": 588
+    "corporate_links": 18341,
+    "entity_matches": 590
   },
   "coverage": [
     {
       "source": "cf",
       "stage": "award",
-      "n": 4485,
+      "n": 4489,
       "first": "2026-11-02",
       "last": "2026-12-24"
     },
@@ -34,7 +34,7 @@
     {
       "source": "fts",
       "stage": "contract",
-      "n": 12413,
+      "n": 12433,
       "first": "2026-11-01",
       "last": "2026-12-24"
     },
@@ -48,14 +48,14 @@
     {
       "source": "fts",
       "stage": "planning",
-      "n": 2112,
+      "n": 2114,
       "first": "2026-11-02",
       "last": "2026-12-24"
     },
     {
       "source": "fts",
       "stage": "tender",
-      "n": 4176,
+      "n": 4183,
       "first": "2026-11-01",
       "last": "2026-12-24"
     }
@@ -64,9 +64,9 @@
     {
       "source": "cf",
       "status": "succeeded",
-      "n": 71,
-      "new_docs": 4897,
-      "last": "2026-12-24 13:49:26.287463+00:00"
+      "n": 72,
+      "new_docs": 4901,
+      "last": "2026-12-24 22:52:32.555679+00:00"
     },
     {
       "source": "fts",
@@ -78,15 +78,15 @@
     {
       "source": "fts",
       "status": "succeeded",
-      "n": 71,
-      "new_docs": 18446,
-      "last": "2026-12-24 13:49:22.928118+00:00"
+      "n": 72,
+      "new_docs": 18475,
+      "last": "2026-12-24 22:52:30.016004+00:00"
     }
   ],
   "ingestion_failures": [],
   "ownership": {
-    "suppliers_with_ch_number": 9353,
-    "suppliers_resolved": 9353
+    "suppliers_with_ch_number": 9359,
+    "suppliers_resolved": 9359
   },
   "matches": [
     {
@@ -99,7 +99,7 @@
       "method": "name_prefix_family",
       "status": "candidate",
       "evidence_kind": "inference",
-      "n": 233
+      "n": 235
     },
     {
       "method": "name_exact",
@@ -569,7 +569,7 @@
     },
     {
       "issuer": "NATWEST GROUP PLC",
-      "tickers": "90ID, 91ID, NWG",
+      "tickers": "90ID, 91ID",
       "market_segment": "MAIN MARKET",
       "icb_industry": "Financials",
       "best_status": "confirmed",
@@ -2770,18 +2770,18 @@
   ],
   "candidate_leads": [
     {
-      "issuer": "SMITH & NEPHEW PLC",
-      "ticker": "SN.",
-      "market_segment": "MAIN MARKET",
-      "suppliers": "Smith & Nephew (Ireland) Trading Limited; T.J.SMITH AND NEPHEW,LIMITED",
-      "awards": 2,
-      "score": "0.659"
-    },
-    {
       "issuer": "RS GROUP PLC",
       "ticker": "RS1",
       "market_segment": "MAIN MARKET",
       "suppliers": "RSK GROUP LIMITED",
+      "awards": 2,
+      "score": "0.659"
+    },
+    {
+      "issuer": "SMITH & NEPHEW PLC",
+      "ticker": "SN.",
+      "market_segment": "MAIN MARKET",
+      "suppliers": "Smith & Nephew (Ireland) Trading Limited; T.J.SMITH AND NEPHEW,LIMITED",
       "awards": 2,
       "score": "0.659"
     },
@@ -2938,18 +2938,18 @@
       "score": "0.6"
     },
     {
-      "issuer": "RICOH CO LTD",
-      "ticker": "RICO",
-      "market_segment": "ADMISSION TO TRADING ONLY",
-      "suppliers": "Ricoh UK Limited; RICOH UK LIMITED",
-      "awards": 7,
-      "score": "0.6"
-    },
-    {
       "issuer": "MITIE GROUP PLC",
       "ticker": "MTO",
       "market_segment": "MAIN MARKET",
       "suppliers": "Mitie Care & Custody Ltd; MITIE FM LIMITED; Mitie Limited; Mitie Security Limited; Mitie Security Ltd",
+      "awards": 7,
+      "score": "0.6"
+    },
+    {
+      "issuer": "RICOH CO LTD",
+      "ticker": "RICO",
+      "market_segment": "ADMISSION TO TRADING ONLY",
+      "suppliers": "Ricoh UK Limited; RICOH UK LIMITED",
       "awards": 7,
       "score": "0.6"
     },
@@ -3795,13 +3795,13 @@
   "procurement_kinds": [
     {
       "procurement_kind": "call_off",
-      "awards": 1805,
-      "gbp": "8406496846.11"
+      "awards": 1807,
+      "gbp": "8489730846.11"
     },
     {
       "procurement_kind": "contract",
-      "awards": 14671,
-      "gbp": "227736119032.73"
+      "awards": 14698,
+      "gbp": "227766440241.95"
     },
     {
       "procurement_kind": "framework",
@@ -3810,11 +3810,11 @@
     }
   ],
   "flags": {
-    "total": 21865,
-    "old_awards_republished": 1873,
+    "total": 21896,
+    "old_awards_republished": 1882,
     "future_dated": 26,
     "vat_inclusive": 1900,
-    "with_extension_date": 4632
+    "with_extension_date": 4646
   },
   "ownership_bands": [
     {
@@ -3855,6 +3855,16 @@
   ],
   "rejected_examples": [
     {
+      "supplier": "KINGFISHER UPVC WINDOWS & DOORS LIMITED",
+      "issuer": "KINGFISHER PLC",
+      "explanation": "'KINGFISHER UPVC WINDOWS & DOORS LIMITED' starts with the name 'kingfisher' of KINGFISHER PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 02538690 leads to Kfw Enterprises Ltd, not KINGFISHER PLC."
+    },
+    {
+      "supplier": "COHORT SOFTWARE LTD",
+      "issuer": "COHORT PLC",
+      "explanation": "'COHORT SOFTWARE LTD' starts with the name 'cohort' of COHORT PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'cohort' is a common word or name. REJECTED by registry: the Companies House ownership chain of 07946943 leads to Cority Software Inc., not COHORT PLC."
+    },
+    {
       "supplier": "COMPASS COMMUNITY SCHOOLS LIMITED",
       "issuer": "COMPASS GROUP PLC",
       "explanation": "'COMPASS COMMUNITY SCHOOLS LIMITED' starts with the name 'compass' of COMPASS GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'compass' is a common word or name. REJECTED by registry: the Companies House ownership chain of 15250171 leads to Liberi Topco Limited, not COMPASS GROUP PLC."
@@ -3880,14 +3890,14 @@
       "explanation": "'MALVERN PANALYTICAL LIMITED' starts with the name 'malvern' of MALVERN INTERNATIONAL PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 01020602 leads to Project Aurora Midco 2 Limited, not MALVERN INTERNATIONAL PLC."
     },
     {
-      "supplier": "TEAM TEACH LTD.",
-      "issuer": "TEAM PLC",
-      "explanation": "'TEAM TEACH LTD.' starts with the name 'team' of TEAM PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'team' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03770582 leads to Duster Tt Bidco Limited, not TEAM PLC."
-    },
-    {
       "supplier": "Michael Page International Recruitment Ltd",
       "issuer": "MICHAEL PAGE PLC",
       "explanation": "'Michael Page International Recruitment Ltd' starts with the name 'michael page' of MICHAEL PAGE PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 04130921 leads to Pagegroup Plc, not MICHAEL PAGE PLC."
+    },
+    {
+      "supplier": "SAGE CARE LIMITED",
+      "issuer": "THE SAGE GROUP PLC",
+      "explanation": "'SAGE CARE LIMITED' starts with the name 'sage' of THE SAGE GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'sage' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03288501 leads to Cch Sp Jco Limited, not THE SAGE GROUP PLC."
     },
     {
       "supplier": "SUPREME EXECUTIVE CARS LIMITED",
@@ -3918,22 +3928,12 @@
       "supplier": "COMPASS MINERALS UK LIMITED",
       "issuer": "COMPASS GROUP PLC",
       "explanation": "'COMPASS MINERALS UK LIMITED' starts with the name 'compass' of COMPASS GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'compass' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02654529 leads to Compass Minerals International Inc, not COMPASS GROUP PLC."
-    },
-    {
-      "supplier": "GOODWIN TANKS LIMITED",
-      "issuer": "GOODWIN PLC",
-      "explanation": "'GOODWIN TANKS LIMITED' starts with the name 'goodwin' of GOODWIN PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'goodwin' is a common word or name. REJECTED by registry: the Companies House ownership chain of 01745462 leads to Goodwin Tanks Holdings Limited, not GOODWIN PLC."
-    },
-    {
-      "supplier": "OPTIMA HEALTH UK LIMITED",
-      "issuer": "OPTIMA HEALTH PLC",
-      "explanation": "'OPTIMA HEALTH UK LIMITED' starts with the name 'optima health' of OPTIMA HEALTH PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 08544676 leads to Oh Assist Limited, not OPTIMA HEALTH PLC."
     }
   ],
   "framework_share": {
     "fw": 2618,
-    "total": 19094,
+    "total": 19123,
     "fw_value": "857272887351.37",
-    "total_value": "1093415503230.21"
+    "total_value": "1093529058439.43"
   }
 }
