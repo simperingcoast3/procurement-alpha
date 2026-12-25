@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T13:45:56.725673+00:00",
+  "generated_at": "2026-12-25T22:54:57.753846+00:00",
   "counts": {
     "source_documents": 23676,
     "notices": 23672,
@@ -64,9 +64,9 @@
     {
       "source": "cf",
       "status": "succeeded",
-      "n": 74,
+      "n": 75,
       "new_docs": 4901,
-      "last": "2026-12-25 13:42:43.652420+00:00"
+      "last": "2026-12-25 22:52:26.298344+00:00"
     },
     {
       "source": "fts",
@@ -78,9 +78,9 @@
     {
       "source": "fts",
       "status": "succeeded",
-      "n": 74,
+      "n": 75,
       "new_docs": 18475,
-      "last": "2026-12-25 13:42:41.283989+00:00"
+      "last": "2026-12-25 22:52:24.246213+00:00"
     }
   ],
   "ingestion_failures": [],
@@ -569,7 +569,7 @@
     },
     {
       "issuer": "NATWEST GROUP PLC",
-      "tickers": "90ID, 91ID, NWG",
+      "tickers": "91ID, NWG",
       "market_segment": "MAIN MARKET",
       "icb_industry": "Financials",
       "best_status": "confirmed",
