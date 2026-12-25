@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T06:00:51.527116+00:00",
+  "generated_at": "2026-12-25T13:45:56.725673+00:00",
   "counts": {
     "source_documents": 23676,
     "notices": 23672,
@@ -64,9 +64,9 @@
     {
       "source": "cf",
       "status": "succeeded",
-      "n": 73,
+      "n": 74,
       "new_docs": 4901,
-      "last": "2026-12-25 05:57:55.984596+00:00"
+      "last": "2026-12-25 13:42:43.652420+00:00"
     },
     {
       "source": "fts",
@@ -78,9 +78,9 @@
     {
       "source": "fts",
       "status": "succeeded",
-      "n": 73,
+      "n": 74,
       "new_docs": 18475,
-      "last": "2026-12-25 05:57:53.674199+00:00"
+      "last": "2026-12-25 13:42:41.283989+00:00"
     }
   ],
   "ingestion_failures": [],
@@ -565,7 +565,7 @@
       "future_dated": 0,
       "vat_inclusive": 0,
       "buyers": 1,
-      "latest_award": "2026-11-24"
+      "latest_award": null
     },
     {
       "issuer": "NATWEST GROUP PLC",
@@ -3704,14 +3704,14 @@
       "max_term_years": "1.83",
       "has_renewal": null,
       "has_options": null,
-      "award_date": "2026-11-24",
+      "award_date": null,
       "first_public_date": "2026-11-24",
       "notice_published": "2026-11-24",
       "contract_end": "2028-10-31",
       "max_extent_date": null,
-      "flag_old_award_republished": false,
-      "flag_future_award_date": false,
-      "human_url": "https://www.find-tender.service.gov.uk/Notice/111110-2026"
+      "flag_old_award_republished": null,
+      "flag_future_award_date": null,
+      "human_url": "https://www.find-tender.service.gov.uk/Notice/111100-2026"
     },
     {
       "issuer": "GAMMA COMMUNICATIONS PLC",
@@ -3855,6 +3855,46 @@
   ],
   "rejected_examples": [
     {
+      "supplier": "COMPASS COMMUNITY SCHOOLS LIMITED",
+      "issuer": "COMPASS GROUP PLC",
+      "explanation": "'COMPASS COMMUNITY SCHOOLS LIMITED' starts with the name 'compass' of COMPASS GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'compass' is a common word or name. REJECTED by registry: the Companies House ownership chain of 15250171 leads to Liberi Topco Limited, not COMPASS GROUP PLC."
+    },
+    {
+      "supplier": "RES GROUP LTD",
+      "issuer": "RS GROUP PLC",
+      "explanation": "Name similarity 94% between 'RES GROUP LTD' and RS GROUP PLC. Spelling variant or a different company. REJECTED by registry: the Companies House ownership chain of 03427453 leads to Res Group Holdings Ltd, not RS GROUP PLC."
+    },
+    {
+      "supplier": "Compass Childrens Homes Ltd",
+      "issuer": "COMPASS GROUP PLC",
+      "explanation": "'Compass Childrens Homes Ltd' starts with the name 'compass' of COMPASS GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'compass' is a common word or name. REJECTED by registry: the Companies House ownership chain of 04318432 leads to Liberi Topco Limited, not COMPASS GROUP PLC."
+    },
+    {
+      "supplier": "Boston Scientific Limited",
+      "issuer": "BOSTON INTERNATIONAL HOLDINGS PLC",
+      "explanation": "'Boston Scientific Limited' starts with the name 'boston' of BOSTON INTERNATIONAL HOLDINGS PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'boston' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02729626 leads to Boston Scientific Corporation, not BOSTON INTERNATIONAL HOLDINGS PLC."
+    },
+    {
+      "supplier": "MALVERN PANALYTICAL LIMITED",
+      "issuer": "MALVERN INTERNATIONAL PLC",
+      "explanation": "'MALVERN PANALYTICAL LIMITED' starts with the name 'malvern' of MALVERN INTERNATIONAL PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 01020602 leads to Project Aurora Midco 2 Limited, not MALVERN INTERNATIONAL PLC."
+    },
+    {
+      "supplier": "Michael Page International Recruitment Ltd",
+      "issuer": "MICHAEL PAGE PLC",
+      "explanation": "'Michael Page International Recruitment Ltd' starts with the name 'michael page' of MICHAEL PAGE PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 04130921 leads to Pagegroup Plc, not MICHAEL PAGE PLC."
+    },
+    {
+      "supplier": "SUPREME EXECUTIVE CARS LIMITED",
+      "issuer": "SUPREME PLC",
+      "explanation": "'SUPREME EXECUTIVE CARS LIMITED' starts with the name 'supreme' of SUPREME PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'supreme' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03211164 leads to Knowsley Development Trust Limited, not SUPREME PLC."
+    },
+    {
+      "supplier": "KNIGHTS BROWN CONSTRUCTION LTD",
+      "issuer": "KNIGHTS GROUP HOLDINGS PLC",
+      "explanation": "'KNIGHTS BROWN CONSTRUCTION LTD' starts with the name 'knights' of KNIGHTS GROUP HOLDINGS PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'knights' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02081940 leads to Knights Brown Group Holdings Limited, not KNIGHTS GROUP HOLDINGS PLC."
+    },
+    {
       "supplier": "RIVER TELECOMMUNICATIONS LIMITED",
       "issuer": "RIVER GLOBAL PLC",
       "explanation": "'RIVER TELECOMMUNICATIONS LIMITED' starts with the name 'river' of RIVER GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'river' is a common word or name. REJECTED by registry: the Companies House ownership chain of 08668484 leads to Best 4 Business Group Limited, not RIVER GLOBAL PLC."
@@ -3880,11 +3920,6 @@
       "explanation": "'GOODWIN TANKS LIMITED' starts with the name 'goodwin' of GOODWIN PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'goodwin' is a common word or name. REJECTED by registry: the Companies House ownership chain of 01745462 leads to Goodwin Tanks Holdings Limited, not GOODWIN PLC."
     },
     {
-      "supplier": "SUPREME EXECUTIVE CARS LIMITED",
-      "issuer": "SUPREME PLC",
-      "explanation": "'SUPREME EXECUTIVE CARS LIMITED' starts with the name 'supreme' of SUPREME PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'supreme' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03211164 leads to Knowsley Development Trust Limited, not SUPREME PLC."
-    },
-    {
       "supplier": "RIVER RIDGE RECYCLING (PORTADOWN) LTD",
       "issuer": "RIVER GLOBAL PLC",
       "explanation": "'RIVER RIDGE RECYCLING (PORTADOWN) LTD' starts with the name 'river' of RIVER GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'river' is a common word or name. REJECTED by registry: the Companies House ownership chain of NI610647 leads to Vision Bidco Limited, not RIVER GLOBAL PLC."
@@ -3893,41 +3928,6 @@
       "supplier": "RIVER RIDGE RECYCLING (PORTADOWN) LTD",
       "issuer": "RIVER GLOBAL PLC",
       "explanation": "'RIVER RIDGE RECYCLING (PORTADOWN) LTD' starts with the name 'river' of RIVER GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'river' is a common word or name. REJECTED by registry: the Companies House ownership chain of NI610647 leads to Vision Bidco Limited, not RIVER GLOBAL PLC."
-    },
-    {
-      "supplier": "Mission Decisions Ltd",
-      "issuer": "THE MISSION GROUP PLC",
-      "explanation": "'Mission Decisions Ltd' starts with the name 'mission' of THE MISSION GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'mission' is a common word or name. REJECTED by registry: the Companies House ownership chain of 14805595 leads to Cambridge Future Tech Ltd., not THE MISSION GROUP PLC."
-    },
-    {
-      "supplier": "CHARIOT TRANSPORT SOLUTIONS LIMITED",
-      "issuer": "CHARIOT LIMITED",
-      "explanation": "'CHARIOT TRANSPORT SOLUTIONS LIMITED' starts with the name 'chariot' of CHARIOT LIMITED. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 14165063 leads to Conveya Group Limited, not CHARIOT LIMITED."
-    },
-    {
-      "supplier": "Boston Limited",
-      "issuer": "BOSTON INTERNATIONAL HOLDINGS PLC",
-      "explanation": "'Boston Limited' starts with the name 'boston' of BOSTON INTERNATIONAL HOLDINGS PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'boston' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02771869 leads to Berry Bidco Limited, not BOSTON INTERNATIONAL HOLDINGS PLC."
-    },
-    {
-      "supplier": "TEAM TEACH LTD.",
-      "issuer": "TEAM PLC",
-      "explanation": "'TEAM TEACH LTD.' starts with the name 'team' of TEAM PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'team' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03770582 leads to Duster Tt Bidco Limited, not TEAM PLC."
-    },
-    {
-      "supplier": "SAGA Truck and Van Ltd",
-      "issuer": "SAGA PLC",
-      "explanation": "'SAGA Truck and Van Ltd' starts with the name 'saga' of SAGA PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'saga' is a common word or name. REJECTED by registry: the Companies House ownership chain of 01196089 leads to Rcm Gb Ltd, not SAGA PLC."
-    },
-    {
-      "supplier": "RICOH UK LIMITED",
-      "issuer": "RICOH CO LTD",
-      "explanation": "'RICOH UK LIMITED' starts with the name 'ricoh' of RICOH CO LTD. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 01933173 leads to United Parcel Service, Inc., not RICOH CO LTD."
-    },
-    {
-      "supplier": "TEAM Safety Services Ltd",
-      "issuer": "TEAM PLC",
-      "explanation": "'TEAM Safety Services Ltd' starts with the name 'team' of TEAM PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'team' is a common word or name. REJECTED by registry: the Companies House ownership chain of 07069072 leads to Vadella Topco Limited, not TEAM PLC."
     }
   ],
   "framework_share": {
