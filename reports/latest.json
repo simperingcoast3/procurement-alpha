@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T13:03:25.848553+00:00",
+  "generated_at": "2026-12-26T21:51:50.448270+00:00",
   "counts": {
     "source_documents": 23676,
     "notices": 23672,
@@ -64,9 +64,9 @@
     {
       "source": "cf",
       "status": "succeeded",
-      "n": 77,
+      "n": 78,
       "new_docs": 4901,
-      "last": "2026-12-26 13:00:07.352282+00:00"
+      "last": "2026-12-26 21:48:56.190432+00:00"
     },
     {
       "source": "fts",
@@ -78,9 +78,9 @@
     {
       "source": "fts",
       "status": "succeeded",
-      "n": 77,
+      "n": 78,
       "new_docs": 18475,
-      "last": "2026-12-26 13:00:04.703856+00:00"
+      "last": "2026-12-26 21:48:53.993884+00:00"
     }
   ],
   "ingestion_failures": [],
@@ -3855,21 +3855,6 @@
   ],
   "rejected_examples": [
     {
-      "supplier": "RIVER TELECOMMUNICATIONS LIMITED",
-      "issuer": "RIVER GLOBAL PLC",
-      "explanation": "'RIVER TELECOMMUNICATIONS LIMITED' starts with the name 'river' of RIVER GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'river' is a common word or name. REJECTED by registry: the Companies House ownership chain of 08668484 leads to Best 4 Business Group Limited, not RIVER GLOBAL PLC."
-    },
-    {
-      "supplier": "RIVER TELECOMMUNICATIONS LIMITED",
-      "issuer": "RIVER GLOBAL PLC",
-      "explanation": "'RIVER TELECOMMUNICATIONS LIMITED' starts with the name 'river' of RIVER GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'river' is a common word or name. REJECTED by registry: the Companies House ownership chain of 08668484 leads to Best 4 Business Group Limited, not RIVER GLOBAL PLC."
-    },
-    {
-      "supplier": "DIALES CONSULT LIMITED",
-      "issuer": "DIALES GROUP PLC",
-      "explanation": "'DIALES CONSULT LIMITED' starts with the name 'diales' of DIALES GROUP PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 03881875 leads to Ab Traction, not DIALES GROUP PLC."
-    },
-    {
       "supplier": "COMPASS MINERALS UK LIMITED",
       "issuer": "COMPASS GROUP PLC",
       "explanation": "'COMPASS MINERALS UK LIMITED' starts with the name 'compass' of COMPASS GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'compass' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02654529 leads to Compass Minerals International Inc, not COMPASS GROUP PLC."
@@ -3920,14 +3905,29 @@
       "explanation": "'RICOH UK LIMITED' starts with the name 'ricoh' of RICOH CO LTD. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 01933173 leads to United Parcel Service, Inc., not RICOH CO LTD."
     },
     {
-      "supplier": "KNIGHTS BROWN CONSTRUCTION LTD",
-      "issuer": "KNIGHTS GROUP HOLDINGS PLC",
-      "explanation": "'KNIGHTS BROWN CONSTRUCTION LTD' starts with the name 'knights' of KNIGHTS GROUP HOLDINGS PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'knights' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02081940 leads to Knights Brown Group Holdings Limited, not KNIGHTS GROUP HOLDINGS PLC."
-    },
-    {
       "supplier": "TEAM Safety Services Ltd",
       "issuer": "TEAM PLC",
       "explanation": "'TEAM Safety Services Ltd' starts with the name 'team' of TEAM PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'team' is a common word or name. REJECTED by registry: the Companies House ownership chain of 07069072 leads to Vadella Topco Limited, not TEAM PLC."
+    },
+    {
+      "supplier": "OPTIMA HEALTH UK LIMITED",
+      "issuer": "OPTIMA HEALTH PLC",
+      "explanation": "'OPTIMA HEALTH UK LIMITED' starts with the name 'optima health' of OPTIMA HEALTH PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 08544676 leads to Oh Assist Limited, not OPTIMA HEALTH PLC."
+    },
+    {
+      "supplier": "TEAM PROJECTS LTD",
+      "issuer": "TEAM PLC",
+      "explanation": "'TEAM PROJECTS LTD' starts with the name 'team' of TEAM PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'team' is a common word or name. REJECTED by registry: the Companies House ownership chain of 14239755 leads to Team Services Gourp Ltd, not TEAM PLC."
+    },
+    {
+      "supplier": "KINGFISHER UPVC WINDOWS & DOORS LIMITED",
+      "issuer": "KINGFISHER PLC",
+      "explanation": "'KINGFISHER UPVC WINDOWS & DOORS LIMITED' starts with the name 'kingfisher' of KINGFISHER PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 02538690 leads to Kfw Enterprises Ltd, not KINGFISHER PLC."
+    },
+    {
+      "supplier": "COHORT SOFTWARE LTD",
+      "issuer": "COHORT PLC",
+      "explanation": "'COHORT SOFTWARE LTD' starts with the name 'cohort' of COHORT PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'cohort' is a common word or name. REJECTED by registry: the Companies House ownership chain of 07946943 leads to Cority Software Inc., not COHORT PLC."
     }
   ],
   "framework_share": {
