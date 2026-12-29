@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-28T16:48:40.401888+00:00",
+  "generated_at": "2026-12-29T01:53:58.524957+00:00",
   "counts": {
-    "source_documents": 23682,
-    "notices": 23678,
-    "awards": 21902,
-    "organisations": 20542,
+    "source_documents": 23687,
+    "notices": 23683,
+    "awards": 21914,
+    "organisations": 20545,
     "listed_issuers": 1601,
-    "corporate_links": 18342,
-    "entity_matches": 590
+    "corporate_links": 18347,
+    "entity_matches": 591
   },
   "coverage": [
     {
@@ -34,7 +34,7 @@
     {
       "source": "fts",
       "stage": "contract",
-      "n": 12439,
+      "n": 12443,
       "first": "2026-11-01",
       "last": "2026-12-28"
     },
@@ -48,9 +48,9 @@
     {
       "source": "fts",
       "stage": "planning",
-      "n": 2114,
+      "n": 2115,
       "first": "2026-11-02",
-      "last": "2026-12-24"
+      "last": "2026-12-28"
     },
     {
       "source": "fts",
@@ -64,9 +64,9 @@
     {
       "source": "cf",
       "status": "succeeded",
-      "n": 83,
+      "n": 84,
       "new_docs": 4901,
-      "last": "2026-12-28 16:45:27.525508+00:00"
+      "last": "2026-12-29 01:51:57.142499+00:00"
     },
     {
       "source": "fts",
@@ -78,15 +78,15 @@
     {
       "source": "fts",
       "status": "succeeded",
-      "n": 83,
-      "new_docs": 18481,
-      "last": "2026-12-28 16:45:25.104806+00:00"
+      "n": 84,
+      "new_docs": 18486,
+      "last": "2026-12-29 01:51:55.401760+00:00"
     }
   ],
   "ingestion_failures": [],
   "ownership": {
-    "suppliers_with_ch_number": 9360,
-    "suppliers_resolved": 9360
+    "suppliers_with_ch_number": 9363,
+    "suppliers_resolved": 9363
   },
   "matches": [
     {
@@ -105,7 +105,7 @@
       "method": "name_exact",
       "status": "probable",
       "evidence_kind": "inference",
-      "n": 43
+      "n": 44
     },
     {
       "method": "name_prefix_family",
@@ -226,10 +226,10 @@
       "suppliers": "OAKLAND GROUP SERVICES LIMITED; Softcat plc; Softcat Plc; SOFTCAT PLC",
       "procurements": 111,
       "framework_places": 12,
-      "contract_gbp": "150547573.18",
+      "contract_gbp": "150601587.18",
       "call_off_gbp": "2942617.13",
       "partly_owned_gbp": null,
-      "annual_gbp_max_term": "26376876",
+      "annual_gbp_max_term": "26395488",
       "awards_without_dates": 12,
       "old_awards_republished": 17,
       "future_dated": 0,
@@ -356,18 +356,18 @@
       "relationships": "majority_owned",
       "ownership_bands": "75-100",
       "suppliers": "BYTES SOFTWARE SERVICES LIMITED; PHOENIX SOFTWARE LIMITED",
-      "procurements": 55,
+      "procurements": 56,
       "framework_places": 4,
-      "contract_gbp": "76010257.81",
+      "contract_gbp": "78290991.81",
       "call_off_gbp": "431078.68",
       "partly_owned_gbp": null,
       "annual_gbp_max_term": "19326066",
-      "awards_without_dates": 12,
+      "awards_without_dates": 13,
       "old_awards_republished": 5,
       "future_dated": 0,
       "vat_inclusive": 3,
-      "buyers": 47,
-      "latest_award": "2026-12-23"
+      "buyers": 48,
+      "latest_award": "2026-12-24"
     },
     {
       "issuer": "BALFOUR BEATTY PLC",
@@ -697,7 +697,7 @@
       "future_dated": 0,
       "vat_inclusive": 5,
       "buyers": 13,
-      "latest_award": "2026-12-18"
+      "latest_award": "2026-12-10"
     },
     {
       "issuer": "LLOYDS BANKING GROUP PLC",
@@ -1109,13 +1109,13 @@
       "contract_gbp": "1125450.0",
       "call_off_gbp": null,
       "partly_owned_gbp": null,
-      "annual_gbp_max_term": "296642",
+      "annual_gbp_max_term": "296791",
       "awards_without_dates": 0,
       "old_awards_republished": 0,
       "future_dated": 0,
       "vat_inclusive": 1,
       "buyers": 3,
-      "latest_award": "2026-12-07"
+      "latest_award": "2026-12-22"
     },
     {
       "issuer": "JOURNEO PLC",
@@ -1131,7 +1131,7 @@
       "contract_gbp": "46812.0",
       "call_off_gbp": "920680.56",
       "partly_owned_gbp": null,
-      "annual_gbp_max_term": "338427",
+      "annual_gbp_max_term": "336505",
       "awards_without_dates": 0,
       "old_awards_republished": 0,
       "future_dated": 0,
@@ -1409,11 +1409,11 @@
       "market_segment": "MAIN MARKET",
       "icb_industry": "Financials",
       "best_status": "confirmed",
-      "relationships": "majority_owned",
+      "relationships": "majority_owned, same_entity",
       "ownership_bands": "75-100",
-      "suppliers": "XPS IC LTD",
-      "procurements": 3,
-      "framework_places": 0,
+      "suppliers": "XPS IC LTD; XPS PENSIONS GROUP PLC",
+      "procurements": 4,
+      "framework_places": 1,
       "contract_gbp": "322250.0",
       "call_off_gbp": null,
       "partly_owned_gbp": null,
@@ -1422,8 +1422,8 @@
       "old_awards_republished": 0,
       "future_dated": 0,
       "vat_inclusive": 0,
-      "buyers": 1,
-      "latest_award": "2026-08-20"
+      "buyers": 2,
+      "latest_award": "2026-12-23"
     },
     {
       "issuer": "ELECO PUBLIC LIMITED COMPANY",
@@ -1489,7 +1489,7 @@
       "future_dated": 0,
       "vat_inclusive": 0,
       "buyers": 3,
-      "latest_award": "2026-11-11"
+      "latest_award": "2026-11-26"
     },
     {
       "issuer": "RELX PLC",
@@ -1505,8 +1505,8 @@
       "contract_gbp": "57714.91",
       "call_off_gbp": "136192.05",
       "partly_owned_gbp": null,
-      "annual_gbp_max_term": "49488",
-      "awards_without_dates": 1,
+      "annual_gbp_max_term": "63629",
+      "awards_without_dates": 0,
       "old_awards_republished": 0,
       "future_dated": 0,
       "vat_inclusive": 2,
@@ -2637,7 +2637,7 @@
     },
     {
       "issuer": "SANTANDER UK PLC",
-      "tickers": "SAN, SANB",
+      "tickers": "SAN",
       "market_segment": "MAIN MARKET",
       "icb_industry": "Financials",
       "best_status": "confirmed",
@@ -3116,32 +3116,6 @@
       "human_url": "https://www.find-tender.service.gov.uk/Notice/110518-2026"
     },
     {
-      "issuer": "MEARS GROUP PLC",
-      "ticker": "MER",
-      "status": "confirmed",
-      "relationship": "majority_owned",
-      "ownership_band": "75-100",
-      "supplier": "MEARS LIMITED",
-      "buyer": "ROOFTOP HOUSING ASSOCIATION LIMITED",
-      "title": "Rooftop Housing Group Asset Management Contract",
-      "procurement_kind": "contract",
-      "gbp": "150000000.0",
-      "value_includes_vat": false,
-      "annual_gbp": "15002054",
-      "initial_term_years": "10.00",
-      "max_term_years": "10.00",
-      "has_renewal": null,
-      "has_options": null,
-      "award_date": "2026-06-12",
-      "first_public_date": "2026-12-09",
-      "notice_published": "2026-12-09",
-      "contract_end": "2036-06-30",
-      "max_extent_date": null,
-      "flag_old_award_republished": false,
-      "flag_future_award_date": false,
-      "human_url": "https://www.find-tender.service.gov.uk/Notice/116682-2026"
-    },
-    {
       "issuer": "FIRSTGROUP PLC",
       "ticker": "FGP",
       "status": "confirmed",
@@ -3166,6 +3140,32 @@
       "flag_old_award_republished": false,
       "flag_future_award_date": false,
       "human_url": "https://www.find-tender.service.gov.uk/Notice/115226-2026"
+    },
+    {
+      "issuer": "MEARS GROUP PLC",
+      "ticker": "MER",
+      "status": "confirmed",
+      "relationship": "majority_owned",
+      "ownership_band": "75-100",
+      "supplier": "MEARS LIMITED",
+      "buyer": "ROOFTOP HOUSING ASSOCIATION LIMITED",
+      "title": "Rooftop Housing Group Asset Management Contract",
+      "procurement_kind": "contract",
+      "gbp": "150000000.0",
+      "value_includes_vat": false,
+      "annual_gbp": "15002054",
+      "initial_term_years": "10.00",
+      "max_term_years": "10.00",
+      "has_renewal": null,
+      "has_options": null,
+      "award_date": "2026-06-12",
+      "first_public_date": "2026-12-09",
+      "notice_published": "2026-12-09",
+      "contract_end": "2036-06-30",
+      "max_extent_date": null,
+      "flag_old_award_republished": false,
+      "flag_future_award_date": false,
+      "human_url": "https://www.find-tender.service.gov.uk/Notice/116682-2026"
     },
     {
       "issuer": "SERCO GROUP PLC",
@@ -3714,64 +3714,64 @@
       "human_url": "https://www.find-tender.service.gov.uk/Notice/111100-2026"
     },
     {
+      "issuer": "RM PLC",
+      "ticker": "RM.",
+      "status": "confirmed",
+      "relationship": "majority_owned",
+      "ownership_band": "75-100",
+      "supplier": "RM Education Ltd",
+      "buyer": "Kent County Council trading as Procurement Services",
+      "title": "Communications Solution and Telephony Services",
+      "procurement_kind": "contract",
+      "gbp": "20000000.0",
+      "value_includes_vat": false,
+      "annual_gbp": "5003425",
+      "initial_term_years": "4.00",
+      "max_term_years": "4.00",
+      "has_renewal": null,
+      "has_options": null,
+      "award_date": "2026-12-21",
+      "first_public_date": "2026-12-21",
+      "notice_published": "2026-12-21",
+      "contract_end": "2031-01-19",
+      "max_extent_date": null,
+      "flag_old_award_republished": false,
+      "flag_future_award_date": false,
+      "human_url": "https://www.find-tender.service.gov.uk/Notice/120865-2026"
+    },
+    {
+      "issuer": "RM PLC",
+      "ticker": "RM.",
+      "status": "confirmed",
+      "relationship": "majority_owned",
+      "ownership_band": "75-100",
+      "supplier": "RM Education Ltd",
+      "buyer": "Kent County Council trading as Procurement Services",
+      "title": "Communications Solution and Telephony Services",
+      "procurement_kind": "contract",
+      "gbp": "20000000.0",
+      "value_includes_vat": false,
+      "annual_gbp": "5003425",
+      "initial_term_years": "4.00",
+      "max_term_years": "4.00",
+      "has_renewal": null,
+      "has_options": null,
+      "award_date": "2026-12-21",
+      "first_public_date": "2026-12-21",
+      "notice_published": "2026-12-21",
+      "contract_end": "2031-01-19",
+      "max_extent_date": null,
+      "flag_old_award_republished": false,
+      "flag_future_award_date": false,
+      "human_url": "https://www.find-tender.service.gov.uk/Notice/120865-2026"
+    },
+    {
       "issuer": "GAMMA COMMUNICATIONS PLC",
       "ticker": "GAMA",
       "status": "confirmed",
       "relationship": "majority_owned",
       "ownership_band": "75-100",
       "supplier": "Gamma Network Solutions Limited",
-      "buyer": "Kent County Council trading as Procurement Services",
-      "title": "Communications Solution and Telephony Services",
-      "procurement_kind": "contract",
-      "gbp": "20000000.0",
-      "value_includes_vat": false,
-      "annual_gbp": "5003425",
-      "initial_term_years": "4.00",
-      "max_term_years": "4.00",
-      "has_renewal": null,
-      "has_options": null,
-      "award_date": "2026-12-21",
-      "first_public_date": "2026-12-21",
-      "notice_published": "2026-12-21",
-      "contract_end": "2031-01-19",
-      "max_extent_date": null,
-      "flag_old_award_republished": false,
-      "flag_future_award_date": false,
-      "human_url": "https://www.find-tender.service.gov.uk/Notice/120865-2026"
-    },
-    {
-      "issuer": "RM PLC",
-      "ticker": "RM.",
-      "status": "confirmed",
-      "relationship": "majority_owned",
-      "ownership_band": "75-100",
-      "supplier": "RM Education Ltd",
-      "buyer": "Kent County Council trading as Procurement Services",
-      "title": "Communications Solution and Telephony Services",
-      "procurement_kind": "contract",
-      "gbp": "20000000.0",
-      "value_includes_vat": false,
-      "annual_gbp": "5003425",
-      "initial_term_years": "4.00",
-      "max_term_years": "4.00",
-      "has_renewal": null,
-      "has_options": null,
-      "award_date": "2026-12-21",
-      "first_public_date": "2026-12-21",
-      "notice_published": "2026-12-21",
-      "contract_end": "2031-01-19",
-      "max_extent_date": null,
-      "flag_old_award_republished": false,
-      "flag_future_award_date": false,
-      "human_url": "https://www.find-tender.service.gov.uk/Notice/120865-2026"
-    },
-    {
-      "issuer": "RM PLC",
-      "ticker": "RM.",
-      "status": "confirmed",
-      "relationship": "majority_owned",
-      "ownership_band": "75-100",
-      "supplier": "RM Education Ltd",
       "buyer": "Kent County Council trading as Procurement Services",
       "title": "Communications Solution and Telephony Services",
       "procurement_kind": "contract",
@@ -3800,21 +3800,21 @@
     },
     {
       "procurement_kind": "contract",
-      "awards": 14701,
-      "gbp": "227766608676.56"
+      "awards": 14704,
+      "gbp": "227769031489.76"
     },
     {
       "procurement_kind": "framework",
-      "awards": 2620,
-      "gbp": "857273629962.37"
+      "awards": 2629,
+      "gbp": "857312629959.37"
     }
   ],
   "flags": {
-    "total": 21902,
+    "total": 21914,
     "old_awards_republished": 1882,
     "future_dated": 26,
-    "vat_inclusive": 1903,
-    "with_extension_date": 4650
+    "vat_inclusive": 1904,
+    "with_extension_date": 4659
   },
   "ownership_bands": [
     {
@@ -3855,41 +3855,6 @@
   ],
   "rejected_examples": [
     {
-      "supplier": "RES GROUP LTD",
-      "issuer": "RS GROUP PLC",
-      "explanation": "Name similarity 94% between 'RES GROUP LTD' and RS GROUP PLC. Spelling variant or a different company. REJECTED by registry: the Companies House ownership chain of 03427453 leads to Res Group Holdings Ltd, not RS GROUP PLC."
-    },
-    {
-      "supplier": "Compass Childrens Homes Ltd",
-      "issuer": "COMPASS GROUP PLC",
-      "explanation": "'Compass Childrens Homes Ltd' starts with the name 'compass' of COMPASS GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'compass' is a common word or name. REJECTED by registry: the Companies House ownership chain of 04318432 leads to Liberi Topco Limited, not COMPASS GROUP PLC."
-    },
-    {
-      "supplier": "Boston Scientific Limited",
-      "issuer": "BOSTON INTERNATIONAL HOLDINGS PLC",
-      "explanation": "'Boston Scientific Limited' starts with the name 'boston' of BOSTON INTERNATIONAL HOLDINGS PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'boston' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02729626 leads to Boston Scientific Corporation, not BOSTON INTERNATIONAL HOLDINGS PLC."
-    },
-    {
-      "supplier": "MALVERN PANALYTICAL LIMITED",
-      "issuer": "MALVERN INTERNATIONAL PLC",
-      "explanation": "'MALVERN PANALYTICAL LIMITED' starts with the name 'malvern' of MALVERN INTERNATIONAL PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 01020602 leads to Project Aurora Midco 2 Limited, not MALVERN INTERNATIONAL PLC."
-    },
-    {
-      "supplier": "Michael Page International Recruitment Ltd",
-      "issuer": "MICHAEL PAGE PLC",
-      "explanation": "'Michael Page International Recruitment Ltd' starts with the name 'michael page' of MICHAEL PAGE PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 04130921 leads to Pagegroup Plc, not MICHAEL PAGE PLC."
-    },
-    {
-      "supplier": "SUPREME EXECUTIVE CARS LIMITED",
-      "issuer": "SUPREME PLC",
-      "explanation": "'SUPREME EXECUTIVE CARS LIMITED' starts with the name 'supreme' of SUPREME PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'supreme' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03211164 leads to Knowsley Development Trust Limited, not SUPREME PLC."
-    },
-    {
-      "supplier": "KNIGHTS BROWN CONSTRUCTION LTD",
-      "issuer": "KNIGHTS GROUP HOLDINGS PLC",
-      "explanation": "'KNIGHTS BROWN CONSTRUCTION LTD' starts with the name 'knights' of KNIGHTS GROUP HOLDINGS PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'knights' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02081940 leads to Knights Brown Group Holdings Limited, not KNIGHTS GROUP HOLDINGS PLC."
-    },
-    {
       "supplier": "RIVER TELECOMMUNICATIONS LIMITED",
       "issuer": "RIVER GLOBAL PLC",
       "explanation": "'RIVER TELECOMMUNICATIONS LIMITED' starts with the name 'river' of RIVER GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'river' is a common word or name. REJECTED by registry: the Companies House ownership chain of 08668484 leads to Best 4 Business Group Limited, not RIVER GLOBAL PLC."
@@ -3903,6 +3868,16 @@
       "supplier": "DIALES CONSULT LIMITED",
       "issuer": "DIALES GROUP PLC",
       "explanation": "'DIALES CONSULT LIMITED' starts with the name 'diales' of DIALES GROUP PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 03881875 leads to Ab Traction, not DIALES GROUP PLC."
+    },
+    {
+      "supplier": "Michael Page International Recruitment Ltd",
+      "issuer": "MICHAEL PAGE PLC",
+      "explanation": "'Michael Page International Recruitment Ltd' starts with the name 'michael page' of MICHAEL PAGE PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 04130921 leads to Pagegroup Plc, not MICHAEL PAGE PLC."
+    },
+    {
+      "supplier": "SUPREME EXECUTIVE CARS LIMITED",
+      "issuer": "SUPREME PLC",
+      "explanation": "'SUPREME EXECUTIVE CARS LIMITED' starts with the name 'supreme' of SUPREME PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'supreme' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03211164 leads to Knowsley Development Trust Limited, not SUPREME PLC."
     },
     {
       "supplier": "COMPASS MINERALS UK LIMITED",
@@ -3928,12 +3903,37 @@
       "supplier": "Mission Decisions Ltd",
       "issuer": "THE MISSION GROUP PLC",
       "explanation": "'Mission Decisions Ltd' starts with the name 'mission' of THE MISSION GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'mission' is a common word or name. REJECTED by registry: the Companies House ownership chain of 14805595 leads to Cambridge Future Tech Ltd., not THE MISSION GROUP PLC."
+    },
+    {
+      "supplier": "CHARIOT TRANSPORT SOLUTIONS LIMITED",
+      "issuer": "CHARIOT LIMITED",
+      "explanation": "'CHARIOT TRANSPORT SOLUTIONS LIMITED' starts with the name 'chariot' of CHARIOT LIMITED. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 14165063 leads to Conveya Group Limited, not CHARIOT LIMITED."
+    },
+    {
+      "supplier": "Boston Limited",
+      "issuer": "BOSTON INTERNATIONAL HOLDINGS PLC",
+      "explanation": "'Boston Limited' starts with the name 'boston' of BOSTON INTERNATIONAL HOLDINGS PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'boston' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02771869 leads to Berry Bidco Limited, not BOSTON INTERNATIONAL HOLDINGS PLC."
+    },
+    {
+      "supplier": "COMPASS COMMUNITY SCHOOLS LIMITED",
+      "issuer": "COMPASS GROUP PLC",
+      "explanation": "'COMPASS COMMUNITY SCHOOLS LIMITED' starts with the name 'compass' of COMPASS GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'compass' is a common word or name. REJECTED by registry: the Companies House ownership chain of 15250171 leads to Liberi Topco Limited, not COMPASS GROUP PLC."
+    },
+    {
+      "supplier": "TEAM TEACH LTD.",
+      "issuer": "TEAM PLC",
+      "explanation": "'TEAM TEACH LTD.' starts with the name 'team' of TEAM PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'team' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03770582 leads to Duster Tt Bidco Limited, not TEAM PLC."
+    },
+    {
+      "supplier": "SAGA Truck and Van Ltd",
+      "issuer": "SAGA PLC",
+      "explanation": "'SAGA Truck and Van Ltd' starts with the name 'saga' of SAGA PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'saga' is a common word or name. REJECTED by registry: the Companies House ownership chain of 01196089 leads to Rcm Gb Ltd, not SAGA PLC."
     }
   ],
   "framework_share": {
-    "fw": 2620,
-    "total": 19128,
-    "fw_value": "857273629962.37",
-    "total_value": "1093529969485.04"
+    "fw": 2629,
+    "total": 19140,
+    "fw_value": "857312629959.37",
+    "total_value": "1093571392295.24"
   }
 }
