@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-29T15:02:30.372679+00:00",
+  "generated_at": "2026-12-29T23:37:23.884249+00:00",
   "counts": {
-    "source_documents": 23814,
-    "notices": 23810,
-    "awards": 22024,
-    "organisations": 20592,
+    "source_documents": 23858,
+    "notices": 23854,
+    "awards": 22066,
+    "organisations": 20608,
     "listed_issuers": 1601,
-    "corporate_links": 18388,
+    "corporate_links": 18399,
     "entity_matches": 594
   },
   "coverage": [
     {
       "source": "cf",
       "stage": "award",
-      "n": 4509,
+      "n": 4515,
       "first": "2026-11-02",
       "last": "2026-12-29"
     },
@@ -34,7 +34,7 @@
     {
       "source": "fts",
       "stage": "contract",
-      "n": 12530,
+      "n": 12564,
       "first": "2026-11-01",
       "last": "2026-12-29"
     },
@@ -48,14 +48,14 @@
     {
       "source": "fts",
       "stage": "planning",
-      "n": 2120,
+      "n": 2121,
       "first": "2026-11-02",
       "last": "2026-12-29"
     },
     {
       "source": "fts",
       "stage": "tender",
-      "n": 4198,
+      "n": 4201,
       "first": "2026-11-01",
       "last": "2026-12-29"
     }
@@ -64,9 +64,9 @@
     {
       "source": "cf",
       "status": "succeeded",
-      "n": 85,
-      "new_docs": 4921,
-      "last": "2026-12-29 14:59:50.740439+00:00"
+      "n": 86,
+      "new_docs": 4927,
+      "last": "2026-12-29 23:34:47.507033+00:00"
     },
     {
       "source": "fts",
@@ -78,15 +78,15 @@
     {
       "source": "fts",
       "status": "succeeded",
-      "n": 85,
-      "new_docs": 18593,
-      "last": "2026-12-29 14:59:48.164569+00:00"
+      "n": 86,
+      "new_docs": 18631,
+      "last": "2026-12-29 23:34:44.798759+00:00"
     }
   ],
   "ingestion_failures": [],
   "ownership": {
-    "suppliers_with_ch_number": 9385,
-    "suppliers_resolved": 9385
+    "suppliers_with_ch_number": 9393,
+    "suppliers_resolved": 9393
   },
   "matches": [
     {
@@ -569,7 +569,7 @@
     },
     {
       "issuer": "NATWEST GROUP PLC",
-      "tickers": "90ID, NWG",
+      "tickers": "90ID, 91ID, NWG",
       "market_segment": "MAIN MARKET",
       "icb_industry": "Financials",
       "best_status": "confirmed",
@@ -3795,13 +3795,13 @@
   "procurement_kinds": [
     {
       "procurement_kind": "call_off",
-      "awards": 1818,
-      "gbp": "8503099684.60"
+      "awards": 1824,
+      "gbp": "8505957424.65"
     },
     {
       "procurement_kind": "contract",
-      "awards": 14801,
-      "gbp": "227792345100.48"
+      "awards": 14834,
+      "gbp": "227804434234.59"
     },
     {
       "procurement_kind": "framework",
@@ -3810,11 +3810,11 @@
     }
   ],
   "flags": {
-    "total": 22024,
-    "old_awards_republished": 1891,
+    "total": 22066,
+    "old_awards_republished": 1894,
     "future_dated": 26,
-    "vat_inclusive": 1909,
-    "with_extension_date": 4677
+    "vat_inclusive": 1913,
+    "with_extension_date": 4687
   },
   "ownership_bands": [
     {
@@ -3855,6 +3855,11 @@
   ],
   "rejected_examples": [
     {
+      "supplier": "COHORT SOFTWARE LTD",
+      "issuer": "COHORT PLC",
+      "explanation": "'COHORT SOFTWARE LTD' starts with the name 'cohort' of COHORT PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'cohort' is a common word or name. REJECTED by registry: the Companies House ownership chain of 07946943 leads to Cority Software Inc., not COHORT PLC."
+    },
+    {
       "supplier": "COMPASS COMMUNITY SCHOOLS LIMITED",
       "issuer": "COMPASS GROUP PLC",
       "explanation": "'COMPASS COMMUNITY SCHOOLS LIMITED' starts with the name 'compass' of COMPASS GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'compass' is a common word or name. REJECTED by registry: the Companies House ownership chain of 15250171 leads to Liberi Topco Limited, not COMPASS GROUP PLC."
@@ -3878,11 +3883,6 @@
       "supplier": "MALVERN PANALYTICAL LIMITED",
       "issuer": "MALVERN INTERNATIONAL PLC",
       "explanation": "'MALVERN PANALYTICAL LIMITED' starts with the name 'malvern' of MALVERN INTERNATIONAL PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 01020602 leads to Project Aurora Midco 2 Limited, not MALVERN INTERNATIONAL PLC."
-    },
-    {
-      "supplier": "TEAM TEACH LTD.",
-      "issuer": "TEAM PLC",
-      "explanation": "'TEAM TEACH LTD.' starts with the name 'team' of TEAM PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'team' is a common word or name. REJECTED by registry: the Companies House ownership chain of 03770582 leads to Duster Tt Bidco Limited, not TEAM PLC."
     },
     {
       "supplier": "Michael Page International Recruitment Ltd",
@@ -3932,8 +3932,8 @@
   ],
   "framework_share": {
     "fw": 2630,
-    "total": 19249,
+    "total": 19288,
     "fw_value": "857327629959.37",
-    "total_value": "1093623074744.45"
+    "total_value": "1093638021618.61"
   }
 }
