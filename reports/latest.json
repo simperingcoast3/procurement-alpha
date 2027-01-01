@@ -1,12 +1,12 @@
 {
-  "generated_at": "2027-01-01T06:49:54.359621+00:00",
+  "generated_at": "2027-01-01T19:53:02.655818+00:00",
   "counts": {
-    "source_documents": 24106,
-    "notices": 24102,
-    "awards": 22325,
-    "organisations": 20742,
+    "source_documents": 24107,
+    "notices": 24103,
+    "awards": 22327,
+    "organisations": 20745,
     "listed_issuers": 1601,
-    "corporate_links": 18518,
+    "corporate_links": 18521,
     "entity_matches": 598
   },
   "coverage": [
@@ -34,9 +34,9 @@
     {
       "source": "fts",
       "stage": "contract",
-      "n": 12738,
+      "n": 12739,
       "first": "2026-11-01",
-      "last": "2026-12-31"
+      "last": "2027-01-01"
     },
     {
       "source": "fts",
@@ -64,9 +64,9 @@
     {
       "source": "cf",
       "status": "succeeded",
-      "n": 93,
+      "n": 94,
       "new_docs": 4960,
-      "last": "2027-01-01 06:47:59.054983+00:00"
+      "last": "2027-01-01 19:50:31.065210+00:00"
     },
     {
       "source": "fts",
@@ -78,15 +78,15 @@
     {
       "source": "fts",
       "status": "succeeded",
-      "n": 93,
-      "new_docs": 18846,
-      "last": "2027-01-01 06:47:57.394641+00:00"
+      "n": 94,
+      "new_docs": 18847,
+      "last": "2027-01-01 19:50:28.904531+00:00"
     }
   ],
   "ingestion_failures": [],
   "ownership": {
-    "suppliers_with_ch_number": 9451,
-    "suppliers_resolved": 9451
+    "suppliers_with_ch_number": 9454,
+    "suppliers_resolved": 9454
   },
   "matches": [
     {
@@ -2830,7 +2830,7 @@
       "ticker": "SVS",
       "market_segment": "MAIN MARKET",
       "suppliers": "Savills (UK) Limited; Savills (UK) Ltd; Savills UK Limited 1  2  3  4  5  6  7  8; Savills UK Limited 1 7 8",
-      "awards": 31,
+      "awards": 32,
       "score": "0.6"
     },
     {
@@ -3805,15 +3805,15 @@
     },
     {
       "procurement_kind": "framework",
-      "awards": 2662,
-      "gbp": "867341719061.91"
+      "awards": 2664,
+      "gbp": "867521719061.91"
     }
   ],
   "flags": {
-    "total": 22325,
+    "total": 22327,
     "old_awards_republished": 1925,
     "future_dated": 26,
-    "vat_inclusive": 1944,
+    "vat_inclusive": 1946,
     "with_extension_date": 4757
   },
   "ownership_bands": [
@@ -3855,41 +3855,6 @@
   ],
   "rejected_examples": [
     {
-      "supplier": "KNIGHTS BROWN CONSTRUCTION LTD",
-      "issuer": "KNIGHTS GROUP HOLDINGS PLC",
-      "explanation": "'KNIGHTS BROWN CONSTRUCTION LTD' starts with the name 'knights' of KNIGHTS GROUP HOLDINGS PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'knights' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02081940 leads to Knights Brown Group Holdings Limited, not KNIGHTS GROUP HOLDINGS PLC."
-    },
-    {
-      "supplier": "RIVER TELECOMMUNICATIONS LIMITED",
-      "issuer": "RIVER GLOBAL PLC",
-      "explanation": "'RIVER TELECOMMUNICATIONS LIMITED' starts with the name 'river' of RIVER GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'river' is a common word or name. REJECTED by registry: the Companies House ownership chain of 08668484 leads to Best 4 Business Group Limited, not RIVER GLOBAL PLC."
-    },
-    {
-      "supplier": "RIVER TELECOMMUNICATIONS LIMITED",
-      "issuer": "RIVER GLOBAL PLC",
-      "explanation": "'RIVER TELECOMMUNICATIONS LIMITED' starts with the name 'river' of RIVER GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'river' is a common word or name. REJECTED by registry: the Companies House ownership chain of 08668484 leads to Best 4 Business Group Limited, not RIVER GLOBAL PLC."
-    },
-    {
-      "supplier": "DIALES CONSULT LIMITED",
-      "issuer": "DIALES GROUP PLC",
-      "explanation": "'DIALES CONSULT LIMITED' starts with the name 'diales' of DIALES GROUP PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 03881875 leads to Ab Traction, not DIALES GROUP PLC."
-    },
-    {
-      "supplier": "COMPASS MINERALS UK LIMITED",
-      "issuer": "COMPASS GROUP PLC",
-      "explanation": "'COMPASS MINERALS UK LIMITED' starts with the name 'compass' of COMPASS GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'compass' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02654529 leads to Compass Minerals International Inc, not COMPASS GROUP PLC."
-    },
-    {
-      "supplier": "GOODWIN TANKS LIMITED",
-      "issuer": "GOODWIN PLC",
-      "explanation": "'GOODWIN TANKS LIMITED' starts with the name 'goodwin' of GOODWIN PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'goodwin' is a common word or name. REJECTED by registry: the Companies House ownership chain of 01745462 leads to Goodwin Tanks Holdings Limited, not GOODWIN PLC."
-    },
-    {
-      "supplier": "Michael Page International Recruitment Ltd",
-      "issuer": "MICHAEL PAGE PLC",
-      "explanation": "'Michael Page International Recruitment Ltd' starts with the name 'michael page' of MICHAEL PAGE PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 04130921 leads to Pagegroup Plc, not MICHAEL PAGE PLC."
-    },
-    {
       "supplier": "RIVER RIDGE RECYCLING (PORTADOWN) LTD",
       "issuer": "RIVER GLOBAL PLC",
       "explanation": "'RIVER RIDGE RECYCLING (PORTADOWN) LTD' starts with the name 'river' of RIVER GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'river' is a common word or name. REJECTED by registry: the Companies House ownership chain of NI610647 leads to Vision Bidco Limited, not RIVER GLOBAL PLC."
@@ -3910,9 +3875,19 @@
       "explanation": "'CHARIOT TRANSPORT SOLUTIONS LIMITED' starts with the name 'chariot' of CHARIOT LIMITED. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 14165063 leads to Conveya Group Limited, not CHARIOT LIMITED."
     },
     {
+      "supplier": "COMPASS MINERALS UK LIMITED",
+      "issuer": "COMPASS GROUP PLC",
+      "explanation": "'COMPASS MINERALS UK LIMITED' starts with the name 'compass' of COMPASS GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'compass' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02654529 leads to Compass Minerals International Inc, not COMPASS GROUP PLC."
+    },
+    {
       "supplier": "Boston Limited",
       "issuer": "BOSTON INTERNATIONAL HOLDINGS PLC",
       "explanation": "'Boston Limited' starts with the name 'boston' of BOSTON INTERNATIONAL HOLDINGS PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'boston' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02771869 leads to Berry Bidco Limited, not BOSTON INTERNATIONAL HOLDINGS PLC."
+    },
+    {
+      "supplier": "Michael Page International Recruitment Ltd",
+      "issuer": "MICHAEL PAGE PLC",
+      "explanation": "'Michael Page International Recruitment Ltd' starts with the name 'michael page' of MICHAEL PAGE PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 04130921 leads to Pagegroup Plc, not MICHAEL PAGE PLC."
     },
     {
       "supplier": "TEAM TEACH LTD.",
@@ -3928,12 +3903,37 @@
       "supplier": "RICOH UK LIMITED",
       "issuer": "RICOH CO LTD",
       "explanation": "'RICOH UK LIMITED' starts with the name 'ricoh' of RICOH CO LTD. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 01933173 leads to United Parcel Service, Inc., not RICOH CO LTD."
+    },
+    {
+      "supplier": "TEAM Safety Services Ltd",
+      "issuer": "TEAM PLC",
+      "explanation": "'TEAM Safety Services Ltd' starts with the name 'team' of TEAM PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'team' is a common word or name. REJECTED by registry: the Companies House ownership chain of 07069072 leads to Vadella Topco Limited, not TEAM PLC."
+    },
+    {
+      "supplier": "OPTIMA HEALTH UK LIMITED",
+      "issuer": "OPTIMA HEALTH PLC",
+      "explanation": "'OPTIMA HEALTH UK LIMITED' starts with the name 'optima health' of OPTIMA HEALTH PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 08544676 leads to Oh Assist Limited, not OPTIMA HEALTH PLC."
+    },
+    {
+      "supplier": "TEAM PROJECTS LTD",
+      "issuer": "TEAM PLC",
+      "explanation": "'TEAM PROJECTS LTD' starts with the name 'team' of TEAM PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'team' is a common word or name. REJECTED by registry: the Companies House ownership chain of 14239755 leads to Team Services Gourp Ltd, not TEAM PLC."
+    },
+    {
+      "supplier": "KINGFISHER UPVC WINDOWS & DOORS LIMITED",
+      "issuer": "KINGFISHER PLC",
+      "explanation": "'KINGFISHER UPVC WINDOWS & DOORS LIMITED' starts with the name 'kingfisher' of KINGFISHER PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 02538690 leads to Kfw Enterprises Ltd, not KINGFISHER PLC."
+    },
+    {
+      "supplier": "COHORT SOFTWARE LTD",
+      "issuer": "COHORT PLC",
+      "explanation": "'COHORT SOFTWARE LTD' starts with the name 'cohort' of COHORT PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'cohort' is a common word or name. REJECTED by registry: the Companies House ownership chain of 07946943 leads to Cority Software Inc., not COHORT PLC."
     }
   ],
   "framework_share": {
-    "fw": 2662,
-    "total": 19542,
-    "fw_value": "867341719061.91",
-    "total_value": "1104874456263.48"
+    "fw": 2664,
+    "total": 19544,
+    "fw_value": "867521719061.91",
+    "total_value": "1105054456263.48"
   }
 }
