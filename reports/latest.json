@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T19:53:02.655818+00:00",
+  "generated_at": "2027-01-02T06:06:20.022025+00:00",
   "counts": {
     "source_documents": 24107,
     "notices": 24103,
@@ -64,9 +64,9 @@
     {
       "source": "cf",
       "status": "succeeded",
-      "n": 94,
+      "n": 95,
       "new_docs": 4960,
-      "last": "2027-01-01 19:50:31.065210+00:00"
+      "last": "2027-01-02 06:03:46.524132+00:00"
     },
     {
       "source": "fts",
@@ -78,9 +78,9 @@
     {
       "source": "fts",
       "status": "succeeded",
-      "n": 94,
+      "n": 95,
       "new_docs": 18847,
-      "last": "2027-01-01 19:50:28.904531+00:00"
+      "last": "2027-01-02 06:03:44.458538+00:00"
     }
   ],
   "ingestion_failures": [],
@@ -569,7 +569,7 @@
     },
     {
       "issuer": "NATWEST GROUP PLC",
-      "tickers": "90ID, 91ID, NWG",
+      "tickers": "91ID, NWG",
       "market_segment": "MAIN MARKET",
       "icb_industry": "Financials",
       "best_status": "confirmed",
@@ -3855,6 +3855,16 @@
   ],
   "rejected_examples": [
     {
+      "supplier": "COMPASS MINERALS UK LIMITED",
+      "issuer": "COMPASS GROUP PLC",
+      "explanation": "'COMPASS MINERALS UK LIMITED' starts with the name 'compass' of COMPASS GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'compass' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02654529 leads to Compass Minerals International Inc, not COMPASS GROUP PLC."
+    },
+    {
+      "supplier": "GOODWIN TANKS LIMITED",
+      "issuer": "GOODWIN PLC",
+      "explanation": "'GOODWIN TANKS LIMITED' starts with the name 'goodwin' of GOODWIN PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'goodwin' is a common word or name. REJECTED by registry: the Companies House ownership chain of 01745462 leads to Goodwin Tanks Holdings Limited, not GOODWIN PLC."
+    },
+    {
       "supplier": "RIVER RIDGE RECYCLING (PORTADOWN) LTD",
       "issuer": "RIVER GLOBAL PLC",
       "explanation": "'RIVER RIDGE RECYCLING (PORTADOWN) LTD' starts with the name 'river' of RIVER GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'river' is a common word or name. REJECTED by registry: the Companies House ownership chain of NI610647 leads to Vision Bidco Limited, not RIVER GLOBAL PLC."
@@ -3863,6 +3873,16 @@
       "supplier": "RIVER RIDGE RECYCLING (PORTADOWN) LTD",
       "issuer": "RIVER GLOBAL PLC",
       "explanation": "'RIVER RIDGE RECYCLING (PORTADOWN) LTD' starts with the name 'river' of RIVER GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'river' is a common word or name. REJECTED by registry: the Companies House ownership chain of NI610647 leads to Vision Bidco Limited, not RIVER GLOBAL PLC."
+    },
+    {
+      "supplier": "RIVER TELECOMMUNICATIONS LIMITED",
+      "issuer": "RIVER GLOBAL PLC",
+      "explanation": "'RIVER TELECOMMUNICATIONS LIMITED' starts with the name 'river' of RIVER GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'river' is a common word or name. REJECTED by registry: the Companies House ownership chain of 08668484 leads to Best 4 Business Group Limited, not RIVER GLOBAL PLC."
+    },
+    {
+      "supplier": "RIVER TELECOMMUNICATIONS LIMITED",
+      "issuer": "RIVER GLOBAL PLC",
+      "explanation": "'RIVER TELECOMMUNICATIONS LIMITED' starts with the name 'river' of RIVER GLOBAL PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'river' is a common word or name. REJECTED by registry: the Companies House ownership chain of 08668484 leads to Best 4 Business Group Limited, not RIVER GLOBAL PLC."
     },
     {
       "supplier": "Mission Decisions Ltd",
@@ -3875,19 +3895,9 @@
       "explanation": "'CHARIOT TRANSPORT SOLUTIONS LIMITED' starts with the name 'chariot' of CHARIOT LIMITED. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 14165063 leads to Conveya Group Limited, not CHARIOT LIMITED."
     },
     {
-      "supplier": "COMPASS MINERALS UK LIMITED",
-      "issuer": "COMPASS GROUP PLC",
-      "explanation": "'COMPASS MINERALS UK LIMITED' starts with the name 'compass' of COMPASS GROUP PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'compass' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02654529 leads to Compass Minerals International Inc, not COMPASS GROUP PLC."
-    },
-    {
       "supplier": "Boston Limited",
       "issuer": "BOSTON INTERNATIONAL HOLDINGS PLC",
       "explanation": "'Boston Limited' starts with the name 'boston' of BOSTON INTERNATIONAL HOLDINGS PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'boston' is a common word or name. REJECTED by registry: the Companies House ownership chain of 02771869 leads to Berry Bidco Limited, not BOSTON INTERNATIONAL HOLDINGS PLC."
-    },
-    {
-      "supplier": "Michael Page International Recruitment Ltd",
-      "issuer": "MICHAEL PAGE PLC",
-      "explanation": "'Michael Page International Recruitment Ltd' starts with the name 'michael page' of MICHAEL PAGE PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 04130921 leads to Pagegroup Plc, not MICHAEL PAGE PLC."
     },
     {
       "supplier": "TEAM TEACH LTD.",
@@ -3918,16 +3928,6 @@
       "supplier": "TEAM PROJECTS LTD",
       "issuer": "TEAM PLC",
       "explanation": "'TEAM PROJECTS LTD' starts with the name 'team' of TEAM PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'team' is a common word or name. REJECTED by registry: the Companies House ownership chain of 14239755 leads to Team Services Gourp Ltd, not TEAM PLC."
-    },
-    {
-      "supplier": "KINGFISHER UPVC WINDOWS & DOORS LIMITED",
-      "issuer": "KINGFISHER PLC",
-      "explanation": "'KINGFISHER UPVC WINDOWS & DOORS LIMITED' starts with the name 'kingfisher' of KINGFISHER PLC. Possibly a group company; not verified against Companies House ownership records. REJECTED by registry: the Companies House ownership chain of 02538690 leads to Kfw Enterprises Ltd, not KINGFISHER PLC."
-    },
-    {
-      "supplier": "COHORT SOFTWARE LTD",
-      "issuer": "COHORT PLC",
-      "explanation": "'COHORT SOFTWARE LTD' starts with the name 'cohort' of COHORT PLC. Possibly a group company; not verified against Companies House ownership records. Weak: 'cohort' is a common word or name. REJECTED by registry: the Companies House ownership chain of 07946943 leads to Cority Software Inc., not COHORT PLC."
     }
   ],
   "framework_share": {
